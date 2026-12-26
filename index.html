@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mending Monsters</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monsters">
+<meta name="robots" content="noindex">
+
+<meta name="claude:search" content="A one-thumb arcade tycoon game set in a grimy dungeon hospital for mythical beasts. An elven head keeper picks food and medicine, heals griffins, hellhounds, hydras and slimes, hires elven staff, opens new wings and releases patients through a hiccuping portal. Seven mini games get harder with each win. Each beast has a temperament to work out and trust to earn, elven staff have opinions, and a short story explains the poachers. Released beasts get a going-home scene. Dark, warm, torchlit look. Also known as an arcade idle or sanctuary management game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160a0a">
+<style>
+:root{color-scheme:dark;--ink:#f0d3b0;--round:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;--old:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#0d0506;color:var(--ink);font:600 16px/1.45 var(--round);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:8px;left:10px;right:10px;display:flex;gap:7px;align-items:center;pointer-events:none}
+.chip{display:flex;align-items:center;gap:3px;height:44px;padding:0 13px 0 6px;border-radius:14px;background:#321917ee;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.chip canvas{width:30px;height:30px}
+button{font:800 16px/1.2 var(--round);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f1a544;outline-offset:2px}
+.hb{pointer-events:auto;height:44px;border:0;border-radius:14px;background:#5a2a24;box-shadow:0 3px 0 #210d0c;padding:0 14px}
+#menuBtn{margin-left:auto;width:46px;padding:0}#menuBtn svg{display:block;margin:auto;width:22px;height:22px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#leave{display:none;margin-left:auto}
+.mini #leave{display:block}.cine header,.cine footer{display:none}
+.mini .chip,.mini #menuBtn,.mini footer{display:none}
+footer{position:fixed;left:10px;right:10px;bottom:12px;display:flex;gap:8px;justify-content:center;align-items:center;pointer-events:none}
+#goal{background:#321917ee;border-radius:14px;padding:11px 16px;font-weight:800;line-height:1.25;text-align:center}
+#empty{flex:none}#act{pointer-events:auto;height:52px;padding:0 26px;font-size:18px;background:#c4552f;color:#1d0907;box-shadow:0 4px 0 #6a2817}
+#veil{position:fixed;inset:0;background:#0d0506b8;display:grid;place-items:center;padding:14px}
+#card{width:100%;max-width:400px;max-height:100%;overflow:auto;background:#3b1f1b;border:3px solid #170a0a;border-radius:22px;padding:20px 18px;outline:none;box-shadow:inset 0 0 0 2px #6b3d30}
+#card h2{font:800 32px/1.08 var(--old);margin:0 0 8px;text-wrap:balance}#card .x+h2{margin-bottom:18px}#card h3{font:800 21px/1.1 var(--old);margin:20px 0 10px}
+#card p{margin:0 0 12px}.sub{color:#e0a56c}.note{color:#dcb78f}
+.pic{display:block;margin:0 auto 10px;border-radius:14px;background:radial-gradient(circle at 50% 60%,#7a3d2b,#33190f 75%)}
+.b{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:15px;background:#5f3029;box-shadow:0 4px 0 #210d0c;padding:8px 12px}
+.b:active,.hb:active{transform:translateY(3px);box-shadow:none}
+.go{background:#c4552f;color:#1d0907;box-shadow:0 4px 0 #6a2817}
+.call{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;width:100%;text-align:left;margin-top:9px;padding:8px;border:0;border-radius:16px;background:#5a2c24;box-shadow:0 4px 0 #210d0c;font:600 15px/1.35 var(--round)}.call .pic{margin:0}.call span{display:block}.call b{font-size:18px;line-height:1.2;display:block}.call i{font-style:normal;font-weight:800;color:#eeb070}.call:active{transform:translateY(3px);box-shadow:none}.call:disabled{opacity:.55}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;min-height:44px;border:0;border-radius:13px;background:#2a1412}.tabs .on{background:#c4552f;color:#1d0907}
+.trust{display:flex;align-items:center;gap:8px;font-weight:800}.hearts{width:140px;height:28px}
+#card .kit{list-style:none;margin:0 0 10px;padding:0}.kit li{border-top:2px solid #5f352b;padding:9px 0;line-height:1.35}.kit b,.kit span{display:block}.kit span{font-size:15px;color:#dcb78f}
+details{border-top:2px solid #5f352b}summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+.x{position:sticky;top:0;float:right;z-index:2;width:46px;height:46px;margin:-6px -4px 0 8px;border:0;border-radius:14px;background:#6f382f;box-shadow:0 3px 0 #210d0c;padding:0}.x svg{display:block;margin:auto;width:22px;height:22px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center}.grid .pic{margin-bottom:4px;max-width:100%}.grid b,.grid small{display:block;font-size:14px;line-height:1.25}.grid small{font-size:13px;color:#dcb78f}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:50px}
+.row input{appearance:none;width:54px;height:32px;border-radius:16px;background:#1d0b0b;position:relative;margin:0}.row input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#f0d3b0;top:3px;left:3px;transition:left .15s}.row input:checked{background:#c4552f}.row input:checked::after{left:25px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" role="application" aria-label="The sanctuary. Drag, or use the arrow keys, to walk. Space taps in the calming game."></canvas>
+<header>
+  <div class="chip"><canvas data-ic="coin" aria-hidden="true"></canvas><span id="coins" aria-label="Coins">0</span></div>
+  <div class="chip"><canvas data-ic="moon" aria-hidden="true"></canvas><span id="rel" aria-label="Beasts released">0</span></div>
+  <div class="chip"><canvas data-ic="bag" aria-hidden="true"></canvas><span id="bag" aria-label="Satchel">0/4</span></div>
+  <button class="hb" id="menuBtn" aria-label="Menu and ledger"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  <button class="hb" id="leave">Leave</button>
+</header>
+<footer><div id="goal" role="status"></div><button class="hb" id="act" hidden></button><button class="hb" id="empty" style="pointer-events:auto" hidden>Empty satchel</button></footer>
+<div id="veil" hidden><section id="card" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+<script>
+{
+/* ---------- Data: items, beasts, costs and the map ---------- */
+const TITLE = 'Mending Monsters', SUBTITLE = 'Dungeon Level 13 Rehabilitation Centre'; // change the name here and in head.html
+const ITEMS = {
+  cap: {n: 'gloomcaps', from: 'gloomcap bed'}, moss: {n: 'mossroot', from: 'mossroot bed'},
+  fish: {n: 'cavefish', from: 'cistern pool'}, tonic: {n: 'tonic', from: 'cauldron'}
+};
+// wing: which room they are treated in. home: where they go when released.
+const SPECIES = {
+  slime: {n: 'Cave slime', wing: 1, home: 'Back under the crypt stairs, quietly eating the litter.'},
+  hound: {n: 'Hellhound pup', wing: 1, home: 'Off across the ash fields to find the pack.'},
+  basilisk: {n: 'Basilisk', wing: 1, home: 'Home to a warm ruin with no mirrors in it.'},
+  mimic: {n: 'Mimic', wing: 1, home: 'Settled in a dusty vault, pretending to be furniture.'},
+  kelpie: {n: 'Kelpie foal', wing: 2, home: 'Into the black lake, without so much as a ripple.'},
+  hydra: {n: 'Hydra', wing: 2, home: 'Back to the marsh. The heads argued the whole way.'},
+  kraken: {n: 'Krakenling', wing: 2, home: 'Down the old drain and out to the deep.'},
+  wyvern: {n: 'Wyvern', wing: 3, home: 'Up over the ridge and gone before moonset.'},
+  phoenix: {n: 'Phoenix', wing: 3, home: 'A red spark over the hills, getting smaller.'},
+  dropbear: {n: 'Drop bear', wing: 3, home: 'Up a very tall gum tree. Mind your head.'},
+  griffin: {n: 'Griffin fledgling', wing: 3, home: 'Harrow watched until the last wingbeat.'}
+};
+const WOUNDS = {
+  slime: ['Salted by adventurers', 'Full of rusty arrowheads', 'Half dried out'],
+  hound: ['A paw caught in a snare', 'Fire gone cold', 'Collar rubbed raw'],
+  basilisk: ['Scales torn by a net', 'Cracked fang', 'Tail trodden on by a knight'],
+  mimic: ['Lock picked too roughly', 'Splintered lid', 'Woodworm'],
+  kelpie: ['Bridle left on too long', 'Fish hooks in the mane', 'Stranded on dry stone'],
+  hydra: ['One very sore throat', 'Three sore throats', 'Burned at the neck'],
+  kraken: ['Tangled in fishing line', 'Out of ink', 'Harpoon scratch'],
+  wyvern: ['Bolt through the wing web', 'Torn claw', 'Smoke in the lungs'],
+  phoenix: ['Tail feathers stolen', 'Caught in the rain', 'Ash cough'],
+  dropbear: ['Fell badly. It happens', 'Chipped fang', 'Smoke in the fur'],
+  griffin: ['Fell from the nest', 'Clipped feathers', 'Bent beak']
+};
+const NAMES = 'Bramble Grub Soot Marrow Tallow Thistle Gristle Mildew Pudding Rook Sexton Barrow Cobble Wick Rust Dregs Moth Clinker Fidget Hemlock Bodkin Crumb Tinder Lichen Morsel Scuttle Gargle Turnip Ember Sprocket Nub Quill Vesper Bracken Snaggle Toadflax'.split(' ');
+// These four can never go back to the wild.
+const RESIDENTS = {
+  harrow: {sp: 'griffin', name: 'Harrow', wing: 0, eats: 'cap', wound: 'A wing that will never fly again',
+    story: 'A ballista broke her wing, and it healed crooked before anyone found her. She will never fly again, so the roost is hers for good.', raid: 'Her screech stuns poachers.'},
+  button: {sp: 'mimic', name: 'Button', wing: 1, eats: 'cap', wound: 'Smashed hinge',
+    story: 'Adventurers smashed his hinge with a mace. He can’t snap shut any more, so he can’t hunt. He’s decided your visitors are friends.', raid: 'He bites the nearest poacher.'},
+  murk: {sp: 'kraken', name: 'Murk', wing: 2, eats: 'fish', wound: 'Raised in a jar',
+    story: 'A wizard raised her in a jar. She never learned to hunt and waves at every boat she sees. The cistern is the safest sea she’ll get.', raid: 'Her ink slows poachers down.'},
+  cinder: {sp: 'phoenix', name: 'Cinder', wing: 3, eats: 'tonic', wound: 'Too old to rekindle',
+    story: 'He has burned and come back nine times, and there isn’t a tenth in him. He’d like a warm perch and some company.', raid: 'He mends a heart between waves.'}
+};
+const WING_RESIDENT = {1: 'button', 2: 'murk', 3: 'cinder'};
+// What each stage of treatment takes, by wing
+const TREAT = {
+  1: [{cap: 4}, {cap: 3, moss: 3}, {cap: 5, moss: 5}],
+  2: [{fish: 5}, {fish: 5, moss: 4}, {fish: 8, moss: 6}],
+  3: [{fish: 6, moss: 4}, {fish: 8, tonic: 4}, {fish: 8, tonic: 8}]
+};
+const REST = [7, 10, 13], STAGE = ['Frightened', 'Mending', 'Getting strong', 'Ready to go home'];
+const FEE = [4, 7, 15, 32];
+
+/* The map: four rooms stacked upwards, 800 wide and 600 deep, with a 60 deep wall above each. */
+const RW = 800, RH = 600, WALL = 60, ry = i => (3 - i) * (RH + WALL), roomAt = y => Math.max(0, Math.min(3, 3 - Math.floor((y + WALL) / (RH + WALL))));
+const ROOMS = [{n: 'The Front Hall'}, {n: 'The Cells'}, {n: 'The Cistern'}, {n: 'The Rookery'}];
+const PENS = [{id: 'p0', room: 0, x: 0, y: ry(0) + 14, w: 230, h: 214, side: 1, cost: 0}];
+[[1, [0, 40, 110, 220]], [2, [0, 420, 700, 1000]], [3, [0, 1300, 1900, 2600]]].forEach(([r, costs]) => costs.forEach((cost, i) =>
+  PENS.push({id: 'p' + r + i, room: r, x: i % 2 ? RW - 230 : 0, y: ry(r) + (i > 1 ? 14 : 334), w: 230, h: 214, side: i % 2 ? -1 : 1, cost})));
+for (const p of PENS) { p.cx = p.x + p.w / 2; p.fx = p.side > 0 ? 285 : 515; p.fy = p.y + p.h / 2; }
+const BEDS = [
+  {k: 'cap', room: 0, reach: 40}, {k: 'moss', room: 1, reach: 40}, {k: 'fish', room: 2, reach: 82, solid: true}
+].map(b => ({...b, x: 330, y: ry(b.room) + 330, w: 140, h: 120}));
+const POT = {x: 352, y: ry(3) + 345, w: 96, h: 60};
+const BOARD = {x: 632, y: ry(0) + 300, w: 136, h: 34, zx: 700, zy: ry(0) + 385};
+const TABLE = {x: 537, y: ry(0) + 40, zx: 537, zy: ry(0) + 92}; // healer's table
+const HERO = 'Livvi'; // the head keeper, who you play as
+const PORTAL = 'Hiccuping Portal'; // its name, everywhere in the game
+const GATE = {x: 670, y: ry(0) + 34};
+// Things you buy by standing on them
+const UPS = {
+  satchel: {n: 'Bigger satchel', room: 0, x: 82, y: 330, cost: [25, 90, 260, 700, 1800], ic: 'bag'},
+  kit: {n: 'Rescue kit', room: 0, x: 592, y: 510, cost: [60, 180, 400, 800, 1500, 2200, 3000, 4200, 6000, 8500], ic: 'kit', req: s => s.rel > 0},
+  boots: {n: 'Quicker boots', room: 0, x: 82, y: 452, cost: [50, 170, 480, 1300], ic: 'boot'},
+  sign: {n: 'More visitors', room: 0, x: 196, y: 390, cost: [80, 260, 750, 1900], ic: 'sign', req: s => s.rel > 0},
+  capper: {n: 'Hire a cap picker', n2: 'Faster cap picker', room: 0, x: 196, y: 512, cost: [130, 650], ic: 'cap', req: s => s.rel > 0},
+  crow: {n: 'Coin crow', n2: 'Second crow', room: 0, x: 700, y: 510, cost: [180, 900], ic: 'crow', req: s => s.rel > 0},
+  mosser: {n: 'Hire a moss picker', n2: 'Faster moss picker', room: 1, x: 400, y: 235, cost: [220, 850], ic: 'moss', req: s => s.rel > 1},
+  fisher: {n: 'Hire a fisher', n2: 'Faster fisher', room: 2, x: 400, y: 235, cost: [650, 1900], ic: 'fish'},
+  brewer: {n: 'Hire a brewer', n2: 'Faster brewer', room: 3, x: 400, y: 235, cost: [2000, 4500], ic: 'tonic'},
+  door1: {n: 'Open the Cells', room: 0, x: 400, y: 62, cost: [15], ic: 'key', door: 1},
+  door2: {n: 'Open the Cistern', room: 1, x: 400, y: 62, cost: [380], ic: 'key', door: 2, rel: 2},
+  door3: {n: 'Open the Rookery', room: 2, x: 400, y: 62, cost: [1900], ic: 'key', door: 3, rel: 6}
+};
+for (const k in UPS) { UPS[k].k = k; UPS[k].y += ry(UPS[k].room); }
+// The rescue kit: every upgrade packs one thing for the mini games, in this order. k is the game it helps.
+const KIT = [
+  {k: 'raid', n: 'Padded cloak', d: 'One more heart against poachers.'}, {k: 'lava', n: 'Water flask', d: 'More time before the lava arrives.'},
+  {k: 'jump', n: 'Climbing rope', d: 'Catches your first fall on every climb.'}, {k: 'hunt', n: 'Felt boots', d: 'The first two bones you step on don’t crunch.'},
+  {k: 'run', n: 'Iron hat', d: 'One more heart in a cave-in.'}, {k: 'steady', n: 'Numbing balm', d: 'Your first slip on every patient doesn’t count.'},
+  {k: 'feed', n: 'Big ladle', d: 'One more mistake at feeding time.'}, {k: 'hunt', n: 'Warm blanket', d: 'A frightened beast gives you one more chance.'},
+  {k: 'lava', n: 'Frost charm', d: 'Even more time before the lava arrives.'}, {k: 'raid', n: 'Keeper’s whistle', d: 'Your residents’ moves come round faster.'}
+];
+const CAPACITY = [4, 6, 9, 13, 18, 24], SPEED = [165, 190, 215, 240, 265];
+/* ---------- Art: everything is drawn with paths, facing right, feet at 0,0 ---------- */
+let g; // the canvas context being drawn on
+const INK = '#190b0b', TAU = Math.PI * 2, PC = new Map(), sin = Math.sin, cos = Math.cos;
+const P = s => { let p = PC.get(s); if (!p) PC.set(s, p = new Path2D(s)); return p; };
+const D = (s, fill, lw = 3, line = INK) => { const p = P(s); if (lw) { g.lineWidth = lw; g.strokeStyle = line; g.lineJoin = g.lineCap = 'round'; g.stroke(p); } if (fill) { g.fillStyle = fill; g.fill(p); } };
+const L = (s, col, lw = 3) => { g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = g.lineCap = 'round'; g.stroke(P(s)); };
+const O = (x, y, rx, ry = rx, fill = '#fff', lw = 0, rot = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), rot, 0, TAU); if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); } g.fillStyle = fill; g.fill(); };
+const at = (x, y, fn, sx = 1, sy = sx, rot = 0) => { g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(sx, sy); fn(); g.restore(); };
+const shadow = (r, a = .4) => O(0, 0, r, r * .3, `rgba(10,3,4,${a})`);
+
+// mood: scared, ok, happy, sleep
+function eye(x, y, r, m, iris = '#e8b04a') {
+  if (m === 'sleep') { L(`M${x - r} ${y}q${r} ${r} ${r * 2} 0`, INK, 2.5); return; }
+  if (m === 'happy') { L(`M${x - r} ${y + 1}q${r} ${-r * 1.5} ${r * 2} 0`, INK, 3); return; }
+  O(x, y, r, r, iris, 2.5);
+  if (m === 'scared') O(x + r * .15, y, r * .28, r * .28, INK); else O(x + r * .2, y, r * .3, r * .72, INK);
+  O(x - r * .3, y - r * .35, r * .22, r * .22, '#ffeccb');
+}
+const band = (x, y, rot = 0, s = 1) => at(x, y, () => { D('M-13 -5Q0 -8 13 -5V5Q0 2 -13 5Z', '#cdb793', 2.5); L('M-5 -6L-2 3M5 -6L2 3', '#a08a69', 1.5); O(4, -1, 2.5, 2, '#8e2d25'); }, s, s, rot);
+
+const BEAST = {
+  slime(t, m, hurt) {
+    const q = m === 'scared' ? 1.05 + sin(t * 22) * .01 : 1 + sin(t * 2.4) * .045;
+    at(0, 0, () => {
+      D('M-42 0C-50 -28 -26 -40 -18 -52 -8 -64 12 -62 20 -50 28 -38 50 -26 42 0Q22 6 0 3T-42 0Z', '#74702f');
+      D('M-34 -4C-38 -24 -20 -34 -12 -46 -2 -54 8 -52 14 -44 4 -40 -20 -28 -34 -4Z', '#969040', 0);
+      at(-14, -14, () => { D('M-8 0a9 9 0 1 1 17 0l-3 1v5h-10v-5Z', '#c9b58d', 2); O(-3, -2, 2.4, 2.8, INK); O(5, -2, 2.4, 2.8, INK); }, .9, .9, -.4);
+      L('M2 -8l16 -7', '#c9b58d', 4); O(27, -10, 3.5, 3.5, '#aaa352'); O(-28, -22, 3, 3, '#aaa352');
+      eye(8, -34, 8, m); eye(27, -33, 6.5, m);
+      L(m === 'scared' ? 'M14 -20q4 -4 8 0' : 'M12 -22q6 6 12 0', INK, 2.5);
+      D('M-26 -44q-4 -10 2 -16 5 7 0 17Z', '#74702f', 2.5);
+      if (hurt) { band(-8, -50, -.5); L('M-32 -30l-14 -12M-46 -42l3 7M-46 -42l8 1', '#8f7a66', 2.5); }
+    }, 1 / q, q);
+  },
+  hound(t, m, hurt) {
+    const w = m === 'sleep' ? 0 : sin(t * (m === 'happy' ? 12 : 3)) * .18, C = '#3f2422', C2 = '#5a322b';
+    at(-34, -34, () => { D('M4 6C-10 4 -20 -8 -16 -24 -10 -18 -2 -10 8 -6Z', C); D('M-16 -24q-6 -8 0 -16 0 7 6 8 0 6 -6 8Z', '#d9682f', 0); O(-15, -28, 2.5, 4, '#f3b552'); }, 1, 1, w);
+    D('M-28 -14V0h11V-16ZM12 -14V0h11V-16Z', '#2b1716'); 
+    D('M-38 -28C-38 -46 -16 -46 8 -46 26 -46 30 -30 26 -18 10 -10 -20 -10 -34 -14Z', C);
+    D('M-34 -16V0h12V-14ZM18 -18V0h12V-20Z', C);
+    L('M-24 -38l6 8 -4 7M-6 -42l3 9 7 4M8 -20l5 -7', '#e0702f', 2.5);
+    at(26, -48, () => {
+      D('M-14 -14L-24 -34 -4 -22ZM8 -20L14 -40 22 -16Z', C);
+      D('M-20 -6C-20 -24 -2 -28 14 -22 24 -18 28 -8 36 -4 40 4 32 10 20 10 6 16 -20 14 -20 -6Z', C);
+      D('M14 2q12 -4 22 -2 2 6 -6 8 -10 2 -16 -6Z', C2, 0); O(35, -4, 4.5, 3.5, INK);
+      eye(8, -8, 6.5, m, '#f08a3a'); L('M20 7l2 5 3 -5 2 4 2 -5', '#ecd9b4', 2.5);
+      O(-10, 2, 2, 2, '#e0702f'); O(-5, 6, 1.5, 1.5, '#e0702f');
+    }, 1, 1, m === 'scared' ? .18 : m === 'sleep' ? .25 : 0);
+    if (hurt) { band(24, -8, 0, .8); band(-12, -30, .2); }
+  },
+  basilisk(t, m, hurt) {
+    const C = '#59603a', s = sin(t * 2) * 3;
+    D(`M-20 -8C-50 -4 -62 -14 ${-54 + s} -30 -46 -24 -40 -22 -26 -26Z`, C);
+    D('M-20 -10l-8 10h12l4 -8ZM14 -10l-4 10h12l2 -10Z', '#3c4229');
+    D('M-32 -18C-28 -40 0 -40 22 -34 34 -28 30 -10 16 -8 -4 -4 -30 -4 -32 -18Z', C);
+    D('M-22 -34l4 -12 6 9 5 -13 6 12 7 -12 4 13 7 -9 2 12Z', '#a13a2c', 2.5);
+    D('M-24 -12Q-4 -4 18 -12 6 -2 -14 -5Z', '#b39a62', 0);
+    at(28, -34, () => {
+      D('M-10 -16l2 -14 6 8 5 -14 6 12 8 -9 -1 15Z', '#a13a2c', 2.5);
+      D('M-16 -4C-16 -20 0 -24 14 -18 28 -14 34 -4 28 2 16 8 -14 12 -16 -4Z', C);
+      L('M8 2q12 2 20 -2M17 3v5M23 2v4', '#ead6ad', 2.5);
+      eye(6, -8, 7.5, m, '#e2c04a'); O(27, -7, 1.5, 1.5, INK);
+      if (m !== 'sleep' && sin(t * 3) > .8) L('M29 0l9 2 4 -3M38 2l4 3', '#c9493a', 2);
+    }, 1, 1, m === 'scared' ? .2 : 0);
+    O(-8, -26, 3, 2, '#7c8450'); O(4, -20, 3, 2, '#7c8450'); O(-18, -20, 3, 2, '#7c8450');
+    if (hurt) { band(0, -26, .1); band(-44, -18, .5, .7); }
+  },
+  mimic(t, m, hurt) {
+    const o = m === 'sleep' ? 2 : m === 'scared' ? 6 : 15 + sin(t * 2.5) * 5;
+    D('M-34 -4l-4 6h10ZM26 -4l4 6h-10Z', '#2b1714');
+    D(`M-34 -26V${-28 - o}H34V-26Z`, '#4b1413');
+    if (o > 5) { D(`M-6 -20C-2 -36 16 ${-30 - o / 2} 22 -24 34 -18 46 -12 42 -2 34 4 26 -4 24 -10 14 -18 6 -16 -6 -14Z`, '#a3423b', 2.5); L('M4 -22q18 -2 32 16', '#7c2b29', 2); }
+    D('M-38 -28H38V0H-38Z', '#6d4227'); D('M-38 -14H38', null, 2); D('M-38 -28h9V0h-9ZM29 -28h9V0h-9Z', '#4a4038', 2.5);
+    D('M-32 -28l5 -9 5 9 5 -8 5 8 5 -9 5 9M8 -28l5 -8 5 8 5 -9 5 9', '#ead6ad', 2);
+    at(0, -28 - o, () => {
+      D('M-28 0l5 8 5 -8 6 9 6 -9 6 9 6 -9 5 8 6 -8', '#ead6ad', 2);
+      D('M-40 0C-40 -26 -26 -30 0 -30S40 -26 40 0Z', '#7b4b2b'); D('M-40 0c0 -18 5 -25 11 -28l-2 28ZM40 0c0 -18 -5 -25 -11 -28l2 28Z', '#4a4038', 2.5);
+      L('M-20 -20h26M-24 -10h12', '#5c3720', 2); eye(-4, -14, 7, m); eye(17, -14, 7, m);
+      if (hurt) band(-18, -22, -.3, .8);
+    }, 1, 1, m === 'scared' ? .03 : -.06);
+    D('M-7 -22h14v13h-14Z', '#a2773a', 2.5); O(0, -17, 2.5, 2.5, INK); D('M-1.500 -16h3v5h-3Z', INK, 0);
+    if (hurt) L('M18 -4l6 -8 3 5', '#3a2115', 2.5);
+  },
+  kelpie(t, m, hurt) {
+    const C = '#3d4a40', W = '#7c8a3e', s = sin(t * 2.2) * 4;
+    D(`M-32 -44C-50 -44 ${-56 + s} -24 ${-46 + s} -4 -40 -10 -34 -20 -28 -32Z`, W);
+    D('M-26 -28L-24 0h9L-13 -26ZM8 -28L12 0h9L20 -28Z', '#2a342d');
+    D('M-36 -36C-36 -54 -16 -54 6 -52 22 -52 26 -38 20 -26 4 -20 -20 -20 -32 -24Z', C);
+    D('M-34 -30L-33 0h9L-20 -26ZM12 -30L20 0h9L24 -34Z', C);
+    D('M6 -46C10 -62 18 -76 30 -84L42 -70C32 -62 28 -50 22 -38Z', C);
+    at(32, -78, () => {
+      D('M-6 -8l-2 -14 9 8ZM4 -10l4 -13 5 12Z', C);
+      D('M-10 -4C-8 -16 8 -16 14 -8L32 6C36 12 30 18 22 16L2 10C-8 8 -12 4 -10 -4Z', C);
+      eye(8, -1, 6, m, '#d6cf7a'); O(28, 9, 2, 2, INK); L('M20 14q6 0 9 -2', INK, 2);
+    }, 1, 1, m === 'scared' ? .2 : m === 'sleep' ? .35 : 0);
+    D(`M26 -92C10 -90 0 -76 ${-6 + s * .5} -52 4 -54 6 -48 2 -36 14 -44 16 -58 22 -68Z`, W, 2.5); L('M20 -82q-14 12 -18 32M24 -76q-10 10 -12 28', '#5b6630', 2);
+    O(-30, 2 + (t * 20 % 6), 1.5, 2.5, '#8fa08a'); O(-14, -18 + (t * 26 % 18), 1.5, 2.5, '#8fa08a');
+    if (hurt) { band(-10, -40, .1); band(17, -10, .1, .7); }
+  },
+  hydra(t, m, hurt) {
+    const C = '#6b3b34', C2 = '#94604a';
+    D('M-26 -8C-46 0 -60 -4 -62 -18 -50 -14 -40 -18 -30 -24Z', C);
+    const head = (x, y, rot, i) => at(x, y, () => {
+      D('M-9 -14l-3 -9 8 5 3 -9 6 10Z', '#c08a4d', 2);
+      D('M-12 -2C-12 -16 2 -18 12 -12 24 -8 26 0 20 4 8 8 -12 10 -12 -2Z', C); L('M8 3q8 1 13 -2M12 4v3M17 3v3', '#ead6ad', 2);
+      eye(3, -6, 5, m === 'ok' && i === 1 && sin(t * .7) > 0 ? 'sleep' : m, '#e2b04a');
+    }, 1, 1, rot);
+    const neck = (a, b, c, d, x, y) => { L(`M${a} ${b}Q${c} ${d} ${x} ${y}`, INK, 17); L(`M${a} ${b}Q${c} ${d} ${x} ${y}`, C, 12); };
+    const a = sin(t * 1.7) * 4, b = sin(t * 1.3 + 2) * 4, dn = m === 'sleep' ? 22 : m === 'scared' ? 10 : 0;
+    neck(-12, -26, -30, -46, -24 + b, -66 + dn); head(-22 + b, -68 + dn, -.1, 1);
+    neck(2, -28, -6, -56, 8 + a, -82 + dn); head(10 + a, -84 + dn, 0, 0);
+    D('M-22 -8l-6 8h14l4 -8ZM12 -8l-2 8h14l2 -9Z', '#472420');
+    D('M-34 -14C-34 -36 -12 -38 8 -36 28 -32 32 -14 22 -6 0 0 -30 2 -34 -14Z', C); D('M-24 -8C-10 -20 10 -20 22 -12 14 -3 -10 -2 -24 -8Z', C2, 0);
+    neck(16, -24, 38, -34, 32 - b, -52 + dn); head(35 - b, -54 + dn, .15, 2);
+    if (hurt) { band(4 + a * .5, -58 + dn * .6, -1.2, .8); band(-14, -24, .1); }
+  },
+  kraken(t, m, hurt) {
+    const C = '#7a3a48', arm = (x, d, i) => { const s = sin(t * 2 + i) * 7; const p = `M${x} -14C${x + d * 14} ${-2} ${x + d * 22} ${4} ${x + d * 26 + s} ${-10 - Math.abs(s)}`; L(p, INK, 14); L(p, C, 9); };
+    arm(-18, -1, 0); arm(18, 1, 1); arm(-8, -.5, 2); arm(8, .6, 3);
+    const p = 1 + sin(t * 2) * .03;
+    at(0, 0, () => {
+      D('M-30 -20C-40 -50 -28 -78 0 -78S40 -50 30 -20C22 -6 14 -4 8 -10 4 -2 -4 -2 -8 -10 -14 -4 -22 -6 -30 -20Z', C);
+      D('M-22 -40C-24 -58 -14 -70 2 -71 -8 -62 -14 -52 -14 -38Z', '#9a5560', 0);
+      O(14, -62, 4, 3, '#5c2935'); O(22, -52, 3, 2.5, '#5c2935'); O(4, -68, 2.5, 2, '#5c2935');
+    }, p, 1 / p);
+    eye(-6, -32, 9, m); eye(16, -32, 9, m); L(m === 'scared' ? 'M2 -15q4 -4 8 0' : 'M1 -18q5 5 9 0', INK, 2.5);
+    if (hurt) { band(-10, -62, -.4); band(-34, -6, .3, .7); }
+  },
+  wyvern(t, m, hurt) {
+    const C = '#7d2c26', f = m === 'sleep' ? 0 : sin(t * 2) * .08 + (m === 'happy' ? sin(t * 9) * .15 : 0);
+    const wing = c => { D('M0 0C-10 -26 -28 -44 -58 -50 -52 -40 -54 -30 -60 -20 -48 -22 -40 -16 -38 -6 -28 -12 -16 -8 -8 6Z', c); L('M0 0C-10 -26 -28 -44 -58 -50M-4 -8L-60 -20M-3 -3L-38 -6', '#4d1917', 2.5); };
+    at(2, -38, () => wing('#592220'), .85, .85, .3 + f);
+    D('M-14 -14C-34 -4 -52 -8 -58 -22l-8 2 4 -14 12 8C-42 -20 -32 -22 -18 -30Z', C);
+    D('M-10 -14l-6 14h14l2 -12ZM6 -14l0 14h14l-4 -14Z', '#54201d');
+    D('M-22 -24C-20 -44 2 -46 16 -40 26 -30 22 -12 10 -8 -8 -4 -24 -8 -22 -24Z', C); D('M2 -38C16 -36 20 -20 10 -10 4 -18 2 -28 2 -38Z', '#c08a5d', 0);
+    D('M4 -36C8 -54 14 -62 22 -70L36 -60C28 -52 24 -40 20 -30Z', C);
+    at(30, -66, () => {
+      D('M-8 -8L-22 -20 -2 -14ZM0 -12L-6 -28 8 -14Z', '#c08a5d', 2.5);
+      D('M-12 -2C-12 -16 6 -18 14 -10 26 -8 32 0 28 6 18 10 -12 12 -12 -2Z', C); eye(5, -5, 6, m, '#efb342'); O(26, -1, 1.7, 1.7, INK); L('M14 6q8 1 14 -1M18 6v4M24 5v4', '#ead6ad', 2.3);
+    }, 1, 1, m === 'scared' ? .25 : m === 'sleep' ? .3 : 0);
+    at(-6, -36, () => { wing('#93402f'); if (hurt) { band(-28, -24, .7); } }, 1, 1, f);
+    if (hurt) band(8, -24, .2, .8);
+  },
+  phoenix(t, m, hurt) {
+    const f = sin(t * 5) * 3, dim = hurt;
+    const A = dim ? '#8a3a28' : '#c14a26', B = dim ? '#a8643a' : '#ec9a3c';
+    D(`M-14 -26C-40 -24 -58 ${-10 + f} -66 ${4 + f} -54 0 -48 0 -44 4 -40 -2 -34 0 -30 4 -26 -4 -16 -8 -8 -14Z`, A); D(`M-18 -22C-36 -18 -46 ${-8 + f} -52 ${-2 + f} -40 -6 -26 -8 -14 -14Z`, B, 0);
+    L('M-2 -8V0M8 -8V0M-6 1h9M4 1h9', '#b98a4a', 3.5);
+    D('M-22 -26C-22 -46 -6 -50 6 -56 10 -70 30 -70 32 -54 32 -34 26 -8 2 -7 -12 -7 -22 -14 -22 -26Z', A);
+    D('M4 -44C14 -40 24 -34 22 -20 14 -8 4 -10 0 -14 6 -22 6 -34 4 -44Z', B, 0);
+    D('M31 -58l13 5 -12 6Z', '#d8b476', 2.5); eye(21, -56, 5.5, m, '#f5cf6a');
+    D(`M12 -66C6 ${-78 + f} 12 -84 10 -90 18 -84 ${20 + f} -78 18 -84 26 -80 28 -72 24 -66Z`, B, 2.5);
+    D(`M-6 -40C-24 -42 -38 ${-34 + f} -44 ${-22 + f} -32 -26 -30 -20 -30 -14 -22 -20 -18 -16 -16 -10 -4 -14 6 -28 -6 -40Z`, dim ? '#74301f' : '#a33a22'); L('M-10 -32q-14 2 -22 10M-8 -24q-8 2 -12 8', B, 2.5);
+    if (!dim) { O(-30 - (t * 14 % 20), -30 - (t * 22 % 30), 2, 2, '#f0a848'); O(4 - (t * 9 % 20), -74 - (t * 25 % 24), 1.7, 1.7, '#f0a848'); }
+    if (hurt) band(-24, -28, -.4, .9);
+  },
+  dropbear(t, m, hurt) {
+    const C = '#6f5a52', b = sin(t * 2) * 1.5;
+    D('M-26 -6C-40 -34 -22 -46 0 -46S40 -34 26 -6C20 2 -20 2 -26 -6Z', C); D('M-14 -8C-18 -28 -8 -34 2 -34S20 -26 16 -8Q2 0 -14 -8Z', '#b39c84', 0);
+    D('M-26 -4q-2 -10 8 -10t10 10q-9 6 -18 0ZM10 -4q0 -10 10 -10t8 10q-9 6 -18 0Z', '#54433d'); L('M-24 -2v4M-18 0v4M-12 -2v4M14 -2v4M20 0v4M25 -2v4', '#ead6ad', 2.5);
+    D('M-26 -32C-38 -28 -40 -14 -34 -8 -26 -8 -22 -16 -20 -24ZM26 -32C38 -28 40 -14 34 -8 26 -8 22 -16 20 -24Z', C); L('M-37 -8v5M-32 -6v5M37 -8v5M32 -6v5', '#ead6ad', 2.5);
+    at(2, -52 + b, () => {
+      O(-29, -20, 14, 14, C, 3); O(29, -20, 14, 14, C, 3); O(-29, -19, 8, 9, '#a5706a'); O(29, -19, 8, 9, '#a5706a');
+      D('M-30 0C-32 -28 -14 -34 0 -34S32 -28 30 0C26 18 12 20 0 20S-26 18 -30 0Z', C);
+      eye(-14, -7, 6.5, m, '#d8622f'); eye(16, -7, 6.5, m, '#d8622f'); O(1, 0, 6.5, 10, INK); O(-1, -4, 2, 3, '#5e4a44');
+      L('M-10 13q11 5 22 0', INK, 2.5); D('M-7 13l3 11 4 -10ZM4 14l3 10 4 -11Z', '#f0dfba', 2);
+      if (hurt) band(-12, -26, -.3, .9);
+    }, 1, 1, m === 'sleep' ? .12 : 0);
+  },
+  griffin(t, m, hurt, lame) {
+    const C = '#8d6036', F = '#5d3a2a', s = sin(t * 1.8) * 4;
+    L(`M-34 -34C-54 -36 -58 -16 ${-50 + s} -6`, INK, 9); L(`M-34 -34C-54 -36 -58 -16 ${-50 + s} -6`, C, 4.5); D(`M${-56 + s} -8l12 -2 2 12 -10 3Z`, F, 2.5);
+    D('M-26 -20L-24 0h11V-20ZM10 -20L10 0h12V-20Z', '#65432a');
+    D('M-40 -30C-40 -48 -20 -50 4 -50 26 -50 30 -34 24 -20 6 -12 -20 -12 -34 -16Z', C);
+    D('M-36 -22L-35 0h13L-20 -18Z', C); D('M14 -26L16 -4l-6 5h20l-4 -6 2 -24Z', '#c39a4e');
+    D('M4 -30C0 -58 12 -72 26 -76L44 -60C40 -46 34 -30 28 -18 18 -14 8 -18 4 -30Z', F); L('M12 -34l5 6 5 -7 5 7M12 -46l6 6 5 -7 6 6', '#8a5f45', 2.5);
+    at(32, -70, () => {
+      D('M-8 -10L-16 -26 -1 -15ZM2 -14L4 -29 11 -13Z', F);
+      D('M-14 -2C-14 -18 4 -20 14 -12 18 -6 16 6 8 10 -4 12 -14 8 -14 -2Z', '#d9c29a'); D('M12 -9C24 -10 30 0 24 11 20 5 14 6 9 4Z', '#cf8f34', 2.5); eye(4, -5, 5.8, m, '#e9a63a'); L('M-3 -13l12 3', F, 3);
+    }, 1, 1, m === 'sleep' ? .35 : m === 'scared' ? .2 : 0);
+    if (lame) at(-6, -42, () => { D('M6 -4C-8 -14 -26 -12 -32 2 -44 14 -48 26 -44 38 -38 34 -34 34 -30 38 -26 30 -20 28 -14 30 -12 20 4 14 6 -4Z', '#6d4530'); L('M-8 2q-16 6 -26 26M0 6q-10 6 -16 16', '#9a6b4b', 2.5); band(-18, 4, -.7, 1.1); band(-28, 18, -1, .9); });
+    else at(-6, -44, () => { D('M8 4C0 -14 -14 -32 -44 -42 -42 -32 -46 -28 -52 -24 -42 -20 -42 -14 -46 -8 -32 -10 -30 -2 -28 4 -14 0 -2 6 8 4Z', '#6d4530'); L('M0 0Q-14 -20 -38 -30M-4 1Q-18 -8 -36 -13', '#9a6b4b', 2.5); if (hurt) band(-20, -14, .7); }, 1, 1, sin(t * 2.2) * .07 + (m === 'happy' ? sin(t * 9) * .18 : 0));
+  }
+};
+const beast = (sp, x, y, o = {}) => at(x, y, () => { if (!o.nosh) shadow(44); if (o.m === 'scared' && o.shake !== 0) g.translate(sin(o.t * 40) * .8, 0); BEAST[sp](o.t || 0, o.m || 'ok', o.hurt, o.lame); }, (o.s || 1) * (o.flip ? -1 : 1), o.s || 1);
+
+/* Elves: the head keeper and the staff. Looks live in this table, so anyone is easy to change. */
+const ELF = {
+  keeper: {skin: '#c08a63', shade: '#9a6545', hair: '#d9cbb4', coat: '#8c2f26', trim: '#d09a4a', size: 1.12, lamp: true, hood: true},
+  cap: {skin: '#8a5a40', shade: '#6a4230', hair: '#2f1c1a', coat: '#8a4a30', trim: '#c9b08c', size: .95},
+  moss: {skin: '#d3a47e', shade: '#ab7a5a', hair: '#a8492b', coat: '#5e6335', trim: '#a9a860', size: .95},
+  fish: {skin: '#a9744f', shade: '#83553a', hair: '#8f8278', coat: '#5d4a40', trim: '#b7a283', size: .95},
+  tonic: {skin: '#d9b08f', shade: '#b0836a', hair: '#6b2f42', coat: '#5c2b3b', trim: '#d8703e', size: .95}
+};
+function elf(who, x, y, o) {
+  const e = ELF[who], t = o.t, w = o.walk ? sin(t * 13) : 0, hop = o.walk ? Math.abs(w) * 3.5 : sin(t * 2.5) * .6;
+  at(x, y, () => {
+    shadow(17);
+    L(`M-5 -14L${-6 + w * 7} -3`, INK, 9); L(`M5 -14L${6 - w * 7} -3`, INK, 9); L(`M-5 -14L${-6 + w * 7} -3`, '#3d2621', 5); L(`M5 -14L${6 - w * 7} -3`, '#3d2621', 5);
+    O(-4 + w * 7, -2, 6.5, 3.8, '#2b1814', 2); O(8 - w * 7, -2, 6.5, 3.8, '#2b1814', 2);
+    g.translate(0, -hop);
+    if (e.hood) D(`M-8 -38C-20 -26 -22 -12 ${-21 - w * 2} -5 -12 -9 -6 -7 0 -8L4 -36Z`, e.coat); // cloak
+    D('M-11 -12C-13 -26 -9 -37 0 -37S13 -26 12 -12Q0 -7 -11 -12Z', e.coat); L('M-10 -19H11', '#2b1814', 4); O(2, -19, 2.4, 2.4, e.trim); L('M1 -35V-23M-9 -12Q0 -8 10 -12', e.trim, 2);
+    L(`M-6 -30L${-9 - w * 4} -19`, INK, 8); L(`M-6 -30L${-9 - w * 4} -19`, e.coat, 4.5); O(-9 - w * 4, -17, 3, 3, e.skin, 1.5);
+    at(1, -47, () => {
+      if (!e.hood) D('M-14 -2C-18 10 -16 18 -12 22 -6 20 -4 14 -4 8Z', e.hair, 2.5); else D('M-13 2C-19 10 -14 18 -17 26 -9 24 -5 16 -5 8Z', e.hair, 2.5);
+      D('M-8 -4C-18 -8 -26 -15 -33 -17 -30 -7 -20 3 -8 5Z', e.skin, 2.5); D('M-11 -2C-18 -5 -23 -10 -28 -13 -25 -6 -18 0 -11 2Z', e.shade, 0);
+      D('M12 -4C18 -8 23 -14 28 -17 27 -8 20 2 13 4Z', e.skin, 2.5);
+      D('M-13 -2C-14 -15 -6 -19 2 -19S16 -14 15 -2C15 8 8 13 3 13S-12 9 -13 -2Z', e.skin);
+      D('M-14 0C-17 -16 -8 -23 3 -22 14 -21 18 -13 15 -4 12 -10 8 -12 5 -12 -1 -8 -8 -8 -10 -6 -11 -3 -12 0 -14 0Z', e.hair, 2.5);
+      if (e.hood) { L('M-13 -9Q2 -16 15 -9', e.trim, 2.5); O(6, -12.500, 2.4, 2.4, '#b5352b', 1); }
+      O(2, 0, 2.1, 3, INK); O(10, 0, 2, 3, INK); O(2.6, -1.2, .8, .8, '#fff0d8'); O(10.6, -1.2, .8, .8, '#fff0d8'); L('M-1 -5l5 1M8 -4l4 -1', e.hood ? '#a89880' : e.hair, 1.8);
+      L(o.hit ? 'M4 8q3 -3 6 0' : 'M3 6q4 4 7 0', '#4a2219', 1.8); O(-3, 5, 2.6, 1.8, '#b5503f66');
+    });
+    if (e.lamp && !o.nolamp) at(17, -22 + w, () => { L('M-12 -6L0 -2', INK, 8); L('M-12 -6L0 -2', e.coat, 4.5); O(0, -2, 3, 3, e.skin, 1.5); L('M0 0v4', INK, 2); D('M-5 4h10l-1 12h-8Z', '#f1a544', 2.5); O(0, 10, 2.5, 4, '#ffe6a8'); D('M-6 3h12v3h-12Z', '#3a2a24', 0); });
+    else { L(`M8 -30L${12 + w * 4} -19`, INK, 8); L(`M8 -30L${12 + w * 4} -19`, e.coat, 4.5); O(12 + w * 4, -17, 3, 3, e.skin, 1.5); }
+  }, e.size * (o.flip ? -1 : 1), e.size);
+}
+const CLOAK = ['#5c3a34', '#6b4a3a', '#4c3b3a', '#7a4a34', '#54452f', '#64343a'];
+function visitor(x, y, o) {
+  const w = o.walk ? sin(o.t * 9 + o.i) : 0;
+  at(x, y, () => {
+    shadow(15); g.translate(0, -Math.abs(w) * 2.5); O(-5 + w * 3, -1, 5, 3, '#271614', 2); O(5 - w * 3, -1, 5, 3, '#271614', 2);
+    D('M-15 -4C-14 -24 -10 -36 0 -36S14 -24 15 -4Q0 2 -15 -4Z', CLOAK[o.i % 6]); D('M2 -34q6 14 2 32', null, 2); 
+    O(1, -42, 10, 11, ['#c99a76', '#8a5d44', '#d8b48f', '#a67452'][o.i % 4], 2.5); O(4, -43, 1.6, 2, INK); O(9, -43, 1.6, 2, INK);
+    if (o.i % 3 === 0) D('M-14 -46q14 -7 29 0l-2 3q-13 -5 -25 0ZM-8 -48q0 -14 9 -14t9 14Z', '#3a2522', 2.5);
+    else if (o.i % 3 === 1) D('M-11 -34C-16 -56 -4 -58 2 -57 12 -56 13 -48 11 -47 2 -52 -4 -46 -3 -34Z', CLOAK[o.i % 6], 2.5);
+    else D('M-10 -42C-12 -56 12 -58 12 -46 4 -50 -4 -48 -6 -40Z', ['#3a231c', '#7a5636', '#8f8173'][o.i % 5 % 3], 2.5);
+    if (o.i % 4 === 2) L('M14 -28V0', '#6b4a30', 3);
+  }, o.flip ? -1 : 1, 1);
+}
+function crow(x, y, o) {
+  const f = sin(o.t * 16) * 9;
+  at(x, y, () => { if (!o.icon) shadow(9, .3); g.translate(0, -34); D(`M-4 -2C-10 ${-10 - f} -22 ${-12 - f} -28 ${-6 - f} -18 -2 -12 4 0 4Z`, '#2c1a1e', 2); D('M-16 2L-4 -5C2 -12 14 -10 13 -2 10 6 -4 8 -16 2Z', '#3a2428', 2.5); D('M12 -5l9 3 -9 2Z', '#c9a05a', 2); O(8, -5, 1.8, 1.8, '#f0c04c'); D(`M4 -1C0 ${-10 - f} -10 ${-14 - f} -18 ${-12 - f} -10 -4 -8 4 2 4Z`, '#4a2f33', 2); if (o.coin) O(18, 3, 5, 5, '#e0a63c', 2); }, o.flip ? -1 : 1, 1);
+}
+const poachers = {
+  net: {c: '#5a5232', hat: 0}, bow: {c: '#4a3440', hat: 1}, brute: {c: '#6b2f26', hat: 2}, bomb: {c: '#7a5a2a', hat: 1}, boss: {c: '#3b2320', hat: 3}
+};
+function poacher(x, y, o) {
+  const p = poachers[o.k], w = o.walk ? sin(o.t * 10) : 0, big = o.k === 'brute' ? 1.3 : o.k === 'boss' ? 1.65 : 1.05;
+  at(x, y, () => {
+    shadow(17); g.translate(0, -Math.abs(w) * 3); O(-6 + w * 4, -1, 6, 3.5, '#1f1110', 2); O(6 - w * 4, -1, 6, 3.5, '#1f1110', 2);
+    D('M-16 -5C-18 -24 -12 -34 0 -34S18 -24 16 -5Q0 0 -16 -5Z', p.c); L('M-14 -26L12 -8', '#a07a48', 4); O(-2, -17, 3, 3, '#c9b58d', 1.5);
+    O(2, -40, 11, 11, o.gas ? '#8a8f45' : '#c08e6c', 2.5); D('M-8 -38h20v8q-10 6 -20 0Z', '#33201e', 2); L('M-2 -46l6 2M14 -46l-5 2', INK, 2.5); O(2, -42, 1.7, 2, INK); O(9, -42, 1.7, 2, INK);
+    if (p.hat === 0) D('M-10 -45q12 -14 24 0Z', '#6d6140', 2.5);
+    if (p.hat === 1) D('M-14 -34C-18 -58 -2 -62 4 -58 14 -56 16 -48 13 -46 4 -52 -6 -48 -6 -34Z', p.c, 2.5);
+    if (p.hat === 2) { O(2, -48, 10, 5, '#77706a', 2.5); D('M-8 -48l-8 -10 12 4ZM12 -48l8 -10 -12 4Z', '#d9c7a0', 2); }
+    if (p.hat === 3) { D('M-16 -44C-18 -60 0 -66 6 -62 20 -60 22 -48 18 -44 8 -50 -6 -50 -16 -44Z', '#8a5a36', 2.5); L('M-14 -46q-12 10 -8 26', '#8a5a36', 7); L('M-20 -30l-3 8', '#c9b58d', 5); }
+    if (o.k === 'net') { L('M12 -20l12 -14', '#7a5636', 4); O(26, -38, 8, 9, '#c9b58d44', 2); }
+    if (o.k === 'bomb') { O(20, -22, 9, 9, '#5a3b34', 2.5); L('M20 -31q2 -7 7 -7', '#d9c7a0', 2.5); O(28, -39, 2.5, 2.5, '#f5b752'); }
+    if (o.k === 'bow') { L('M8 -18h20', '#7a5636', 5); L('M22 -30q12 12 0 24', '#c9b58d', 3); }
+    if (o.k === 'brute' || o.k === 'boss') { L('M14 -16l12 -20', '#6b4a30', 6); O(28, -40, 8, 8, '#77706a', 2.5); L('M28 -50v-4M37 -42h4M22 -46l-4 -4', '#b0a595', 3); }
+  }, big * (o.flip ? -1 : 1), big);
+}
+/* Small icons, about 24 across, centred */
+const ICON = {
+  cap() { D('M-4 0q-1 8 0 10 4 2 8 0 1 -4 0 -10Z', '#c9b08c', 2); D('M-12 1C-12 -12 12 -12 12 1 6 5 -6 5 -12 1Z', '#b5472f', 2.5); O(-5, -3, 2.3, 1.8, '#ecc69a'); O(3, -6, 2, 1.6, '#ecc69a'); O(6, -1, 1.7, 1.4, '#ecc69a'); },
+  moss() { L('M0 10Q-2 2 1 -4', '#7d5a38', 5); D('M0 2C-12 2 -14 -8 -10 -11 -4 -10 0 -6 0 2ZM1 0C2 -12 10 -14 13 -10 13 -3 8 1 1 0Z', '#83893f', 2.5); L('M-1 9l-5 3M1 9l5 3', '#7d5a38', 3); },
+  fish() { D('M-3 0L-13 -7V7Z', '#8f7f68', 2.5); D('M-8 0C-4 -9 8 -9 13 0 8 9 -4 9 -8 0Z', '#b7a283', 2.5); O(7, -2, 2, 2, INK); L('M1 -5q3 5 0 10', '#8f7f68', 2); },
+  tonic() { D('M-3.500 -11h7v7C11 0 11 11 0 11S-11 0 -3.500 -4Z', '#8a3a4a', 2.5); D('M-8 3q8 -4 16 0 0 6 -8 6t-8 -6Z', '#d8703e', 0); D('M-4 -14h8v4h-8Z', '#b8996b', 2); },
+  coin() { O(0, 0, 9, 9, '#d99a35', 2.5); O(0, 0, 5.5, 5.5, '#f0be5a'); D('M-1.500 -3h3v6h-3Z', '#b5782a', 0); },
+  bag() { D('M-10 -4H10L12 9Q0 14 -12 9Z', '#8a5a36', 2.5); D('M-11 -5Q0 -10 11 -5L8 4Q0 7 -8 4Z', '#a8713f', 2.5); O(0, 4, 2, 2, '#e0b25a'); L('M-8 -6Q0 -18 8 -6', '#8a5a36', 3); },
+  kit() { L('M-5 -7Q-5 -13 0 -13T5 -7', INK, 6); L('M-5 -7Q-5 -13 0 -13T5 -7', '#c9a06a', 2.5); D('M-12 -7H12V10H-12Z', '#a33a2c', 2.5); D('M-12 -7H12V-2H-12Z', '#7a2a20', 0); D('M0 8C-8 3 -6 -3 -2.500 -2.500 -.500 -2.500 0 0 0 0S.500 -2.500 2.500 -2.500C6 -3 8 3 0 8Z', '#f0dfba', 1.5); },
+  boot() { D('M-7 -11H3V1L11 4Q13 10 9 10H-7Z', '#8a4a34', 2.5); D('M-8 8H11V11H-8Z', '#3a2522', 1.5); L('M-4 -5h5M-4 -1h5', '#d9b98a', 2); },
+  sign() { L('M0 12V-10', '#6b4a30', 5); D('M-10 -11H7l6 5 -6 5H-10Z', '#b38a55', 2.5); L('M-6 -6h10', '#6b4a30', 2); },
+  crow() { at(-2, 22, () => crow(0, 0, {t: .1, icon: 1}), .75); },
+  key() { L('M-2 0H11V6M6 0V5', INK, 7); L('M-2 0H11V6M6 0V5', '#d0a04c', 3.5); O(-6, 0, 6, 6, '#d0a04c', 2.5); O(-6, 0, 2.5, 2.5, INK); },
+  heart() { D('M0 9C-14 0 -10 -10 -4 -9 -1 -9 0 -5 0 -5S1 -9 4 -9C10 -10 14 0 0 9Z', '#c0392b', 2.5); }, 
+  gone() { D('M0 9C-14 0 -10 -10 -4 -9 -1 -9 0 -5 0 -5S1 -9 4 -9C10 -10 14 0 0 9Z', '#3a1c1b', 2.5); },
+  moon() { O(0, 0, 11, 11, '#8c3a4a', 2.5); L('M0 0C4 -4 7 2 2 5 -5 8 -9 0 -5 -5 0 -10 9 -8 9 -1', '#f5b066', 2.8); O(0, 0, 1.8, 1.8, '#ffe6b8'); }
+};
+const icon = (k, x, y, s = 1) => at(x, y, ICON[k], s);
+const text = (s, x, y, size = 14, col = '#f0d3b0', al = 'center', outline = 4) => {
+  g.font = `800 ${size}px ui-rounded,"SF Pro Rounded",system-ui,sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
+  if (outline) { g.lineWidth = outline; g.strokeStyle = '#180a0a'; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y);
+};
+const box = (x, y, w, h, r, fill, lw = 0, line = INK) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (lw) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } if (fill) { g.fillStyle = fill; g.fill(); } };
+
+/* Soft light sprites */
+const glow = (c0, c1) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, c0); r.addColorStop(.45, c1); r.addColorStop(1, c1.replace(/[\d.]+\)$/, '0)')); x.fillStyle = r; x.fillRect(0, 0, 128, 128); return c; };
+const HOLE = glow('rgba(0,0,0,1)', 'rgba(0,0,0,.62)'), WARM = glow('rgba(255,140,60,.5)', 'rgba(200,70,30,.18)');
+
+/* Floors and walls are painted once per room and reused */
+const rng = s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296);
+function stone(w, h, wall, seed, tint, door) {
+  const c = document.createElement('canvas'), k = 1.5, r = rng(seed), old = g; c.width = w * k; c.height = (h + wall) * k; g = c.getContext('2d'); g.scale(k, k);
+  g.fillStyle = '#1f1110'; g.fillRect(0, 0, w, h + wall);
+  for (let y = 0, row = 0; y < h; y += 50, row++) for (let x = -(row % 2) * 33; x < w; x += 66) {
+    const v = r() * 12 | 0, [a, b, d] = tint; box(x + 1.5, wall + y + 1.5, 63, 47, 7, `rgb(${a + v},${b + v},${d + v})`);
+    if (r() < .5) { g.fillStyle = 'rgba(255,190,140,.045)'; g.fillRect(x + 6, wall + y + 4, 52, 3); }
+    if (r() < .16) L(`M${x + 12} ${wall + y + 3}l${6 + r() * 10} 14 -5 9 ${8 + r() * 12} 16`, 'rgba(15,6,6,.55)', 2);
+  }
+  for (let i = 0; i < w * h / 26000; i++) { const x = r() * w, y = wall + r() * h, s = 14 + r() * 34; O(x, y, s, s * .5, ['rgba(70,14,10,.28)', 'rgba(15,6,6,.35)', 'rgba(82,86,40,.22)'][r() * 3 | 0], 0, r()); O(x + s * .7, y + 5, s * .3, s * .16, 'rgba(15,6,6,.3)'); }
+  for (let i = 0; i < w * h / 52000; i++) { const x = 20 + r() * (w - 40), y = wall + 20 + r() * (h - 40), a = r() * 3; at(x, y, () => { if (r() < .6) { L('M-8 0H8', INK, 7); L('M-8 0H8', '#a8946f', 3.5); O(-8, -2, 2.6, 2.6, '#a8946f'); O(-8, 2, 2.6, 2.6, '#a8946f'); O(8, -2, 2.6, 2.6, '#a8946f'); O(8, 2, 2.6, 2.6, '#a8946f'); } else { O(0, 0, 6, 4.5, '#5a3b34', 2); O(8, 4, 3.5, 3, '#4b302b', 2); } }, .8, .8, a); }
+  if (wall) {
+    g.fillStyle = '#160b0b'; g.fillRect(0, 0, w, wall);
+    for (let y = 8, row = 0; y < wall - 4; y += 17, row++) for (let x = -(row % 2) * 20; x < w; x += 40) { const v = r() * 14 | 0; box(x + 1, y + 1, 38, 15, 3, `rgb(${72 + v},${44 + v},${39 + v})`); }
+    g.fillStyle = '#2a1816'; g.fillRect(0, 0, w, 9); g.fillStyle = 'rgba(12,4,5,.55)'; g.fillRect(0, wall - 5, w, 9); g.fillStyle = 'rgba(12,4,5,.25)'; g.fillRect(0, wall + 4, w, 10);
+    for (let i = 0; i < w / 90; i++) { const x = r() * w; D(`M${x} 9q4 ${14 + r() * 16} 8 0Z`, '#5b6033', 0); D(`M${x + 9} 9q3 ${8 + r() * 12} 7 0Z`, '#4c5130', 0); }
+    if (door) { g.fillStyle = '#271614'; g.fillRect(342, 0, 116, wall + 6); for (let y = 0; y < wall; y += 20) box(346, y + 1, 108, 18, 4, `rgb(${tint[0] - 6},${tint[1] - 6},${tint[2] - 5})`); D(`M330 0h14V${wall}h-14ZM456 0h14V${wall}h-14Z`, '#6b463c', 2.5); }
+  }
+  g = old; return c;
+}
+function torch(x, y, t) { const f = sin(t * 11 + x) * 2; at(x, y, () => { D('M-4 0h8l-2 18h-4Z', '#4a3026', 2.5); D(`M-8 0C-10 -12 -2 -14 ${f} -26 4 -16 10 -10 8 0Z`, '#d2572a', 0); D(`M-4 0C-5 -7 0 -8 ${f * .6} -15 3 -8 5 -6 4 0Z`, '#f5b752', 0); D('M-9 -1h18v5h-18Z', '#2d1c18', 2); }); }
+/* The portal: a wobbling swirl on the wall that hiccups every few seconds */
+function portal(x, y, t) {
+  const c = t % 5.2, h = c < .5 ? sin(c / .5 * Math.PI) : 0, blob = (rx, ry, fill, sp, lw) => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, w = 1 + sin(a * 3 + t * sp) * .045 + sin(a * 5 - t * sp * 1.3) * .03; g.lineTo(cos(a) * rx * w, sin(a) * ry * w); } g.closePath(); if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); } g.fillStyle = fill; g.fill(); };
+  at(x, y - h * 7, () => {
+    blob(56, 40, '#e08a48', 1.6, 4); blob(50, 35, '#a8433f', 2); blob(43, 29, '#6b2740', 2.3); blob(30, 20, '#3a1428', 2.6);
+    g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.lineWidth = 4 - k * .6; g.strokeStyle = ['#f5b066', '#e0705a', '#ffe0a8'][k]; g.beginPath(); for (let i = 0; i < 26; i++) { const q = i / 25, a = k * TAU / 3 + q * 4.4 - t * 1.5; g.lineTo(cos(a) * 44 * q, sin(a) * 30 * q); } g.stroke(); }
+    for (let i = 0; i < 6; i++) { const q = (t * .35 + i / 6) % 1, a = i * 2.4 + t * .8; O(cos(a) * 50 * (1 - q), sin(a) * 34 * (1 - q), 2.4 * (1 - q) + .6, 2.4 * (1 - q) + .6, '#ffe6b8'); }
+  }, 1 + h * .16, 1 + h * .2);
+  if (c < 1.3) { const q = c / 1.3; g.globalAlpha = 1 - q; text('hic!', x + 40, y - 34 - q * 20, 17, '#ffe0a8'); for (let i = 0; i < 4; i++) O(x - 30 + i * 18 + sin(i * 5) * 6, y - 30 - q * (26 + i * 7), 5 - i * .7, 5 - i * .7, '#e08a4888', 1.5); g.globalAlpha = 1; }
+}
+
+/* The head keeper's cat: orange and white. Trots, then sits, then curls up if you stand about */
+function cat(x, y, o) {
+  const t = o.t, OR = '#dd7a2c', ST = '#a94f18', WH = '#f8ead6', w = o.walk ? sin(t * 15) : 0, s = o.still || 0, blink = t % 3.7 < .14 || (!o.walk && s > 5);
+  const head = (hx, hy, r = 0) => at(hx, hy, () => {
+    D('M-10 -5L-11 -19 -2 -12Z', OR, 2.5); D('M10 -5L12 -19 3 -12Z', OR, 2.5); D('M-8 -9L-9 -15 -4 -11Z', '#eaa08c', 0); D('M8 -9L10 -15 5 -11Z', '#eaa08c', 0);
+    D('M-13 -1C-13 -11 -6 -13 1 -13S14 -10 14 0C14 7 8 10 1 10S-13 7 -13 -1Z', OR, 2.5);
+    D('M2 -9C4 -4 5 -1 10 1 14 4 9 9 2 9S-7 7 -6 3C-3 0 0 -3 2 -9Z', WH, 0); L('M-6 -11L-5 -7M-1 -12V-8M7 -11L6 -8', ST, 2); L('M-12 1L-8 1.5M-11 5L-8 4.5', ST, 2);
+    if (blink) L('M-6 -1q2.5 2.5 5 0M6 -1q2.5 2.5 5 0', INK, 2); else { O(-3.5, -1, 2.9, 3.3, '#a9b84a', 1.5); O(8, -1, 2.7, 3.3, '#a9b84a', 1.5); O(-3, -1, 1.1, 2.7, INK); O(8.4, -1, 1.1, 2.7, INK); }
+    D('M1.5 3H5L3.2 5Z', '#d9756b', 0); L('M3.2 5q-2 3 -4 1M3.2 5q2 3 4 1', INK, 1.5); L('M-7 4L-15 3M-7 6L-14 8M12 4L19 3M12 6L18 8', '#fff1de', 1);
+  }, 1, 1, r);
+  at(x, y, () => {
+    shadow(17, .35);
+    if (!o.walk && s > 9) { // asleep in a ball
+      const b = 1 + sin(t * 2) * .02; g.scale(1, b); D('M-22 -6C-22 -20 -8 -23 2 -22 16 -21 23 -13 22 -5 20 2 -20 2 -22 -6Z', OR, 2.5); L('M-10 -21L-8 -14M-2 -22L-1 -15M6 -22L6 -16', ST, 2.5); D('M-14 -2C-8 -7 4 -7 10 -3 4 1 -10 1 -14 -2Z', WH, 0); head(11, -9, .18); L('M-20 -5C-18 3 -4 3 2 0', INK, 9); L('M-20 -5C-18 3 -4 3 2 0', OR, 5.5); L('M-2 1.5L2 0', WH, 5.5);
+      g.globalAlpha = .7; for (let i = 0; i < 2; i++) { const q = (t * .4 + i * .5) % 1; g.globalAlpha = .7 * (1 - q); L(`M${22 + q * 8 | 0} ${-28 - q * 16 | 0}h5l-5 6h5`, '#f3d9ae', 1.8); } g.globalAlpha = 1; return;
+    }
+    if (!o.walk && s > .7) { // sitting
+      const f = Math.round(sin(t * 2.2) * 5); L(`M-9 -3C-20 -1 -26 -5 -25 ${-13 + f}`, INK, 8.5); L(`M-9 -3C-20 -1 -26 -5 -25 ${-13 + f}`, OR, 5); O(-25, -13 + f, 2.7, 2.7, WH);
+      D('M-13 -1C-17 -14 -8 -27 2 -29 10 -27 12 -12 10 -1Z', OR, 2.5); L('M-12 -13L-6 -12M-9 -20L-4 -18', ST, 2.5); D('M2 -27C9 -24 10 -10 8 -2H-1C-1 -10 -2 -20 2 -27Z', WH, 0); L('M2 -10V-3', INK, 1.5); O(-1, -2, 4.5, 2.8, WH, 2); O(7, -2, 4.5, 2.8, WH, 2); head(3, -35); return;
+    }
+    const hop = Math.abs(w) * 2, a = Math.round(w * 7), leg = (lx, d, c, sock) => { L(`M${lx} -13L${lx + d} -3`, INK, 7.5); L(`M${lx} -13L${lx + d} -3`, c, 4.5); if (sock) O(lx + d, -3, 3, 2.8, WH); };
+    leg(-9, -a, ST, 1); leg(10, a, ST, 1); g.translate(0, -hop);
+    const f = Math.round(sin(t * 6) * 3); L(`M-15 -19C-24 -21 -27 -30 ${-23 + f} -38`, INK, 8.5); L(`M-15 -19C-24 -21 -27 -30 ${-23 + f} -38`, OR, 5); O(-23 + f, -38, 2.7, 2.7, WH);
+    D('M-18 -15C-19 -24 -10 -26 2 -25 13 -26 18 -22 17 -14 15 -8 -16 -8 -18 -15Z', OR, 2.5); D('M-13 -11C-6 -14 8 -14 16 -16 15 -9 -8 -8 -13 -11Z', WH, 0); L('M-11 -24L-10 -18M-4 -25L-3 -19M3 -25L3 -20', ST, 2.5);
+    g.translate(0, hop); leg(-13, a, OR, 1); leg(14, -a, OR, 1); head(16, -28 - hop);
+  }, (o.flip ? -1 : 1) * .92, .92);
+}
+/* ---------- The sanctuary: rules, movement, money ---------- */
+const KEY = 'mending-monsters-v1', rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const resident = id => { const r = RESIDENTS[id]; return {res: id, sp: r.sp, name: r.name, wound: r.wound, wing: r.wing, stage: 0, need: {...(TREAT[r.wing] || [{}])[0]}, rest: 0}; };
+function fresh() {
+  const s = {v: 1, coins: 0, rel: 0, open: 1, up: {}, pens: {}, book: {}, arrived: {1: 0, 2: 0, 3: 0}, calls: {}, lv: {}, fail: {}, feedCd: 0, board: {}, dest: 1, crew: {}, alum: [], almT: 60, askT: 60, asks: 0, story: {}, won: {}, furrier: 0, fed: 0, pot: {cap: 6, moss: 6, out: 4}, snd: false, seen: {}, loose: 0, resting: false};
+  for (const k in UPS) s.up[k] = 0;
+  s.pens.p0 = {b: {...resident('harrow'), stage: 3, settled: true, need: {cap: 3}, clock: 0}};
+  s.pens.p10 = {};
+  return s;
+}
+let S = fresh();
+const me = {x: 296, y: ry(0) + 300, bag: [], dir: 1, walk: false, act: 0, still: 0, trail: []};
+const puss = {x: 262, y: ry(0) + 306, dir: 1, walk: false, still: 0}; // the cat, always a few steps behind
+let coins = [], fly = [], floats = [], folk = [], staff = [], crows = [], spawn = 1, T = 0, bedNodes = {}, padOut = null, boardLock = false, tableLock = false, potT = 0, saveT = 0;
+for (const b of BEDS) bedNodes[b.k] = Array.from({length: 16}, (_, i) => ({x: b.x + 16 + i % 4 * 36 + (i * 7 % 5) * 2 - 4, y: b.y + 18 + (i / 4 | 0) * 28 + (i * 5 % 4) * 2, grow: 1, i}));
+
+const save = () => {
+  const s = JSON.parse(JSON.stringify(S, (k, v) => k === 'follow' || k === 'pos' || k === 'later' ? undefined : v)); s.loose = coins.reduce((a, c) => a + c.v, 0);
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return s;
+};
+function load(d) {
+  try { d = d || JSON.parse(localStorage.getItem(KEY)); } catch (e) { d = null; }
+  // First visit to this version: carry on from version 1 if this browser has it
+  if (!d) try { d = JSON.parse(localStorage.getItem('dungeon-wildlife-rescue-v1')); if (d) { d.lv = {hunt: 1 + Math.min(4, d.rel >> 2), raid: 1 + Math.min(4, d.raids || 0)}; delete d.raids; } } catch (e) { d = null; }
+  if (!d || d.v !== 1) return;
+  const f = fresh(); S = {...f, ...d, up: {...f.up, ...d.up}, pot: {...f.pot, ...d.pot}}; coins = [];
+  for (const k in S.lv) S.won[k] = S.won[k] || Math.max(0, S.lv[k] - 1); for (const u in JOBS) if (S.up[u] && !S.crew[JOBS[u]]) S.crew[JOBS[u]] = {who: 0, mood: 3}; S.calls = {}; if (S.open < 2) S.dest = 1;
+  for (const k in S.pens) if (S.pens[k].b) delete S.pens[k].b.later; // timed on a clock that restarts at zero
+  if (S.loose > 0) coins.push({x: 330, y: ry(0) + 180, v: S.loose, t: 1}); S.loose = 0;
+}
+const packed = n => S.up.kit > KIT.findIndex(i => i.n === n), kitFor = k => KIT.filter((i, n) => i.k === k && n < S.up.kit);
+const cap = () => CAPACITY[S.up.satchel] || 24, pens = () => PENS.filter(p => S.pens[p.id]), penBeasts = () => pens().filter(p => S.pens[p.id].b).map(p => ({p, b: S.pens[p.id].b}));
+const freePens = () => pens().filter(p => !S.pens[p.id].b);
+const wants = (b, k) => !b.follow && b.need && b.need[k] > 0 && !(b.rest > 0);
+const hungry = b => Object.values(b.need || {}).some(n => n > 0);
+const viewable = b => !b.follow && (b.settled ? !hungry(b) : b.stage >= 1);
+const mood = b => b.rest > 0 ? 'sleep' : b.settled ? hungry(b) ? 'ok' : 'happy' : b.stage === 0 ? 'scared' : b.stage >= 3 ? 'happy' : 'ok';
+const float = (s, x, y, col) => floats.push({s, x, y, t: 0, col});
+const upOpen = u => { const l = S.up[u.k]; return l < u.cost.length && S.open > u.room && (!u.req || u.req(S)) && !(u.door && S.open > u.door); };
+const pads = () => {
+  const o = [];
+  for (const k in UPS) if (upOpen(UPS[k])) { const u = UPS[k]; o.push({id: k, x: u.x, y: u.y, cost: u.cost[S.up[k]], n: k === 'kit' ? 'Pack: ' + KIT[S.up[k]].n.toLowerCase() : S.up[k] && u.n2 || u.n, ic: u.ic, lock: u.rel > S.rel ? u.rel : 0, u}); }
+  for (const p of PENS) if (S.open > p.room && !S.pens[p.id]) o.push({id: p.id, x: p.fx, y: p.fy, cost: p.cost, n: 'Clear a pen', ic: 'key', pen: p});
+  return o;
+};
+S.paid = {};
+const PAUSE = .9; // seconds to stand on a pad before it takes coins
+function bought(pad) {
+  me.spent = true; // step off before the same spot can sell anything else
+  delete S.paid[pad.id]; snd('buy');
+  if (pad.pen) { S.pens[pad.id] = {}; float('Pen ready', pad.x, pad.y - 30, '#f5c98a'); }
+  else {
+    S.up[pad.id]++;
+    if (pad.u.door) { S.open = pad.u.door + 1; S.dest = pad.u.door; if (S.open > 1) S.pens['p' + pad.u.door + '0'] = S.pens['p' + pad.u.door + '0'] || {}; card(ROOMS[pad.u.door].n, ['', 'Six cold cells and a bed of mossroot. It’ll do nicely. One pen is ready, so check the rescue board for someone to put in it.', 'Black water, slippery steps and plenty of cavefish. Beasts from the deep places can heal here.', 'An open tower with a cauldron in the middle. Brew cap and mossroot into tonic for the winged ones.'][pad.u.door], [['Carry on']]); }
+    else if (pad.id === 'kit') { const i = KIT[S.up.kit - 1]; card(`Packed: ${i.n.toLowerCase()}`, `${i.d} It’s in your rescue kit for good.`, [['Carry on']], {icon: 'kit'}); }
+    else if (JOBS[pad.id] && S.up[pad.id] === 1) hire(JOBS[pad.id]);
+    else float(pad.n, pad.x, pad.y - 30, '#f5c98a');
+    crew();
+  }
+  save();
+}
+// Staff appear once they're hired
+function crew() {
+  const want = [['capper', 'cap'], ['mosser', 'moss'], ['fisher', 'fish'], ['brewer', 'tonic']];
+  for (const [u, k] of want) { let e = staff.find(e => e.k === k); if (S.crew[k]) ELF[k] = {...LOOK0[k], ...who(k).look}; if (S.up[u] && S.crew[k] && !e) { const b = home(k); staff.push(e = {k, x: b.x, y: b.y, bag: 0, path: [], act: 0, dir: 1}); } if (e) { e.max = Math.round((S.up[u] > 1 ? 10 : 5) * who(k).max); e.sp = (S.up[u] > 1 ? 165 : 115) * who(k).sp * (.82 + .06 * cheer(k)); } }
+  while (crows.length < S.up.crow) crows.push({x: 600, y: ry(0) + 500, got: 0, dir: 1});
+}
+const home = k => k === 'tonic' ? {x: 400, y: ry(3) + 432} : k === 'fish' ? {x: 312, y: ry(2) + 400} : {x: 400, y: ry(k === 'cap' ? 0 : 1) + 390};
+
+// Walkers follow the aisles and use the middle doorway
+function route(a, b) {
+  const pts = []; let r = roomAt(a.y), side = a.x < 400 ? 285 : 515; const goal = roomAt(b.y), bs = b.x < 400 ? 285 : 515;
+  while (r !== goal) { const up = goal > r; pts.push({x: side, y: ry(r) + (up ? 120 : 510)}, {x: 400, y: ry(r) + (up ? -30 : 630)}); r += up ? 1 : -1; side = bs; pts.push({x: bs, y: ry(r) + (up ? 510 : 120)}); }
+  if (side !== bs) pts.push({x: side, y: ry(r) + 285}, {x: bs, y: ry(r) + 285});
+  pts.push({x: b.x, y: b.y}); return pts;
+}
+// Which way the player should head: the target itself, or the doorway leading to it
+const towards = (a, b) => { const r = roomAt(a.y), q = roomAt(b.y); return r === q ? b : {x: 400, y: q > r ? ry(r) - WALL - 20 : ry(r) + RH + 30}; };
+function follow(e, sp, dt) {
+  const p = e.path[0]; e.walk = !!p; if (!p) return true;
+  const d = dist(e, p), s = sp * dt; if (Math.abs(p.x - e.x) > 2) e.dir = p.x > e.x ? 1 : -1;
+  if (d <= s) { e.x = p.x; e.y = p.y; e.path.shift(); } else { e.x += (p.x - e.x) / d * s; e.y += (p.y - e.y) / d * s; }
+  return !e.path.length;
+}
+const SOLID = [...PENS, ...BEDS.filter(b => b.solid), POT];
+function dropSpare(keep) {
+  const need = {}, have = {}; for (const {b} of penBeasts()) for (const k in b.need || {}) need[k] = (need[k] || 0) + b.need[k];
+  for (const k of me.bag) have[k] = (have[k] || 0) + 1;
+  const i = me.bag.findIndex(k => k !== keep && have[k] > (need[k] || 0)); if (i >= 0) me.bag.splice(i, 1);
+}
+function push(m, r, list) {
+  for (const o of list) { const nx = clamp(m.x, o.x, o.x + o.w), ny = clamp(m.y, o.y, o.y + o.h), dx = m.x - nx, dy = m.y - ny, d = Math.hypot(dx, dy);
+    if (d >= r) continue;
+    if (d > 0) { m.x = nx + dx / d * r; m.y = ny + dy / d * r; }
+    else { const e = [[m.x - o.x + r, -1, 0], [o.x + o.w - m.x + r, 1, 0], [m.y - o.y + r, 0, -1], [o.y + o.h - m.y + r, 0, 1]].sort((a, b) => a[0] - b[0])[0]; m.x += e[1] * e[0]; m.y += e[2] * e[0]; } }
+}
+function walls(m, oy) {
+  m.x = clamp(m.x, 18, RW - 18); m.y = clamp(m.y, 16, ry(0) + RH - 12);
+  for (let i = 0; i < 3; i++) { const y1 = ry(i) + 14, y0 = ry(i) - WALL - 8; if (m.y <= y0 || m.y >= y1) continue; if (S.open > i + 1 && Math.abs(m.x - 400) < 62) m.x = clamp(m.x, 358, 442); else m.y = oy >= ry(i) - 30 ? y1 : y0; }
+}
+const nearRect = (m, r, d) => dist(m, {x: clamp(m.x, r.x, r.x + r.w), y: clamp(m.y, r.y, r.y + r.h)}) < d;
+
+// Handing something over. Returns true if it was wanted.
+function give(b, p, k) {
+  if (!wants(b, k)) return false;
+  b.need[k]--; S.fed++;
+  if (!hungry(b)) {
+    if (b.settled) { b.clock = b.res === 'harrow' && S.fed < 8 ? 45 : 80; float('Content', p.cx, p.y + 60, '#f5c98a'); }
+    else { b.rest = REST[b.stage] * (1 - .08 * (b.trust || 0)); b.ask = null; float('Resting', p.cx, p.y + 60, '#f5c98a'); }
+    snd('good');
+  }
+  return true;
+}
+const addCoins = (p, v) => { let c = coins.length > 45 && coins[coins.length - 1]; if (c) c.v += v; else coins.push({x: p.fx + rnd(-26, 26), y: p.fy + rnd(-50, 60), v, t: 0}); };
+const throwItem = (k, a, b, ya = -40, yb = -30) => fly.push({k, x0: a.x, y0: a.y + ya, x1: b.x, y1: b.y + yb, t: 0});
+
+function newBeast(room, noRes) {
+  const out = penBeasts().map(o => o.b), here = [...out, ...Object.values(S.board).flatMap(o => Object.values(o)).filter(Boolean)].map(b => b.sp), r = WING_RESIDENT[room];
+  if (!noRes && S.arrived[room] >= 2 && !out.some(b => b.res === r)) return resident(r);
+  let sp = Object.keys(SPECIES).filter(k => SPECIES[k].wing === room);
+  const least = Math.min(...sp.map(k => (S.book[k] || 0) + here.filter(h => h === k).length)); sp = pickOne(sp.filter(k => (S.book[k] || 0) + here.filter(h => h === k).length === least));
+  const used = [...out, ...S.alum, ...Object.values(S.board).flatMap(o => Object.values(o)).filter(Boolean)].map(b => b.name);
+  return {sp, name: pickOne(NAMES.filter(n => !used.includes(n))), wound: pickOne(WOUNDS[sp]), wing: room, stage: 0, need: {...TREAT[room][0]}, rest: 0};
+}
+const CALLS = ['hunt', 'raid', 'jump', 'lava', 'run'];
+// The board offers two at a time. A win sends both to the back of the line, so every game comes round.
+const offered = () => { if (!S.line) S.line = CALLS.slice().sort((a, b) => (S.won[a] || 0) - (S.won[b] || 0)); return S.line.slice(0, 2); };
+// The calls on the rescue board. They stay put until answered.
+function calls() {
+  const free = r => freePens().some(p => p.room === r); if (!free(S.dest)) { const r = [3, 2, 1].find(free); if (r && !S.look) S.dest = r; } const rooms = free(S.dest) ? [S.dest] : []; S.calls = S.board[S.dest] = S.board[S.dest] || {};
+  const pair = offered(); for (const k in S.calls) if (!pair.includes(k)) delete S.calls[k];
+  for (const k of pair) {
+    const c = S.calls[k]; if (c && rooms.includes(c.wing) && !(c.res && penBeasts().some(o => o.b.res === c.res))) continue;
+    S.calls[k] = rooms.length ? newBeast(pickOne(rooms), Object.values(S.calls).some(c => c && c.res)) : null;
+  }
+  return S.calls;
+}
+function arrive(kind) {
+  if (offered().includes(kind)) S.line.push(...S.line.splice(0, 2));
+  const b = S.calls[kind], p = freePens().find(p => p.room === b.wing); S.calls[kind] = null; if (!p) return null; for (const r in S.board) for (const k in S.board[r]) if (b.res && S.board[r][k] && S.board[r][k].res === b.res) S.board[r][k] = null; nature(b); b.ask = 'dx'; if (kind === 'hunt') trust(b, 1);
+  S.pens[p.id].b = b; S.arrived[b.wing]++; save(); return p;
+}
+function release(p, b) {
+  S.pens[p.id].b = null; S.rel++; if (b.trust >= 3 && S.alum.length < 12) S.alum.push({sp: b.sp, name: b.name, tm: b.tm, wing: b.wing}); S.almT = Math.min(S.almT, 75); S.book[b.sp] = (S.book[b.sp] || 0) + 1; const pay = [0, 45, 240, 700][b.wing]; S.coins += pay; snd('free');
+  C = {sp: b.sp, name: b.name, line: SPECIES[b.sp].home, pay, t: 0, full: S.book[b.sp] === 1 && Object.keys(S.book).length === Object.keys(SPECIES).length}; document.body.classList.add('cine'); letGo();
+  save();
+}
+
+function step(dt, inp) {
+  T += dt;
+  // Head keeper
+  const v = SPEED[S.up.boots] || 265, m = Math.hypot(inp.x, inp.y), oy = me.y;
+  me.walk = m > .12;
+  if (me.walk) { const k = Math.min(1, m) / m * v * dt; me.x += inp.x * k; me.y += inp.y * k; if (Math.abs(inp.x) > .15) me.dir = inp.x > 0 ? 1 : -1; me.still = 0; } else me.still += dt;
+  push(me, 14, SOLID); walls(me, oy);
+  const l = me.trail[me.trail.length - 1]; if (!l || dist(l, me) > 9) { me.trail.push({x: me.x, y: me.y}); if (me.trail.length > 90) me.trail.shift(); }
+  // The cat keeps to the path just walked, behind any beasts on their way to the portal
+  { const n = penBeasts().filter(o => o.b.follow).length, tr = me.trail[Math.max(0, me.trail.length - 5 - n * 9)] || me, d = dist(puss, tr);
+    if (d > 700) { puss.x = tr.x; puss.y = tr.y; }
+    puss.walk = d > (puss.walk ? 5 : 26); if (puss.walk) { const s = Math.min(d, v * 1.1 * dt * Math.max(.7, d / 90)); puss.x += (tr.x - puss.x) / d * s; puss.y += (tr.y - puss.y) / d * s; if (Math.abs(tr.x - puss.x) > 3) puss.dir = tr.x > puss.x ? 1 : -1; puss.still = 0; } else puss.still += dt; }
+  // Picking
+  me.act -= dt;
+  if (me.act <= 0) {
+    let did = false;
+    const at = BEDS.find(b => S.open > b.room && nearRect(me, b, b.solid ? 34 : 12));
+    if (at && me.bag.length >= cap()) { dropSpare(at.k); } // a full satchel drops what nobody needs
+    if (me.bag.length < cap()) for (const b of BEDS) if (S.open > b.room && nearRect(me, b, b.solid ? 34 : 12)) {
+      const n = bedNodes[b.k].filter(n => n.grow >= 1 && dist(n, me) < b.reach).sort((a, c) => dist(a, me) - dist(c, me))[0];
+      if (n) { n.grow = 0; me.bag.push(b.k); throwItem(b.k, n, me, 0, -60); snd('pick'); did = true; break; }
+    }
+    if (!did && S.open > 3 && nearRect(me, POT, 30)) {
+      if (S.pot.out > 0 && me.bag.length >= cap()) dropSpare('tonic');
+      const i = me.bag.findLastIndex(k => (k === 'cap' || k === 'moss') && S.pot[k] < 12);
+      if (S.pot.out > 0 && me.bag.length < cap()) { S.pot.out--; me.bag.push('tonic'); throwItem('tonic', {x: 400, y: ry(3) + 370}, me); snd('pick'); did = true; }
+      else if (i >= 0) { const k = me.bag.splice(i, 1)[0]; S.pot[k]++; throwItem(k, me, {x: 400, y: ry(3) + 370}); did = true; }
+    }
+    if (!did) for (const {p, b} of penBeasts()) if (nearRect(me, p, 66)) {
+      const i = me.bag.findLastIndex(k => wants(b, k));
+      if (i >= 0) { const k = me.bag.splice(i, 1)[0]; throwItem(k, me, {x: p.cx, y: p.y + 150}, -60); give(b, p, k); snd('give'); did = true; break; }
+      if (b.stage >= 3 && !b.settled && !b.follow && !(b.rest > 0) && me.still > .1 && T > (b.later || 0) && (b.later = T + 6, ready(p, b))) { b.follow = true; b.pos = {x: p.cx, y: p.y + 160, dir: p.side}; float(`${b.name} is following you`, p.cx, p.y + 60, '#f5c98a'); snd('good'); }
+    }
+    if (did) me.act = .11;
+  }
+  for (const k in bedNodes) for (const n of bedNodes[k]) if (n.grow < 1) n.grow = Math.min(1, n.grow + dt / 4);
+  // Beasts
+  let fi = 0;
+  for (const {p, b} of penBeasts()) {
+    if (b.rest > 0) { b.rest -= dt; if (b.rest <= 0) {
+      b.stage++; snd('good');
+      if (b.stage < 3) { b.need = {...TREAT[b.wing][b.stage]}; b.ask = 'care'; float(STAGE[b.stage], p.cx, p.y + 60, '#f5c98a'); }
+      else if (b.res) { b.settled = true; b.need = {}; b.clock = 60; const r = RESIDENTS[b.res]; card(`${b.name} is staying`, r.story, [['Welcome home, ' + b.name]], {sp: b.sp, m: 'happy', note: 'A permanent resident. ' + r.raid}); save(); }
+      else { b.need = {}; float('Ready to go home', p.cx, p.y + 60, '#ffe0a0'); }
+    } }
+    if (b.settled && !hungry(b) && (b.clock -= dt) <= 0) b.need = {[eats(b)]: 3 + (b.wing > 0 ? 1 : 0)};
+    if (b.follow) {
+      const q = b.pos, tr = me.trail[Math.max(0, me.trail.length - 7 - fi * 8)] || me, d = dist(q, tr); fi++;
+      b.walk = d > 6; if (d > 6) { const s = Math.min(d, v * 1.15 * dt * Math.max(1, d / 160)); q.x += (tr.x - q.x) / d * s; q.y += (tr.y - q.y) / d * s; if (Math.abs(tr.x - q.x) > 3) q.dir = tr.x > q.x ? 1 : -1; }
+      if (dist(me, GATE) < 62 && dist(q, GATE) < 130) { release(p, b); break; }
+    }
+  }
+  // Cauldron
+  if (S.open > 3) { if (S.up.brewer && S.pot.out < 8 && !S.pot.cap && !S.pot.moss) potT += dt * .4; else if (S.pot.cap && S.pot.moss && S.pot.out < 12) potT += dt; if (potT > 1.6) { potT = 0; if (S.pot.cap && S.pot.moss) { S.pot.cap--; S.pot.moss--; } S.pot.out++; } }
+  // Coins and the crow
+  for (const c of coins) { c.t += dt; if (c.t > .3 && dist(c, me) < 74) { c.go = (c.go || 0) + dt * 5; const d = dist(c, me); c.x += (me.x - c.x) * Math.min(1, c.go * .25); c.y += (me.y - 16 - c.y) * Math.min(1, c.go * .25); if (d < 24) { S.coins += c.v; c.dead = 1; snd('coin'); } } }
+  for (const c of crows) {
+    if (!c.to || c.to.dead) c.to = coins.filter(k => k.t > 2 && !crows.some(o => o !== c && o.to === k)).sort((a, b) => dist(a, c) - dist(b, c))[0];
+    const to = c.to || {x: me.x - 46 - 30 * crows.indexOf(c), y: me.y + 6}, d = dist(c, to), s = 210 * dt; c.fly = d > 5;
+    if (Math.abs(to.x - c.x) > 4) c.dir = to.x > c.x ? 1 : -1; if (d > 4) { c.x += (to.x - c.x) / d * Math.min(s, d); c.y += (to.y - c.y) / d * Math.min(s, d); }
+    if (c.to && d < 10) { S.coins += c.to.v; c.to.dead = 1; float('+' + c.to.v, c.x, c.y - 50, '#f0be5a'); c.to = null; }
+  }
+  coins = coins.filter(c => !c.dead);
+  // Paying for things: stand still on a pad
+  const pad = pads().find(p => dist(p, me) < 40);
+  if (!pad || padOut !== pad.id) { padOut = pad ? pad.id : null; me.payT = 0; me.spent = false; }
+  if (me.walk) me.payT = 0; else if (pad && !pad.lock && !me.spent) me.payT += dt; // no coins move until you've stood still for a moment
+  if (pad && me.payT > PAUSE && !pad.lock && !me.spent) {
+    const paid = S.paid[pad.id] || 0, left = pad.cost - paid;
+    if (S.coins >= 1) { me.owe = (me.owe || 0) + Math.max(12, pad.cost / 1.1) * dt; const n = Math.min(left, S.coins, Math.floor(me.owe)); if (n > 0) { me.owe -= n; S.coins -= n; S.paid[pad.id] = paid + n; if (T - (me.lastC || 0) > .07) { throwItem('coin', me, pad, -30, 0); me.lastC = T; } if (S.paid[pad.id] >= pad.cost) bought(pad); } }
+  }
+  // Rescue board
+  const nb = Math.hypot(me.x - BOARD.zx, me.y - BOARD.zy) < 42 && S.open > 1;
+  if (!nb) boardLock = false; else if (!boardLock && me.still > .15) { boardLock = true; openBoard(); }
+  // Healer's table
+  S.feedCd = Math.max(0, S.feedCd - dt); const nt = Math.hypot(me.x - TABLE.zx, me.y - TABLE.zy) < 38 && S.rel > 0;
+  if (!nt) tableLock = false; else if (!tableLock && me.still > .15) { tableLock = true; openTable(); }
+  happenings(dt);
+  // Visitors
+  const sights = penBeasts().filter(o => viewable(o.b)), maxFolk = Math.min(18, sights.length ? 1 + sights.length * 3 + S.up.sign * 2 : 0);
+  if ((spawn -= dt) <= 0) { spawn = (S.slow > 0 ? 1.8 : 1) * rnd(1, 2) / (1 + S.up.sign * .25); if (folk.length < maxFolk) {
+    const o = pickOne(sights), e = {x: 400 + rnd(-30, 30), y: ry(0) + RH + 20, i: Math.random() * 60 | 0, st: 0, p: o.p, sp: rnd(80, 105), dir: 1};
+    e.path = route({x: e.x, y: ry(0) + RH - 40}, {x: o.p.fx + rnd(-14, 22) * o.p.side, y: o.p.fy + rnd(-70, 70)}); folk.push(e); } }
+  for (const e of folk) {
+    if (e.st === 0 && follow(e, e.sp, dt)) { e.st = 1; e.w = rnd(3, 5.5); e.dir = -e.p.side; }
+    else if (e.st === 1) { e.walk = false; if ((e.w -= dt) <= 0) { const b = S.pens[e.p.id].b; if (b && viewable(b)) { addCoins(e.p, Math.round(FEE[e.p.room] * (1 + S.up.sign * .25))); e.love = 1.2; } e.st = 2; e.path = route(e, {x: 400 + rnd(-40, 40), y: ry(0) + RH - 20}); e.path.push({x: 400, y: ry(0) + RH + 40}); } }
+    else if (e.st === 2) { if (e.love > 0) e.love -= dt; if (follow(e, e.sp, dt)) e.dead = 1; }
+  }
+  folk = folk.filter(e => !e.dead);
+  // Staff
+  for (const e of staff) {
+    if (S.ask && S.ask.k === e.k && dist(e, me) < 130) { e.walk = false; e.dir = me.x > e.x ? 1 : -1; continue; }
+    if (!follow(e, e.sp, dt)) continue; if ((e.act -= dt) > 0) continue; e.act = .16;
+    const need = penBeasts().filter(o => wants(o.b, e.k)).sort((a, b) => dist({x: a.p.fx, y: a.p.fy}, e) - dist({x: b.p.fx, y: b.p.fy}, e)), h = home(e.k), atHome = dist(e, h) < 8; let total = need.reduce((a, o) => a + o.b.need[e.k], 0);
+    if (!need.length && S.open > 3 && (e.k === 'cap' || e.k === 'moss') && S.pot[e.k] < 8) { need.push({p: {...POT, fx: 312, fy: ry(3) + 400, cx: 400}, pot: true, b: {need: {[e.k]: 8 - S.pot[e.k]}}}); total = 8 - S.pot[e.k]; } // spare hands stock the cauldron
+    const near = need.find(o => nearRect(e, o.p, 66));
+    if (e.bag && near && near.pot) { e.bag--; S.pot[e.k]++; throwItem(e.k, e, {x: 400, y: ry(3) + 370}); e.act = .22; continue; }
+    if (e.bag && near) { e.bag--; throwItem(e.k, e, {x: near.p.cx, y: near.p.y + 150}); give(near.b, near.p, e.k); e.act = .22; continue; }
+    if (e.bag && need.length && (!atHome || e.bag >= Math.min(e.max, total))) { e.path = route(e, {x: need[0].p.fx, y: need[0].p.fy}); continue; }
+    if (!atHome && e.bag < e.max) { e.path = route(e, h); continue; }
+    if (atHome && e.bag < e.max) { if (e.k === 'tonic') { if (S.pot.out > 0) { S.pot.out--; e.bag++; } } else { const n = bedNodes[e.k].find(n => n.grow >= 1); if (n) { n.grow = 0; e.bag++; throwItem(e.k, n, e, 0, -50); } } e.act = .4; }
+  }
+  for (const f of fly) f.t += dt * 3.2; fly = fly.filter(f => f.t < 1); for (const f of floats) f.t += dt; floats = floats.filter(f => f.t < 1.8);
+  if ((saveT += dt) > 6) { saveT = 0; save(); }
+}
+
+// One gentle suggestion at a time
+function goal() {
+  const pb = penBeasts(), h = S.pens.p0.b, has = k => me.bag.includes(k), src = k => { const h = home(k); return {x: h.x, y: h.y - (k === 'tonic' ? 0 : 0)}; };
+  const door = pads().find(p => p.id === 'door1'), feed = (o, name) => { const ks = Object.keys(o.b.need).filter(k => o.b.need[k] > 0), k = ks.find(has); if (k) return {s: `Take the ${ITEMS[k].n} to ${name}`, x: o.p.fx, y: o.p.fy}; const w = ks[0]; if (w === 'tonic' && !S.pot.out) { if (!S.pot.cap && !has('cap')) return {s: 'Tonic needs gloomcaps in the cauldron', ...src(has('cap') ? 'tonic' : 'cap')}; if (!S.pot.moss && !has('moss')) return {s: 'Tonic needs mossroot in the cauldron', ...src('moss')}; return {s: 'Add caps and mossroot to the cauldron', ...src('tonic')}; } return {s: `${name} needs ${ITEMS[w].n}`, ...src(w)}; };
+  const fo = pb.find(o => o.b.follow); if (fo) return {s: `Lead ${fo.b.name} to the ${PORTAL}`, x: GATE.x, y: GATE.y};
+  if (S.open < 2) {
+    if (hungry(h)) return S.fed < 3 && !has('cap') ? {s: 'Pick gloomcaps for Harrow the griffin', ...src('cap')} : feed({p: PENS[0], b: h}, 'Harrow');
+    if (door && S.coins + (S.paid.door1 || 0) >= door.cost) return {s: 'Stand on the key to open the Cells', x: door.x, y: door.y};
+    if (coins.length) return {s: 'Collect the coins visitors leave', x: coins[0].x, y: coins[0].y};
+    return {s: 'Visitors pay to meet Harrow while she’s fed'};
+  }
+  const rd = pb.find(o => o.b.stage >= 3 && !o.b.settled && !(o.b.rest > 0)); if (rd) return {s: `${rd.b.name} is well. Fetch them from the pen`, x: rd.p.fx, y: rd.p.fy};
+  const ask = pb.find(o => o.b.ask && !(o.b.rest > 0)), see = ask && {s: `Check on ${ask.b.name} at the pen`, x: ask.p.fx, y: ask.p.fy}; if (ask && S.asks < 5) return see;
+  if (S.visit) return {s: `${S.visit.name} is back at the ${PORTAL}!`, x: GATE.x - 30, y: GATE.y + 40};
+  S.met = S.met || {}; if (S.rel && !S.met.steady && !tableLock && patient()) return {s: `${patient().name} has splinters. Try the healer’s table`, x: TABLE.zx, y: TABLE.zy};
+  if (S.rel > 1 && S.met.steady && !S.met.feed && !tableLock) return {s: 'It’s feeding time at the healer’s table', x: TABLE.zx, y: TABLE.zy};
+  if (!S.rel && !pb.some(o => !o.b.settled)) return {s: 'Answer a call at the rescue board', x: BOARD.zx, y: BOARD.zy};
+  const plan = pads().find(p => p.u && p.u.door && !p.lock), afford = pads().filter(p => !p.lock && p.id !== 'satchel' && !(p.id === 'kit' && S.up.kit) && (!plan || p.id === plan.id || p.cost < plan.cost * .45) && S.coins + (S.paid[p.id] || 0) >= p.cost).sort((a, b) => (b.u && b.u.door ? 1 : 0) - (a.u && a.u.door ? 1 : 0) || a.cost - b.cost)[0];
+  if (afford && S.rel) return {s: `You can afford: ${afford.id === 'kit' ? 'a rescue kit' : afford.n.toLowerCase()}`, x: afford.x, y: afford.y};
+  const own = {cap: 'capper', moss: 'mosser', fish: 'fisher', tonic: 'brewer'}, sick = pb.filter(o => hungry(o.b) && !(o.b.rest > 0)).sort((a, b) => (a.b.settled ? 1 : 0) - (b.b.settled ? 1 : 0)), hand = sick.find(o => Object.keys(o.b.need).some(k => o.b.need[k] > 0 && !S.up[own[k]]));
+  const ready = sick.find(o => Object.keys(o.b.need).some(k => o.b.need[k] > 0 && has(k))); if (ready) return feed(ready, ready.b.name);
+  const heap = coins.reduce((a, c) => a + c.v, 0); if (heap > (S.up.crow ? 400 : 12 * S.open * S.open)) { const c = coins.slice().sort((a, b) => dist(a, me) - dist(b, me))[0]; return {s: 'Collect the visitors’ coins', x: c.x, y: c.y}; }
+  if (see) return see; if (S.ask) { const e = staff.find(e => e.k === S.ask.k); if (e) return {s: `${who(e.k).n} wants a word`, x: e.x, y: e.y}; }
+  if (hand) return feed(hand, hand.b.name);
+  if (!boardLock && freePens().some(p => p.room)) return {s: 'A pen is free. Check the rescue board', x: BOARD.zx, y: BOARD.zy};
+  if (sick[0]) return feed(sick[0], sick[0].b.name);
+  const next = pads().filter(p => p.lock).map(p => `${p.n}: release ${p.lock - S.rel} more`)[0]; 
+  if (pb.some(o => o.b.rest > 0)) return {s: 'Shh. Patients are resting'};
+  return {s: next || 'All’s quiet. Save up for the next upgrade'};
+}
+/* ---------- Temperaments, choices, expeditions, story and staff ---------- */
+// Each temperament has one approach it loves and one it can't stand. The clues are all the player gets at first.
+const TEMPER = {
+  shy: {n: 'Shy', loves: 'sit', hates: 'play', clues: ['It watches you from the very back of the pen.', 'It flinches when a boot scrapes the floor.']},
+  grumpy: {n: 'Grumpy', loves: 'space', hates: 'stroke', clues: ['It growls at the bowl, then the straw, then you.', 'It turns its back and thumps the floor.']},
+  greedy: {n: 'Greedy', loves: 'treat', hates: 'space', clues: ['It has already eaten the label off the pen.', 'It’s sniffing your pockets through the bars.']},
+  playful: {n: 'Playful', loves: 'play', hates: 'sit', clues: ['It keeps batting straw at your boots.', 'It hides behind the bowl, then peeks out.']},
+  proud: {n: 'Proud', loves: 'praise', hates: 'treat', clues: ['It’s posing, but only when you look away.', 'It has groomed around the bandage. Twice.']},
+  clingy: {n: 'Clingy', loves: 'stroke', hates: 'space', clues: ['It leans on the bars whenever you walk past.', 'It whines each time you put the lantern down.']}
+};
+const CARE = {sit: 'Sit quietly nearby', space: 'Give it some space', treat: 'Offer a treat', play: 'Roll a pine cone over', praise: 'Admire it out loud', stroke: 'Scratch behind its ear'};
+// Every injury has one remedy that suits it. The clue describes the symptom.
+const REMEDY = {
+  clean: {n: 'Draw it out and clean it', clues: ['There’s something still in there, and it smells sour.', 'It keeps licking at one sore, gritty spot.']},
+  splint: {n: 'Splint it and bind it', clues: ['It won’t put any weight on that side.', 'Something shifts when it moves.']},
+  warm: {n: 'Wrap it up by the fire', clues: ['It’s shivering, and cold to the touch.', 'It’s curled up tight around the lantern.']},
+  soak: {n: 'Give it a cool soak', clues: ['Its skin is hot, tight and cracked.', 'It keeps pressing itself against the cold stone.']}
+};
+const FIX = {
+  slime: ['soak', 'clean', 'soak'], hound: ['splint', 'warm', 'soak'], basilisk: ['clean', 'splint', 'splint'], mimic: ['splint', 'splint', 'clean'], kelpie: ['soak', 'clean', 'soak'], hydra: ['warm', 'warm', 'soak'],
+  kraken: ['clean', 'soak', 'clean'], wyvern: ['clean', 'splint', 'soak'], phoenix: ['clean', 'warm', 'warm'], dropbear: ['splint', 'splint', 'soak'], griffin: ['splint', 'clean', 'splint']
+};
+const remedyOf = b => b.res ? {button: 'splint', murk: 'soak', cinder: 'warm'}[b.res] : FIX[b.sp][Math.max(0, WOUNDS[b.sp].indexOf(b.wound))];
+const eats = b => b.res ? RESIDENTS[b.res].eats : ({1: 'cap', 2: 'fish', 3: 'tonic'})[b.wing];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const nature = b => { if (!b.tm) { b.tm = pickOne(Object.keys(TEMPER)); b.trust = b.trust || 0; b.old = !b.res && S.rel > 2 && Math.random() < .22; } return TEMPER[b.tm]; };
+const trust = (b, n) => { b.trust = clamp((b.trust || 0) + n, 0, 5); };
+const roomToStay = b => { const p = PENS.filter(p => p.room === b.wing && S.pens[p.id]); return p.length - p.filter(p => S.pens[p.id].b && (S.pens[p.id].b.settled || S.pens[p.id].b.res)).length > 1; };
+
+// The bedside: one short visit per stage of treatment
+function bedside(p, b) {
+  const t = nature(b), known = b.known ? ` ${t.n}.` : '';
+  if (b.stay) return card(b.name, `${b.name} chose to stay, and seems content. The ${PORTAL} is always open if that changes.`, [['Stay a while longer'], ['Take ' + b.name + ' home', () => { b.settled = false; b.stay = false; b.stage = 3; b.need = {}; b.sure = true; }]], {sp: b.sp, m: 'happy', trust: b});
+  if (b.ask === 'dx') { const right = remedyOf(b), R = REMEDY[right], opts = shuffle([right, ...shuffle(Object.keys(REMEDY).filter(k => k !== right)).slice(0, 2)]);
+    return card('What does it need?', `${b.name} the ${SPECIES[b.sp].n.toLowerCase()}. ${b.wound}. ${R.clues[b.name.length % 2]}`, opts.map(k => [REMEDY[k].n, () => { b.ask = null; S.asks++; const ok = k === right; if (ok) { for (const q in b.need) b.need[q] = Math.floor(b.need[q] / 2); if (!hungry(b)) b.need = {[Object.keys(b.need)[0]]: 1}; trust(b, 1); } snd(ok ? 'good' : 'give'); card(ok ? 'Just right' : 'Not quite', ok ? `${b.name} lets out a long breath. This stage needs half as much medicine now.` : `It does no harm, but “${R.n.toLowerCase()}” would have suited it better. You’ll know next time.`, [['Carry on']], {sp: b.sp, m: ok ? 'happy' : 'ok', hurt: true, trust: b}); save(); }]), {sp: b.sp, m: 'scared', hurt: true, even: true}); }
+  const rest = shuffle(Object.keys(CARE).filter(k => k !== t.loves && k !== t.hates)).slice(0, 2), opts = shuffle([t.loves, t.hates, ...rest]);
+  card(`${b.name} is awake`, t.clues[b.stage % 2] + known, opts.map(k => [CARE[k], () => {
+    b.ask = null; S.asks++; const r = k === t.loves ? 2 : k === t.hates ? 0 : 1; trust(b, r); if (r === 2) b.known = 1; snd(r ? 'good' : 'give'); float(r === 2 ? 'Loves that' : r ? 'Didn’t mind that' : 'Not a fan', p.cx, p.y + 60, '#f5c98a');
+    card(r === 2 ? 'It loves that' : r ? 'It didn’t mind that' : 'It wasn’t keen', r === 2 ? `${b.name} is ${t.n.toLowerCase()}. Now you know, and so does ${b.name}.` : r ? `A small step. There might be something ${b.name} likes better.` : `${b.name} huffs and shuffles away. No harm done.`, [['Carry on']], {sp: b.sp, m: r === 2 ? 'happy' : 'ok', trust: b}); save();
+  }]), {sp: b.sp, m: 'ok', hurt: b.stage < 2, even: true, trust: b});
+}
+// Healed, but is it time? Returns true when it can simply follow you.
+function ready(p, b) {
+  nature(b); if (b.sure) return true; const stay = roomToStay(b), go = ['Take ' + b.name + ' home', () => { b.sure = true; b.later = 0; }];
+  if (b.old && stay) { b.old = false; card('Home, or here?', `${b.name}’s injury has healed, but it’ll always ache in the cold. It would manage in the wild. It would also be happy here, though it would need this pen for good.`, [go, ['Offer ' + b.name + ' a home', () => { b.settled = b.stay = true; b.need = {}; b.clock = 60; b.op = 1; snd('free'); card(`${b.name} is staying`, 'It turned round three times and went to sleep. Residents draw visitors, and they’ll stand with you against poachers.', [['Welcome home, ' + b.name]], {sp: b.sp, m: 'happy', trust: b}); save(); }]], {sp: b.sp, m: 'ok', trust: b, even: true}); return false; }
+  if (b.trust < 3 && !b.longer) { card('Ready to go?', `${b.name} is healed, but still wary of everyone. A little longer here would help. Beasts that trust you come back to visit.`, [['Keep ' + b.name + ' a little longer', () => { b.longer = 1; b.stage = 2; b.need = {[b.wing === 1 ? 'cap' : 'fish']: 4}; b.ask = 'care'; save(); }], go], {sp: b.sp, m: 'ok', trust: b, even: true}); return false; }
+  return b.sure = true;
+}
+
+/* Expeditions: each wing's beasts come from their own dungeon level, with its own danger */
+const DEST = {
+  1: {lv: 14, n: 'The Ash Crypts', d: 'Thick ash dims your lantern.'},
+  2: {lv: 17, n: 'The Drowned Halls', d: 'Wet stone. You’ll slide when you stop.'},
+  3: {lv: 21, n: 'The Howling Shafts', d: 'Gusts shove you sideways.'}
+};
+const hazard = () => M && M.b && ['hunt', 'run', 'raid'].includes(M.kind) ? M.b.wing : 0;
+function terrain(inp, dt) {
+  const h = hazard(); if (h === 2) { const s = M.slide = M.slide || {x: 0, y: 0}, k = Math.min(1, dt * 7); s.x += (inp.x - s.x) * k; s.y += (inp.y - s.y) * k; return Math.hypot(s.x, s.y) < .13 ? {x: 0, y: 0} : s; }
+  if (h === 3) { const c = (M.t + 2) % 6.5; M.gust = c > 5 ? (Math.floor((M.t + 2) / 6.5) % 2 ? 1 : -1) : 0; if (M.gust && !M.done && (M.kind !== 'hunt' || Math.hypot(inp.x, inp.y) > .12)) M.me.x = clamp(M.me.x + M.gust * 62 * dt, 20, 380); }
+  return inp;
+}
+function weather() { if (M.gust) { g.globalAlpha = .4; for (let i = 0; i < 12; i++) { const x = (i * 97 + M.t * 700 * M.gust) % 460, y = 90 + i * 45; L(`M${(x + 460) % 460 - 30 | 0} ${y}h${40 + i % 3 * 16}`, '#e6cfa6', 2.5); } g.globalAlpha = 1; } if (hazard() === 1) embers(M.t * .5, 14, '#8a7466'); }
+
+/* Staff: two candidates for every job */
+const CREW = {
+  cap: [{n: 'Tamsin', q: 'Talks to the mushrooms. Quick on her feet, small basket.', sp: 1.25, max: .8, look: {}}, {n: 'Odo', q: 'Never hurries. Carries enough for everyone.', sp: .85, max: 1.6, look: {skin: '#d0a27c', shade: '#a87a58', hair: '#8f4a28'}}],
+  moss: [{n: 'Oriel', q: 'Alphabetises the moss. Fast and very exact.', sp: 1.25, max: .8, look: {}}, {n: 'Bracket', q: 'Hums. Takes the scenic route with a huge armful.', sp: .85, max: 1.6, look: {skin: '#7d5138', shade: '#5f3c2a', hair: '#d9cbb4'}}],
+  fish: [{n: 'Brannoch', q: 'Afraid of fish. Hurries because of it.', sp: 1.25, max: .8, look: {}}, {n: 'Wren', q: 'Naps by the pool, then brings the lot at once.', sp: .85, max: 1.6, look: {skin: '#d9b08f', shade: '#b0836a', hair: '#3a231c'}}],
+  tonic: [{n: 'Quillon', q: 'Tastes every batch. Runs everywhere afterwards.', sp: 1.25, max: .8, look: {}}, {n: 'Hesper', q: 'Labels nothing, spills nothing. Big tray.', sp: .85, max: 1.6, look: {skin: '#8a5a40', shade: '#6a4230', hair: '#e0c9a0'}}]
+};
+const JOBS = {capper: 'cap', mosser: 'moss', fisher: 'fish', brewer: 'tonic'}, LOOK0 = JSON.parse(JSON.stringify(ELF));
+const who = k => CREW[k][(S.crew[k] || {}).who || 0], cheer = k => (S.crew[k] || {}).mood ?? 3;
+function hire(k) {
+  const f = document.createDocumentFragment(); f.append(el('h2', '', 'Who gets the job?'));
+  CREW[k].forEach((c, i) => { const r = el('button', 'call'), t = el('span'); t.append(el('b', '', c.n), el('span', '', c.q)); r.append(portrait({elf: k, look: c.look}, 88, 82), t); r.onclick = () => { S.crew[k] = {who: i, mood: 3}; hide(); crew(); save(); }; f.append(r); }); show(f);
+}
+// Opinions. Each choice: label, reply, change in that elf's mood, then anything else.
+const all = f => penBeasts().forEach(o => { if (!o.b.settled) f(o.b); });
+const TALK = [
+  [`${HERO}, visitors keep tapping on the bars. The new ones hate it. Can we put up a rope?`, ['Put up a rope', 'Quieter pens, fewer coins for a bit. The patients relax.', 1, () => { all(b => trust(b, 1)); S.slow = 120; }], ['Visitors pay the bills', 'Fair enough. I’ll glare at them instead.', -1, () => { S.coins += 40 * S.open; }]],
+  ['I found a stray in the linen cupboard. It’s just a moth. A big one. May I keep it?', ['Of course', 'It lives in my hat now.', 2], ['Moths eat linen', 'It’s eaten the linen. You were right.', -1]],
+  ['Could I have the evening off? There’s a lantern dance on level nine.', ['Go and dance', 'Best night in a century. I’ve brought cake.', 2, () => { S.coins = Math.max(0, S.coins - 20 * S.open); }], ['We need you here', 'I’ll dance while I work, then.', -1]],
+  [`We’re releasing them too quickly, ${HERO}. What if they aren’t ready?`, ['Tell me who worries you', 'All of them. But thank you for asking.', 1, () => all(b => trust(b, 1))], ['They want to go home', 'I suppose I would too.', 0]],
+  ['Should Harrow be fighting poachers? She’s supposed to be retired.', ['It’s her choice', 'She bit me when I suggested stopping. So, yes.', 1], ['You try telling her', 'I did. I have a bandage now.', 1]],
+  ['The adventurers’ guild left a complaint. Apparently we’re bad for business.', ['Frame it', 'It’s in the hall. It looks marvellous.', 2], ['Write back politely', 'They sent a donation. They were embarrassed.', 0, () => { S.coins += 60 * S.open; }]],
+  ['I’ve made a new feed. It’s mostly turnip. Will you taste it?', ['Taste it', 'You went green. The beasts love it, though.', 1, () => all(b => { for (const k in b.need) if (b.need[k] > 1) b.need[k]--; })], ['Absolutely not', 'Wise. It dissolved the spoon.', 0]],
+  [`${HERO}, do you ever think we should let the scary ones scare people? Just a bit?`, ['Once a week', 'Someone fainted. They’ve booked again.', 1, () => { S.coins += 80 * S.open; }], ['They’ve been scary enough', 'That’s true. Let them be soft for a while.', 1, () => all(b => trust(b, 1))]]
+];
+function talk() {
+  const a = S.ask; if (!a) return; const [q, ...o] = TALK[a.i], c = who(a.k);
+  card(c.n, `“${q}”`, o.map(([s, r, m, fn]) => [s, () => { S.ask = null; S.askT = 170; S.crew[a.k].mood = clamp(cheer(a.k) + m, 0, 6); if (fn) fn(); crew(); save(); card(c.n, `“${r}”`, [['Back to work']], {elf: a.k, note: m > 0 ? `${c.n} looks cheered up, and works a little faster.` : m < 0 ? `${c.n} drags their feet a little.` : ''}); }]), {elf: a.k, even: true});
+}
+
+/* The story, told in short pages as things happen */
+const STORY = [
+  [s => s.rel >= 1, 'Why level 13?', 'griffin', 'The stairs go from twelve to fourteen. Builders think thirteen is bad luck, so nobody drew this floor on a map. Your beasts are safe here because, on paper, here doesn’t exist.'],
+  [s => s.won.raid >= 1, 'The wax seal', 'hound', 'Every crate in the poachers’ camp has the same red seal: a hook through a crown. Somebody is ordering these beasts, and paying for them one at a time.'],
+  [s => s.open >= 3, 'Carved by the pool', 'kraken', 'Under the slime on the cistern wall: “THIS FLOOR IS NOT ON YOUR MAP. KEEP IT THAT WAY. Sable, first keeper.” You didn’t know there’d been a keeper before you.'],
+  [s => s.furrier >= 1, 'The bolt', 'griffin', 'The Furrier ran and left a ballista bolt behind. There’s a notch cut in the shaft. You’ve seen that notch before, on the one the healers took out of Harrow’s wing.'],
+  [s => s.open >= 4, 'Harrow’s old post', 'griffin', 'Harrow limped up to the Rookery and stood at one worn spot on the ledge until dark. The claw marks there fit her exactly. She used to keep watch here, for somebody who went out one night and didn’t come home.'],
+  [s => s.furrier >= 2 && s.story[2], 'A name in the lining', 'wyvern', 'The Furrier’s torn coat is lined with old sanctuary blanket. There’s a name stitched into the hem. It says Sable.']
+];
+function finale() {
+  S.story.end = 1; save(); card('Sable', 'You corner the Furrier for the third time. Harrow gets there first. She doesn’t bite. She just leans her head on that awful hat. “The feed ran out,” says Sable. “I sold one beast to feed the rest. Then another. The night I tried to stop, they shot her down.”', [
+    ['Hand Sable a mop', () => { S.mop = 1; S.story.how = 'mop'; save(); card('Room for one more', 'Permanent residents are the ones who can’t go back. Sable starts with the hall floor. Harrow supervises, very closely.', [['Get scrubbing']], {sp: 'griffin', lame: true, m: 'happy'}); }],
+    ['Let Sable go', () => { S.story.how = 'go'; S.coins += 3000; save(); card('The empty crates', 'Sable walks out without a word. A week later 3,000 coins arrive, with a map that has level 13 carefully scratched off it.', [['Fold it away']], {sp: 'griffin', lame: true, m: 'happy'}); }]], {sp: 'griffin', lame: true, m: 'ok', even: true});
+}
+const mopper = {x: 560, y: 0, dir: -1};
+
+/* Old patients come back to visit. Everything here waits for the player to walk over. */
+let slowT = 0;
+function happenings(dt) {
+  if (S.slow > 0) S.slow -= dt; for (const {b} of penBeasts()) if (!b.settled || b.stay) nature(b);
+  if (S.mop) { mopper.y = ry(0) + 268; mopper.x += mopper.dir * 26 * dt; if (mopper.x < 470 || mopper.x > 610) mopper.dir *= -1; }
+  if ((slowT -= dt) > 0) return; slowT = 1.5; const d = 1.5;
+  if (!S.visit && S.alum.length && (S.almT -= d) <= 0) { S.visit = S.alum.shift(); S.almT = 130; }
+  const crewIn = Object.values(JOBS).filter(k => S.crew[k] && staff.some(e => e.k === k)); if (!S.ask && crewIn.length && (S.askT -= d) <= 0) { S.talked = S.talked || []; if (S.talked.length >= TALK.length) S.talked = []; const i = pickOne(TALK.map((_, i) => i).filter(i => !S.talked.includes(i))); S.talked.push(i); S.ask = {k: pickOne(crewIn), i}; }
+  if (T < 2 || me.walk && Math.random() < .5) return;
+  const c = STORY.findIndex((c, i) => !S.story[i] && c[0](S)); if (c >= 0) { S.story[c] = 1; const [, t, sp, s] = STORY[c]; save(); return card(t, s, [['Turn the page']], {sp, lame: sp === 'griffin', note: 'Added to the story in your menu.'}); }
+  if (!S.story.end && S.furrier >= 3 && S.open > 3) finale();
+}
+function reunion() {
+  const v = S.visit; S.visit = null; const gift = [0, 50, 200, 520][v.wing]; S.coins += gift; S.ally = {sp: v.sp, name: v.name}; save();
+  card(`${v.name} came back!`, {shy: 'It waited by the portal until the hall was quiet, then pushed something shiny towards you.', grumpy: 'It growled, dropped a purse at your feet and pretended not to know you.', greedy: 'It brought you a purse. It has eaten some of the purse.', playful: 'It hid behind the portal, jumped out, and laughed at you for a full minute.', proud: 'It turned slowly so you could admire how well it has healed.', clingy: 'It leaned on you so hard that you both sat down.'}[v.tm] || 'It looks well.', [['Good to see you, ' + v.name]], {sp: v.sp, m: 'happy', note: `A gift of ${gift} coins, and ${v.name} will stand with you at the next poacher camp.`});
+}
+// What the footer button would do here
+function nearby() {
+  if (S.visit && Math.hypot(me.x - (GATE.x - 30), me.y - GATE.y - 40) < 110) return [`Greet ${S.visit.name}`, reunion];
+  for (const {p, b} of penBeasts()) if ((b.ask || b.stay) && !(b.rest > 0) && !b.follow && nearRect(me, p, 66)) return [`${b.stay ? 'Visit' : 'Check on'} ${b.name}`, () => bedside(p, b)];
+  if (S.ask) { const e = staff.find(e => e.k === S.ask.k); if (e && dist(e, me) < 95) return [`Talk to ${who(e.k).n}`, talk]; } return null;
+}
+/* ---------- Mini games: both play in a 400 by 640 room ---------- */
+const AW = 400, AH = 640; let M = null;
+const hitWall = (o, x, y, r) => x + r > o.x && x - r < o.x + o.w && y + r > o.y && y - r < o.y + o.h;
+const crosses = (a, b, o) => { for (let i = 1; i < 16; i++) { const x = a.x + (b.x - a.x) * i / 16, y = a.y + (b.y - a.y) * i / 16; if (hitWall(o, x, y, 0)) return true; } return false; };
+const arena = m => { m.x = clamp(m.x, 20, AW - 20); m.y = clamp(m.y, 74, AH - 16); push(m, 13, M.rocks); m.x = clamp(m.x, 20, AW - 20); m.y = clamp(m.y, 74, AH - 16); };
+
+/* Rescue: creep up while the beast looks away, then calm it with the lantern */
+function startHunt() {
+  const b = S.calls.hunt, Lv = lvl('hunt'), lv = 4 * ease(Lv);
+  const sets = [[[50, 430, 90, 40], [250, 350, 100, 40], [90, 235, 90, 40]], [[250, 440, 90, 40], [60, 340, 100, 40], [230, 225, 90, 40]], [[150, 440, 100, 40], [30, 320, 80, 40], [290, 320, 80, 40], [150, 215, 90, 36]]];
+  M = {kind: 'hunt', b, lv, L: Lv, beats: 3 + (Lv > 3) + (Lv > 7), bats: Array.from({length: (Lv > 2) + (Lv > 6) + (Lv > 11)}, (_, i) => ({x: 200, y: 300 + i * 90, ph: i * 2.1, cd: 0})), t: 0, me: {x: 200, y: 600, dir: 1}, rocks: pickOne(sets).map(([x, y, w, h]) => ({x, y, w, h})), pos: {x: pickOne([100, 200, 300]), y: 125}, look: 'away', lt: 2.6, fear: 0, bolts: 0, phase: 'creep', calm: 0, ring: 1, bones: [], floor: stone(AW, AH - 60, 60, 77 + b.wing, [[46, 28, 25], [46, 28, 25], [36, 37, 31], [50, 32, 30]][b.wing])};
+  while (M.bones.length < 5 + (lv | 0) * 2) { const o = {x: rnd(40, 360), y: rnd(200, 540)}; if (!M.rocks.some(r => hitWall(r, o.x, o.y, 22)) && !M.bones.some(q => dist(q, o) < 60)) M.bones.push(o); }
+}
+function stepHunt(dt, inp) {
+  const m = M.me; M.t += dt; if (M.done) return;
+  if (M.phase === 'creep') {
+    const s = Math.min(1, Math.hypot(inp.x, inp.y)), sp = 90; m.walk = s > .12;
+    if (m.walk) { m.x += inp.x * sp * dt; m.y += inp.y * sp * dt; if (Math.abs(inp.x) > .15) m.dir = inp.x > 0 ? 1 : -1; } arena(m);
+    M.hid = M.rocks.some(r => crosses(m, M.pos, r));
+    M.lt -= dt;
+    for (const o of M.bones) if (!o.hit && dist(o, m) < 17) { o.hit = 1; if (packed('Felt boots') && (M.soft = (M.soft || 0) + 1) < 3) { M.say = 'Felt boots. Not a sound'; M.sayT = 1; continue; } snd('crunch'); if (M.look === 'away') { M.look = 'stir'; M.lt = .4; M.say = 'Crunch!'; M.sayT = 1; } }
+    if (M.lt <= 0) { if (M.look === 'away') { M.look = 'stir'; M.lt = .68 - M.lv * .13; } else if (M.look === 'stir') { M.look = 'look'; M.lt = rnd(1.1, 1.9); } else { M.look = 'away'; M.lt = rnd(1.2, 2.4) - M.lv * .17; if (M.L > 4 && Math.random() < .35) M.to = clamp(M.pos.x + rnd(-120, 120), 60, 340); } }
+    if (M.look === 'look' && m.walk && !M.hid && M.t > .5) { M.fear += dt * (1.5 + M.lv * .2) * (.5 + s * .5); } else M.fear = Math.max(0, M.fear - dt * .1);
+    if (M.to != null) { const d = M.to - M.pos.x; if (Math.abs(d) < 2 || M.look === 'look' || M.rocks.some(r => hitWall(r, M.pos.x + Math.sign(d) * 24, M.pos.y, 22))) M.to = null; else M.pos.x += Math.sign(d) * 55 * dt; } // sleepwalking
+    for (const b of M.bats) { b.x = 200 + sin(M.t * (.9 + M.lv * .12) + b.ph) * 165; b.fy = b.y + sin(M.t * 3 + b.ph) * 26; b.cd -= dt; if (b.cd <= 0 && Math.hypot(b.x - m.x, b.fy - m.y + 24) < 27) { b.cd = 2; M.fear += .4; M.say = 'Bat!'; M.sayT = .8; snd('bad'); if (M.look === 'away') { M.look = 'stir'; M.lt = .4; } } }
+    if (M.fear >= 1) bolt();
+    if (M.look !== 'look' || M.phase === 'creep') if (dist(m, M.pos) < 62) { M.phase = 'calm'; M.ring = 1; M.fear = Math.min(M.fear, .35); m.walk = false; m.x = M.pos.x + (M.pos.x > 200 ? -72 : 72); m.y = M.pos.y + 16; m.dir = M.pos.x > 200 ? 1 : -1; M.sayT = 0; snd('good'); }
+  } else {
+    M.ring -= dt * (.52 + M.lv * .06 + M.calm * .06); if (M.ring < .1) { M.ring = 1; miss(); }
+  }
+  if (M.sayT > 0) M.sayT -= dt;
+}
+function bolt() {
+  M.bolts++; snd('bad'); if (M.bolts >= 3 + packed('Warm blanket')) return endMini(false);
+  M.phase = 'creep'; M.fear = 0; M.calm = 0; M.look = 'away'; M.lt = 2.2; M.say = `${M.b.name} bolted!`; M.sayT = 1.8;
+  const spots = [{x: 80, y: 125}, {x: 200, y: 125}, {x: 320, y: 125}, {x: 340, y: 270}, {x: 60, y: 270}].filter(p => dist(p, M.me) > 190 && !M.rocks.some(r => hitWall(r, p.x, p.y, 20))); M.pos = pickOne(spots.length ? spots : [{x: 200, y: 125}]);
+  if (dist(M.me, M.pos) < 190) M.me = {x: 200, y: 600, dir: 1};
+}
+const miss = () => { M.fear += .3; M.say = 'Easy now'; M.sayT = .8; if (M.fear >= 1) bolt(); };
+function tapHunt() {
+  if (!M || M.kind !== 'hunt' || M.phase !== 'calm' || M.done) return;
+  if (M.ring > .3 && M.ring < .54) { M.calm++; M.say = M.calm >= M.beats ? 'There we are' : M.calm === M.beats - 1 ? 'Nearly there' : 'Good'; M.sayT = .9; snd('good'); M.ring = 1; if (M.calm >= M.beats) endMini(true); } else { M.ring = 1; miss(); }
+}
+function drawHunt() {
+  const m = M.me, p = M.pos, b = M.b;
+  for (const o of M.bones) at(o.x, o.y, () => { for (const a of [0, 1.2, 2.3]) at(0, 0, () => { L('M-9 0H9', INK, 6); L('M-9 0H9', o.hit ? '#6e5a48' : '#c9b58d', 3); }, 1, 1, a); O(4, -3, 4.5, 4, o.hit ? '#6e5a48' : '#d9c7a0', 2); });
+  if (M.look === 'look' && M.phase === 'creep') { g.globalAlpha = .13 + sin(M.t * 14) * .02; O(p.x, p.y - 30, 640, 640, '#e0592f'); g.globalAlpha = 1; for (const r of M.rocks) { const c = {x: r.x + r.w / 2, y: r.y + r.h}, a = Math.atan2(r.y + r.h - p.y, r.x - p.x), e = Math.atan2(r.y + r.h - p.y, r.x + r.w - p.x), f = (q, x) => [x + cos(q) * 700, r.y + r.h + sin(q) * 700]; g.fillStyle = 'rgba(12,4,5,.5)'; g.beginPath(); g.moveTo(r.x, r.y + r.h); g.lineTo(...f(a, r.x)); g.lineTo(...f(e, r.x + r.w)); g.lineTo(r.x + r.w, r.y + r.h); g.fill(); } }
+  const list = [...M.rocks.map(r => ({y: r.y + r.h, f: () => rock(r)})), {y: m.y, f: () => elf('keeper', m.x, m.y, {t: M.t, walk: m.walk, flip: m.dir < 0})},
+    {y: p.y, f: () => beast(b.sp, p.x, p.y, {t: M.t, s: .85, hurt: true, lame: false, flip: M.phase === 'calm' ? m.x < p.x : M.look === 'away' ? (M.t / 3 | 0) % 2 : m.x < p.x, m: M.phase === 'calm' ? M.calm > 1 ? 'happy' : 'ok' : M.look === 'look' ? 'scared' : M.look === 'stir' ? 'ok' : 'sleep', shake: 0})}];
+  list.sort((a, b) => a.y - b.y).forEach(o => o.f()); for (const b of M.bats) at(b.x, b.fy || b.y, () => { shadow(9, .3); const f = sin(M.t * 20) * 8; D(`M0 -24C-8 ${-36 - f} -20 ${-34 - f} -28 ${-26 - f} -22 -24 -18 -18 -14 -18 -8 -20 -4 -14 0 -14 4 -14 8 -20 14 -18 18 -18 22 -24 28 ${-26 - f} 20 ${-34 - f} 8 ${-36 - f} 0 -24Z`, '#4a2a30', 2.5); O(-3, -23, 1.8, 1.8, '#f0a040'); O(3, -23, 1.8, 1.8, '#f0a040'); });
+}
+function overHunt() {
+  const p = M.pos;
+  if (M.phase === 'creep') text(M.look === 'away' ? 'z z' : M.look === 'stir' ? '?' : '!', p.x, p.y - 92 + sin(M.t * 5) * 2, M.look === 'away' ? 20 : 34, M.look === 'look' ? '#ff8a50' : '#f0d3b0');
+  else { const y = p.y - 34; g.lineWidth = 20; g.strokeStyle = 'rgba(245,190,100,.38)'; g.beginPath(); g.arc(p.x, y, 105 * .42, 0, TAU); g.stroke(); g.lineWidth = 5; g.strokeStyle = M.ring > .3 && M.ring < .54 ? '#ffe2a0' : '#d2572a'; g.beginPath(); g.arc(p.x, y, 105 * M.ring, 0, TAU); g.stroke(); for (let i = 0; i < M.beats; i++) icon(i < M.calm ? 'heart' : 'gone', p.x + (i - (M.beats - 1) / 2) * 26, p.y + 28); }
+  levelTag(); bar(140, -20, 150, M.fear, 'Fear', '#c0392b'); for (let i = 0, n = 3 + packed('Warm blanket'); i < n; i++) O(238 + i * 16, -20, 5, 5, i < n - M.bolts ? '#f1a544' : '#3a1c1b', 2);
+  text(M.phase === 'calm' ? 'Tap when the ring is on the glow' : M.look === 'look' ? M.hid ? 'Hidden. Keep going' : 'Stay still!' : 'Creep closer', 200, 618, 16);
+  if (M.sayT > 0) text(M.say, 200, 180 + M.sayT * 10, 24, '#ffd9a0');
+}
+const bar = (x, y, w, v, label, col) => { box(x - w / 2, y - 8, w, 16, 8, '#2a1212', 3); if (v > .02) box(x - w / 2 + 2, y - 6, Math.max(8, (w - 4) * Math.min(1, v)), 12, 6, col); text(label, x - w / 2 - 8, y, 14, '#f0d3b0', 'right'); };
+const rock = r => { box(r.x + 4, r.y + 8, r.w, r.h, 8, 'rgba(8,3,3,.5)'); box(r.x, r.y - 18, r.w, r.h + 18, 9, '#3a2421', 3); box(r.x + 2, r.y - 17, r.w - 4, r.h - 6, 8, '#684539'); L(`M${r.x + 14} ${r.y - 12}l10 12 -5 8M${r.x + r.w - 26} ${r.y - 14}l-6 9 9 8`, '#40281f', 2); L(`M${r.x + 10} ${r.y + 28}h16M${r.x + r.w - 34} ${r.y + 30}h20`, '#2a1816', 2); D(`M${r.x + r.w - 20} ${r.y - 17}q8 14 14 0Z`, '#6b7040', 0); };
+
+/* Poachers: run to dodge, stand still to throw stinkcaps */
+function startRaid() {
+  const b = S.calls.raid, Lv = lvl('raid'), lv = 4 * ease(Lv), helpers = [...(S.ally ? [{b: {...S.ally, ally: 1}}] : []), ...penBeasts().filter(o => o.b.settled)].slice(0, 4).map((o, i) => ({id: o.b.res || 'friend', name: o.b.name, sp: o.b.sp, x: [50, 350, 115, 285][i], y: 606, cd: 3 + i * 1.4, max: 3 + i * 1.4, act: 0}));
+  M = {kind: 'raid', b, lv, L: Lv, waves: 3 + (Lv > 4) + (Lv > 9), tally: {}, fx: [], pots: [], t: 0, hp: 5 + packed('Padded cloak'), top: 5 + packed('Padded cloak'), wave: 0, boss: Lv % 3 === 0, me: {x: 200, y: 520, dir: 1, inv: 0, cd: 0}, rocks: pickOne([[[70, 330, 60, 36], [270, 330, 60, 36]], [[165, 350, 70, 36]], [[60, 260, 60, 36], [280, 400, 60, 36]]]).map(([x, y, w, h]) => ({x, y, w, h})), foes: [], shots: [], caps: [], puffs: [], helpers, rest: 1.2, floor: stone(AW, AH - 60, 60, 91, [50, 30, 26])};
+}
+function wave() {
+  const n = M.wave++, L = M.lv, add = (k, i, of) => { const hp = {net: 4, bow: 3, brute: 8, bomb: 4, boss: 24}[k] * (1 + L * .16); M.foes.push({k, x: 400 * (i + 1) / (of + 1), y: 84 + (i % 3) * 30, hp, max: hp, cd: rnd(1, 2.4), st: 'walk', t: 0, r: k === 'boss' ? 28 : k === 'brute' ? 20 : 16}); };
+  const last = n === M.waves - 1, w = [['net', 'net'], ['net', 'bow', 'net'], ['bow', 'brute', 'net'], ['brute', 'bow', 'bow'], ['brute', 'net', 'brute']][n].slice(), more = Math.min(4, Math.round(M.L * .42 - .4)), pool = ['net', 'bow']; if (M.L > 2) pool.push('bomb'); if (M.L > 5) pool.push('brute');
+  if (last && M.boss) { w.length = 1; w.unshift('boss'); } for (let i = 0; i < more; i++) w.push(i === 0 && M.L > 2 ? 'bomb' : pickOne(pool));
+  w.forEach((k, i) => add(k, i, w.length)); if (n && M.helpers.some(h => h.id === 'cinder') && M.hp < M.top) { M.hp++; M.tally.cinder = (M.tally.cinder || 0) + 1; const h = M.helpers.find(h => h.id === 'cinder'); h.act = 1; M.fx.push({k: 'heal', x: h.x, y: h.y - 40, t: 0}); M.say = 'Cinder mends a heart'; } else M.say = last && M.boss ? S.story.end ? 'The Furrier’s apprentice!' : 'The Furrier is here!' : last ? 'Last of them' : n ? 'More of them' : 'They’re in the camp'; M.sayT = 1.8;
+}
+const shoot = (f, k, a, sp) => M.shots.push({k, x: f.x, y: f.y - 18, vx: cos(a) * sp, vy: sin(a) * sp, r: k === 'net' ? 13 : 6, t: 0});
+const ow = () => { const m = M.me; if (m.inv > 0 || M.done) return; m.inv = 1.4; M.hp--; snd('bad'); if (M.hp <= 0) endMini(false); };
+const hurt = (f, n) => { f.hp -= n; f.hit = .15; if (f.hp <= 0 && !f.run) { f.run = 1; f.t = 0; snd('good'); } };
+function stepRaid(dt, inp) {
+  const m = M.me; M.t += dt; for (const p of M.puffs) p.t += dt; M.puffs = M.puffs.filter(p => p.t < .5); if (M.sayT > 0) M.sayT -= dt; for (const f of M.fx) f.t += dt; M.fx = M.fx.filter(f => f.t < (f.k === 'ink' ? 3.2 : .9)); if (M.done) return;
+  for (const p of M.pots) { p.t += dt; if (p.t > p.of) { p.dead = 1; M.fx.push({k: 'bang', x: p.x, y: p.y, t: 0}); if (Math.hypot(p.x - m.x, p.y - m.y) < 46) ow(); } } M.pots = M.pots.filter(p => !p.dead);
+  const s = Math.min(1, Math.hypot(inp.x, inp.y)); m.walk = s > .12; m.inv -= dt; m.cd -= dt;
+  if (m.walk) { const k = 172 * dt; m.x += inp.x * k; m.y += inp.y * k; if (Math.abs(inp.x) > .15) m.dir = inp.x > 0 ? 1 : -1; m.cd = Math.max(m.cd, .12); } arena(m);
+  const live = M.foes.filter(f => !f.run);
+  if (!m.walk && m.cd <= 0 && live.length) { const f = live.map(f => [dist(f, m), f]).sort((a, b) => a[0] - b[0])[0][1], a = Math.atan2(f.y - 14 - (m.y - 24), f.x - m.x); m.cd = .42; m.dir = f.x > m.x ? 1 : -1; M.caps.push({x: m.x, y: m.y - 24, vx: cos(a) * 390, vy: sin(a) * 390, t: 0}); snd('pick'); }
+  for (const c of M.caps) { c.x += c.vx * dt; c.y += c.vy * dt; c.t += dt; if (c.t > 1.6) { c.dead = 1; M.puffs.push({x: c.x, y: c.y, t: 0}); } else for (const f of live) if (Math.hypot(f.x - c.x, f.y - 18 - c.y) < f.r + 9) { hurt(f, 1); c.dead = 1; M.puffs.push({x: c.x, y: c.y, t: 0}); break; } } M.caps = M.caps.filter(c => !c.dead);
+  for (const f of M.foes) {
+    f.hit -= dt; f.t += dt; if (f.run) { f.x += (f.x < 200 ? -1 : 1) * 190 * dt; f.y -= 30 * dt; continue; }
+    if (f.stun > 0) { f.stun -= dt; f.walk = false; continue; }
+    const slow = f.slow > 0 ? .45 : 1; f.slow -= dt; const d = dist(f, m), a = Math.atan2(m.y - f.y, m.x - f.x); f.dir = m.x > f.x ? 1 : -1; f.cd -= dt * slow;
+    const go = (ang, sp) => { f.x += cos(ang) * sp * slow * dt; f.y += sin(ang) * sp * slow * dt; f.walk = true; arena(f); };
+    if (f.st === 'walk') {
+      f.walk = false; if (f.k === 'bow') { if (d < 230) go(a + Math.PI, 50); else if (d > 340) go(a, 50); else go(a + 1.57 * (f.x > 200 ? 1 : -1), 26); } else go(a + sin(f.t * 1.5 + f.x) * .5, f.k === 'net' ? 46 : 58);
+      if (f.cd <= 0) { f.st = 'aim'; f.t = 0; f.a = a; f.mode = f.k === 'boss' ? (f.alt = !f.alt) ? 'net' : 'brute' : f.k; } else if (d < f.r + 12) ow();
+    } else if (f.st === 'aim') {
+      f.walk = false; const w = f.mode === 'brute' ? .75 : .65; if (f.t < w * .6) f.a = a;
+      if (f.t > w) { if (f.mode === 'brute') { f.st = 'rush'; f.t = 0; } else { const L = M.lv; if (f.k === 'boss') for (const o of [-.45, 0, .45]) shoot(f, 'net', f.a + o, 150); else if (f.mode === 'bomb') M.pots.push({x0: f.x, y0: f.y - 40, x: m.x + rnd(-20, 20), y: m.y, t: 0, of: 1.15 - L * .1}); else if (f.mode === 'net') shoot(f, 'net', f.a, 140 + L * 14); else shoot(f, 'bolt', f.a, 270 + L * 20); f.st = 'walk'; f.cd = rnd(1.7, 2.8) - L * .15; } }
+    } else { go(f.a, 290); if (d < f.r + 14) ow(); if (f.t > .75) { f.st = 'walk'; f.cd = rnd(1.8, 2.8); } }
+  }
+  M.foes = M.foes.filter(f => !(f.run && f.t > 2));
+  for (const s of M.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t += dt; if (s.x < -20 || s.x > 420 || s.y > 660 || s.y < 40 || M.rocks.some(r => hitWall(r, s.x, s.y + 10, 2))) s.dead = 1; else if (Math.hypot(s.x - m.x, s.y - (m.y - 18)) < s.r + 11) { s.dead = 1; ow(); } } M.shots = M.shots.filter(s => !s.dead);
+  for (const h of M.helpers) { h.act -= dt; if (live.length && (h.cd -= dt * (packed('Keeper’s whistle') ? 1.4 : 1)) <= 0) { h.act = 1; const f = live.slice().sort((a, b) => dist(a, h) - dist(b, h))[0]; const add = n => M.tally[h.id] = (M.tally[h.id] || 0) + n; if (h.id === 'harrow') { h.cd = 9; live.forEach(f => f.stun = 1.6); add(live.length); M.fx.push({k: 'ring', x: h.x, y: h.y - 40, t: 0}); M.say = 'Harrow stuns them!'; M.sayT = 1.2; } else if (h.id === 'button' || h.id === 'friend') { h.cd = 6; h.to = {x: f.x, y: f.y + 6}; h.foe = f; add(1); } else if (h.id === 'murk') { h.cd = 8; live.forEach(f => { f.slow = 3.2; M.fx.push({k: 'ink', f, t: 0}); }); add(live.length); M.say = 'Murk slows them down!'; M.sayT = 1.2; } else h.cd = 99; h.max = h.cd; }
+    if (h.foe && h.act < .5) { const f = h.foe; h.foe = null; if (!f.run) { hurt(f, 3); M.puffs.push({x: f.x, y: f.y - 20, t: 0, bite: 1}); M.fx.push({k: 'bite', x: f.x, y: f.y - 60, t: 0}); } } }
+  if (!M.foes.some(f => !f.run)) { if ((M.rest -= dt) <= 0) { if (M.wave >= M.waves) endMini(true); else { wave(); M.rest = 1; } } }
+}
+function drawRaid() {
+  const m = M.me, open = M.done && M.won; for (const f of M.fx) if (f.k === 'ink' && !f.f.run) { g.globalAlpha = Math.min(1, (3.2 - f.t) * 2) * .85; O(f.f.x, f.f.y + 2, 34, 14, '#1d0f1c'); O(f.f.x + 24, f.f.y + 7, 12, 6, '#1d0f1c'); O(f.f.x - 26, f.f.y - 2, 10, 5, '#1d0f1c'); g.globalAlpha = 1; } for (const p of M.pots) { g.globalAlpha = .28; O(p.x, p.y, 46, 34, '#e0592f'); g.globalAlpha = .9; g.lineWidth = 3; g.strokeStyle = '#e0592f'; g.beginPath(); g.ellipse(p.x, p.y, 46 * p.t / p.of, 34 * p.t / p.of, 0, 0, TAU); g.stroke(); g.globalAlpha = 1; } for (const f of M.foes) if (f.st === 'aim' && !f.run) { g.globalAlpha = .4; g.strokeStyle = '#e0592f'; g.lineWidth = f.mode === 'brute' ? f.r * 1.6 : 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(f.x, f.y - 6); g.lineTo(f.x + cos(f.a) * (f.mode === 'brute' ? 215 : 420), f.y - 6 + sin(f.a) * (f.mode === 'brute' ? 215 : 420)); g.stroke(); g.globalAlpha = 1; }
+  at(200, 104, () => { box(-42, -62, 84, 62, 5, '#1c0e0d', 3); at(0, 0, () => beast(M.b.sp, 0, -4, {t: M.t, m: open ? 'happy' : 'scared', hurt: true, s: .62, shake: 0})); if (!open) for (let i = 0; i < 6; i++) box(-40 + i * 15, -62, 4, 62, 2, '#7d7068', 2); box(-46, -68, 92, 9, 4, '#5b4a42', 2.5); box(-46, -5, 92, 9, 4, '#5b4a42', 2.5); });
+  const list = [...M.rocks.map(r => ({y: r.y + r.h, f: () => rock(r)})), ...M.foes.map(f => ({y: f.y, f: () => { poacher(f.x, f.y, {k: f.k, t: M.t + f.x, walk: f.walk || f.run, flip: f.run ? f.x < 200 : f.dir < 0, gas: f.run || f.hit > 0}); if (!f.run && f.hp < f.max) { box(f.x - 18, f.y - (f.k === 'boss' ? 122 : 78), 36, 6, 3, '#2a1212', 2); box(f.x - 17, f.y - (f.k === 'boss' ? 121 : 77), Math.max(2, 34 * f.hp / f.max), 4, 2, '#c9a04a'); } if (f.stun > 0) text('* *', f.x, f.y - 70, 18, '#ffe0a0'); }})),
+    ...M.helpers.map(h => { const j = h.to && h.act > 0 ? sin((1 - h.act) * Math.PI) : 0, hx = h.x + (h.to ? (h.to.x - h.x) * j : 0), hy = h.y + (h.to ? (h.to.y - h.y) * j : 0); return {y: hy, f: () => { if (h.act > 0) { g.globalAlpha = .5 * h.act; O(hx, hy - 24, 46, 40, '#f1a544'); g.globalAlpha = 1; } const ready = 1 - Math.max(0, h.cd) / h.max; if (h.id !== 'cinder') { box(h.x - 22, h.y + 6, 44, 7, 3, '#2a1212', 2); box(h.x - 21, h.y + 7, Math.max(3, 42 * ready), 5, 2, '#f1a544'); } beast(h.sp, hx, hy - (h.to ? 0 : Math.max(0, h.act) * 14), {t: M.t, m: h.act > 0 ? 'happy' : 'ok', s: .55, flip: h.x > 200, lame: h.id === 'harrow'}); }}; }),
+    {y: m.y, f: () => { if (m.inv > 0 && (M.t * 12 | 0) % 2) g.globalAlpha = .45; elf('keeper', m.x, m.y, {t: M.t, walk: m.walk, flip: m.dir < 0, hit: m.inv > .8}); g.globalAlpha = 1; }}];
+  list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  for (const c of M.caps) at(c.x, c.y, ICON.cap, .8, .8, c.t * 12);
+  for (const s of M.shots) at(s.x, s.y, () => { if (s.k === 'bolt') { L('M-12 0H8', INK, 6); L('M-12 0H8', '#c9b58d', 3); D('M6 -4l9 4 -9 4Z', '#a59a8e', 2); } else { O(0, 0, 13, 13, '#c9b58d33', 0); L('M-12 0H12M0 -12V12M-9 -9L9 9M9 -9L-9 9M-12 0A12 12 0 1 0 12 0A12 12 0 1 0 -12 0', INK, 4.5); L('M-12 0H12M0 -12V12M-9 -9L9 9M9 -9L-9 9M-12 0A12 12 0 1 0 12 0A12 12 0 1 0 -12 0', '#d9c7a0', 2); } }, 1, 1, s.k === 'bolt' ? Math.atan2(s.vy, s.vx) : s.t * 5);
+  for (const p of M.puffs) { g.globalAlpha = (1 - p.t * 2) * .8; const r = 10 + p.t * 40, c = p.bite ? '#c0392b' : '#8f9445'; O(p.x, p.y, r, r * .8, c); O(p.x + r * .6, p.y - 5, r * .6, r * .5, c); O(p.x - r * .6, p.y + 3, r * .6, r * .5, c); g.globalAlpha = 1; }
+}
+function overRaid() {
+  levelTag(); hearts(M.hp, M.top); text(`Wave ${Math.max(1, M.wave)} of ${M.waves}`, 70 + M.top * 26, -20, 15);
+  for (const p of M.pots) { const t = p.t / p.of; at(p.x0 + (p.x - p.x0) * t, p.y0 + (p.y - p.y0) * t - sin(t * Math.PI) * 120, () => { O(0, 0, 11, 11, '#5a3b34', 3); L('M0 -10q2 -8 8 -8', '#d9c7a0', 3); O(9, -19, 3, 3, '#f5b752'); }, 1, 1, t * 8); }
+  for (const f of M.fx) { const a = 1 - f.t / .9; if (f.k === 'ring') for (let i = 0; i < 3; i++) { g.globalAlpha = Math.max(0, a) * .8; g.lineWidth = 6; g.strokeStyle = '#ffe0a0'; g.beginPath(); g.arc(f.x, f.y, Math.max(0, f.t * 620 - i * 40), 0, TAU); g.stroke(); g.globalAlpha = 1; } if (f.k === 'bang') { g.globalAlpha = Math.max(0, a); O(f.x, f.y - 10, 46 * (.6 + f.t), 34 * (.6 + f.t), '#d2572a'); O(f.x, f.y - 12, 26, 20, '#f5b752'); g.globalAlpha = 1; } if (f.k === 'bite') text('Chomp! 3', f.x, f.y - f.t * 26, 19, '#ffb080'); if (f.k === 'heal') { const m = M.me, t = Math.min(1, f.t / .8); icon('heart', f.x + (m.x - f.x) * t, f.y + (m.y - 40 - f.y) * t - sin(t * 3) * 40, 1.5); } }
+  if (M.wave < 2 && M.t < 7) for (const h of M.helpers) text(h.name, h.x, h.y - 58, 14);
+  if (M.wave < 2 && M.t < 14) text('Stand still to throw. Run to dodge', 200, 160, 16); if (M.sayT > 0) text(M.say, 200, 200, 24, '#ffd9a0'); }
+
+/* How each game is introduced, run and rewarded */
+const MINI = {
+  hunt: {n: 'Hurt and hiding', go: startHunt, step: stepHunt, draw: drawHunt, over: overHunt, tap: tapHunt, how: ['Creep up on it', 'Move while it dozes. When it looks at you, stand still or stay behind a rock. Bones crunch underfoot. Once you’re close, tap in time to calm it.'], lost: ['slipped away', 'Too much of a fright for one night.']},
+  run: {n: 'Trapped in a cave-in', go: () => startRun(), step: (d, i) => stepRun(d, i), draw: () => drawRun(), over: () => overRun(), how: ['Run for the light', 'The tunnel is collapsing. Drag to steer round rubble and falling rocks. A shadow with an orange edge shows where a rock will land. Four knocks and you have to turn back.'], lost: ['is still down there', 'You had to turn back, but there’s an air pocket and plenty of time.']},
+  raid: {n: 'Taken by poachers', go: startRaid, step: stepRaid, draw: drawRaid, over: overRaid, how: ['See off the poachers', 'You throw stinkcaps whenever you stand still, and dodge by running. An orange line shows where the next attack is going. Your residents fight too: the bar under each one shows when their next move is ready.'], lost: ['is still caged', 'You’re bruised, and the poachers have moved camp.']},
+  jump: {n: 'Stuck up a shaft', go: () => startJump(), step: (d, i) => stepJump(d, i), draw: () => drawJump(), over: () => overJump(), how: ['Leap to the ledge', 'Drag the way you want to leap and the dots show your path. Let go to jump. Longer drags leap further. If you fall, you go back to the last solid ledge.'], lost: ['is still up there', 'That’s enough bruises for one climb.']},
+  lava: {n: 'Lava is rising', go: () => startLava(), step: d => stepLava(d), draw: () => drawLava(), over: () => overLava(), tap: (x, y) => tapLava(x, y), how: ['Cool the lava', 'Tap the pipes to turn them. Join the water at the top to the spout at the bottom before the lava reaches the ledge. Bolted grey pipes won’t turn, but they’re already the right way round.'], lost: ['scrambled higher', 'Singed, but safe on a higher ledge. The lava will drop back for another try.']},
+  steady: {n: 'Steady hands', go: () => startSteady(), step: (d, i) => stepSteady(d, i), draw: () => drawSteady(), over: () => overSteady(), how: ['Steady hands', 'Drag anywhere to ease each splinter down the path and into the dish. Touch the sides and your patient flinches. Gold dots are safe points to slip back to.'], lost: ['needs a breather', 'Nobody’s worse off. Let your hands settle.']},
+  feed: {n: 'Feeding time', go: () => startFeed(), step: d => stepFeed(d), draw: () => drawFeed(), over: () => overFeed(), tap: (x, y) => tapFeed(x, y), how: ['Feeding time', 'Tap a beast that wants the food you’re holding. If nobody wants it, bin it. The ring round each bubble is that beast’s patience.'], lost: ['are still peckish', 'They got rowdy and tipped the trough over.']}
+};
+function endMini(won) {
+  if (M.done) return; M.done = true; M.won = won; const {b, kind, L} = M, G = MINI[kind]; snd(won ? 'free' : 'bad');
+  setTimeout(() => {
+    if (!won) { S.fail[kind] = (S.fail[kind] || 0) + 1; save(); const o = [['Try again', () => { leaveMini(); begin(kind); }]]; if (L > 1 && S.fail[kind] > 1) o.push(['Try level ' + (L - 1) + ' instead', () => { S.lv[kind] = L - 1; S.fail[kind] = 0; leaveMini(); begin(kind); }]); o.push(['Back to the sanctuary', leaveMini]); return card(kind === 'feed' ? 'They’re still peckish' : `${b.name} ${G.lost[0]}`, G.lost[1] + ' You can try again whenever you like.', o); }
+    S.lv[kind] = L + 1; S.fail[kind] = 0; S.won[kind] = (S.won[kind] || 0) + 1; if (kind === 'raid') { if (M.boss) S.furrier++; S.ally = null; } const up = `Level ${L} cleared. Next time is level ${L + 1}.`;
+    if (kind === 'steady') { b.op = 1; b.need = {}; b.ask = null; trust(b, 1); b.rest = REST[b.stage]; save(); return card('All out', `${b.name} barely felt it, and gets to skip the rest of this stage of treatment.`, [['Well done, ' + b.name, leaveMini]], {sp: b.sp, m: 'happy', note: up}); }
+    if (kind === 'feed') { const pay = Math.round([0, 0, 35, 130, 380][S.open] * (1 + .1 * (L - 1))) || 20; S.coins += pay; S.feedCd = 150; for (const o of penBeasts()) if (o.b.settled) { o.b.need = {}; o.b.clock = 120; } save(); return card('Everyone’s full', 'Clean bowls all round. Your residents won’t need feeding for a while.', [['Wash up', leaveMini]], {sp: pickOne(M.mouths).sp, m: 'happy', note: `Visitors loved it and left ${pay} coins. ${up}`}); }
+    arrive(kind); const pay = Math.round([0, 40, 180, 500][b.wing] * (kind === 'raid' ? 1 : .6) * (1 + .1 * (L - 1))) + (M.found || 0) * [0, 3, 10, 25][b.wing]; S.coins += pay; save();
+    const T = M.tally || {}, did = [T.harrow && `Harrow stunned ${T.harrow}`, T.button && `Button bit ${T.button}`, T.friend && `${M.helpers.filter(h => h.id === 'friend').map(h => h.name).join(' and ')} bit ${T.friend}`, T.murk && `Murk inked ${T.murk}`, T.cinder && `Cinder mended ${T.cinder} heart${T.cinder > 1 ? 's' : ''}`].filter(Boolean).join(', ');
+    card(`${b.name} is safe`, `${b.wound}. ${b.res ? 'The healers think this one may never go back.' : 'With some care, they’ll go home.'}`, [['Take them in', leaveMini]], {sp: b.sp, m: 'scared', hurt: true, note: `${SPECIES[b.sp].n}. Waiting in ${ROOMS[b.wing].n.replace('The', 'the')}. You came back with ${pay} coins. ${did ? did + '. ' : ''}${up}`});
+  }, (kind === 'run' || kind === 'lava') && won ? 1300 : 700);
+}
+/* ---------- Three more mini games, same 400 by 640 room ---------- */
+const lvl = k => S.lv[k] || 1, ease = L => (L - 1) / (L + 7); // 0 at level 1, .33 at 5, .5 at 9, never quite 1
+const hearts = (n, max) => { for (let i = 0; i < max; i++) icon(i < n ? 'heart' : 'gone', 26 + i * 26, -20, 1.05); };
+const levelTag = () => { text('Level ' + M.L, 14, -46, 15, '#e0a56c', 'left'); const k = kitFor(M.kind); if (k.length) { icon('kit', 98, -47, .7); text(k.map(i => i.n).join(', '), 112, -46, 13, '#f0d3b0', 'left'); } };
+
+/* Tunnel run: haul a hurt beast out of a collapsing tunnel */
+function startRun() {
+  const b = S.calls.run, L = lvl('run'), e = ease(L);
+  M = {kind: 'run', b, L, e, t: 0, hp: 4 + packed('Iron hat'), top: 4 + packed('Iron hat'), me: {x: 200, y: 470, inv: 0, dir: 1}, sp: 160 + 85 * e, gone: 0, len: (160 + 85 * e) * (24 + 12 * e), next: 260, gap: 200, obs: [], bits: [], rocks: [], floor: stone(AW, AH, 0, 40 + b.wing, [[50, 32, 28], [50, 32, 28], [40, 40, 33], [54, 34, 30]][b.wing])};
+}
+function row() {
+  const e = M.e, L = M.L, D = 215 - 62 * e, kinds = ['gap', 'gap', 'drop']; if (L > 1) kinds.push('spike'); if (L > 2) kinds.push('blade'); if (L > 5) kinds.push('blade', 'drop');
+  let k = pickOne(kinds); if (k === M.was && k !== 'gap') k = 'gap'; M.was = k; const y = -60, reach = Math.min(170, 225 * D / M.sp * .72);
+  if (k === 'gap') { const w = 138 - 42 * e, c = clamp(M.gap + rnd(-reach, reach), 30 + w / 2, 370 - w / 2); M.gap = c; M.obs.push({k, y, x: 0, w: c - w / 2, h: 34}, {k, y, x: c + w / 2, w: 400 - c - w / 2, h: 34}); }
+  if (k === 'drop') { const n = 2 + Math.round(2.4 * e); for (let i = 0; i < n; i++) M.obs.push({k, x: i ? rnd(30, 370) : M.me.x, y: y - rnd(0, 110), r: 24, land: .95 + rnd(0, .5)}); }
+  if (k === 'spike') for (let i = 0; i < 4; i++) if (i !== (M.skip = Math.random() * 4 | 0)) M.obs.push({k, x: 8 + i * 97, y, w: 92, h: 40, ph: (i % 2) * .5});
+  if (k === 'blade') M.obs.push({k, x: 200, y, r: 23, ph: rnd(0, 6), v: 1.7 + 1.5 * e});
+  if (Math.random() < .5) M.obs.push({k: 'coin', x: M.gap, y: y - D * .5});
+  M.next = D * (k === 'gap' ? 1 : 1.12);
+}
+function stepRun(dt, inp) {
+  const m = M.me; M.t += dt; for (const b of M.bits) { b.t += dt; b.y += M.sp * dt; } M.bits = M.bits.filter(b => b.t < .6); if (M.sayT > 0) M.sayT -= dt; if (M.done) { m.y -= 200 * dt; return; }
+  const v = M.sp * dt; M.gone += v; m.inv -= dt; m.walk = true; m.x = clamp(m.x + inp.x * 235 * dt, 24, 376); m.y = clamp(m.y + inp.y * 190 * dt, 200, 540); if (Math.abs(inp.x) > .15) m.dir = inp.x > 0 ? 1 : -1;
+  if (M.gone < M.len - 560 && (M.next -= v) <= 0) row();
+  const hit = () => { if (m.inv > 0) return; m.inv = 1.3; M.hp--; snd('bad'); M.shake = .3; if (M.hp <= 0) endMini(false); };
+  for (const o of M.obs) {
+    o.y += v;
+    if (o.k === 'gap' && hitWall(o, m.x, m.y - 8, 11)) hit();
+    if (o.k === 'spike') { o.up = (M.t * (.55 + .25 * M.e) + o.ph) % 1; if (o.up > .62 && hitWall(o, m.x, m.y - 4, 5)) hit(); }
+    if (o.k === 'blade') { o.x = 200 + sin(M.t * o.v + o.ph) * 150; if (Math.hypot(o.x - m.x, o.y - m.y + 12) < o.r + 9) hit(); }
+    if (o.k === 'drop') { if (o.y > 90 && !o.fall) o.fall = .001; if (o.fall && o.fall < o.land) { o.fall += dt; if (o.fall >= o.land) { snd('crunch'); M.bits.push({x: o.x, y: o.y, t: 0}); } } if (o.fall >= o.land && Math.hypot(o.x - m.x, o.y - m.y + 8) < o.r + 8) hit(); }
+    if (o.k === 'coin' && !o.got && Math.hypot(o.x - m.x, o.y - m.y + 16) < 30) { o.got = 1; M.found = (M.found || 0) + 1; snd('coin'); }
+  }
+  M.obs = M.obs.filter(o => o.y < 700 && !o.got); if (M.shake > 0) M.shake -= dt; if (M.gone >= M.len) endMini(true);
+}
+function drawRun() {
+  const m = M.me, off = M.gone % 600; g.save(); g.beginPath(); g.rect(0, 0, AW, AH); g.clip(); if (M.shake > 0) g.translate(sin(M.t * 70) * 4, 0);
+  g.drawImage(M.floor, 0, off, AW, AH); g.drawImage(M.floor, 0, off - 600, AW, AH);
+  const left = M.len - M.gone, ex = 470 - left; if (ex > -260) { g.fillStyle = '#e8b878'; g.fillRect(0, ex - 400, 400, 330); g.fillStyle = '#6b463c'; box(0, ex - 80, 110, 60, 6, '#5a3d36', 3); box(290, ex - 80, 110, 60, 6, '#5a3d36', 3); text('Out!', 200, ex - 110, 28, '#fff0d0'); }
+  for (const o of M.obs) if (o.k === 'spike') { box(o.x, o.y, o.w, o.h, 6, '#241312', 3); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const h = o.up > .62 ? 24 : o.up > .42 ? 7 : 2, x = o.x + 14 + i * 21, y = o.y + 18 + j * 17; if (h > 4) D(`M${x | 0} ${y | 0}l6 ${-h} 6 ${h}Z`, o.up > .62 ? '#b7aaa0' : '#8a7d75', 2); else O(x + 6, y, 3, 2, '#0e0606'); } } else if (o.k === 'drop' && o.fall) { const q = o.fall / o.land; O(o.x, o.y + 6, 12 + 16 * q, 7 + 8 * q, `rgba(8,2,2,${.35 + q * .35})`); if (q < 1) { g.lineWidth = 3; g.strokeStyle = '#e0592f'; g.stroke(); } } else if (o.k === 'coin') icon('coin', o.x, o.y, 1);
+  const list = M.obs.filter(o => o.k === 'gap' || o.k === 'drop' && o.fall || o.k === 'blade').map(o => ({y: o.y + (o.h || 10), f: () => {
+    if (o.k === 'gap') rock({x: o.x - 6, y: o.y, w: o.w + (o.x ? 12 : 6), h: o.h});
+    else if (o.k === 'drop') { const q = Math.min(1, o.fall / o.land), h = (1 - q * q) * 420; at(o.x, o.y - h, () => { D('M-24 4C-28 -14 -14 -30 4 -29 22 -28 30 -10 24 4 16 14 -16 14 -24 4Z', '#6b483b', 3); L('M-10 -16l10 8 -4 10M10 -18l6 10', '#3f271f', 2.5); }); }
+    else { L(`M${o.x | 0} ${o.y - 130 | 0}V${o.y - 14 | 0}`, INK, 7); L(`M${o.x | 0} ${o.y - 130 | 0}V${o.y - 14 | 0}`, '#77706a', 3); at(o.x, o.y - 8, () => D('M0 -24l6 14 15 -6 -6 15 14 6 -15 6 6 14 -14 -6 -6 15 -6 -15 -14 6 6 -14 -15 -6 14 -6 -6 -15 15 6Z', '#a59a8e', 3), 1, 1, M.t * 9); O(o.x, o.y - 8, 6, 6, '#5a3b34', 2); }
+  }}));
+  list.push({y: m.y + 1, f: () => { if (m.inv > 0 && (M.t * 12 | 0) % 2) g.globalAlpha = .45; L(`M${m.x - 10 | 0} ${m.y - 16 | 0}L${m.x - 26 | 0} ${m.y + 40 | 0}M${m.x + 10 | 0} ${m.y - 16 | 0}L${m.x + 26 | 0} ${m.y + 40 | 0}`, '#8a6a42', 4); elf('keeper', m.x, m.y, {t: M.t * 1.3, walk: true, flip: m.dir < 0, hit: m.inv > .8}); box(m.x - 32, m.y + 36, 64, 17, 6, '#6b4429', 3); O(m.x - 24, m.y + 54, 7, 7, '#3a2620', 3); O(m.x + 24, m.y + 54, 7, 7, '#3a2620', 3); beast(M.b.sp, m.x, m.y + 42 + sin(M.t * 18) * 1.5, {t: M.t, s: .52, m: M.done ? 'happy' : 'scared', hurt: true, nosh: 1, shake: 0, flip: m.dir < 0}); g.globalAlpha = 1; }});
+  list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  for (const b of M.bits) { g.globalAlpha = 1 - b.t / .6; O(b.x - 20 - b.t * 40, b.y, 10, 7, '#8a6a58'); O(b.x + 20 + b.t * 40, b.y, 10, 7, '#8a6a58'); g.globalAlpha = 1; }
+  for (let i = 0; i < 9; i++) { const x = (i * 53 + sin(M.t * 6 + i) * 8) % 420; O(x, 646 + sin(M.t * 5 + i * 2) * 9, 44, 34, i % 2 ? '#1c0d0c' : '#2a1613'); } g.restore();
+}
+function overRun() { levelTag(); hearts(M.hp, M.top); const bx = 38 + 26 * M.top; box(bx, -27, 150, 14, 7, '#2a1212', 3); box(bx + 2, -25, Math.max(8, 146 * Math.min(1, M.gone / M.len)), 10, 5, '#d09a4a'); if (M.t < 3.5) text('Drag to dodge. Get to the light!', 200, 150, 19, '#ffd9a0'); }
+
+/* Steady hands: ease splinters out along a narrow path without touching the sides */
+const patient = () => penBeasts().map(o => o.b).find(b => !b.op && !b.settled && b.stage < 3 && !(b.rest > 0) && !b.follow);
+function startSteady() { const b = patient(), L = lvl('steady'), e = ease(L); M = {kind: 'steady', b, L, e, t: 0, hp: 3, n: 0, of: 2 + (L > 2) + (L > 5) + (L > 9), me: {x: 200, y: 100}, rocks: [], floor: stone(AW, AH - 60, 60, 66, [48, 30, 27])}; groove(); }
+function groove() {
+  const e = M.e, n = 4 + Math.round(3 * e), pts = [{x: rnd(90, 310), y: 292}], w = 54 - 25 * e; let side = Math.random() < .5 ? 1 : -1;
+  for (let i = 1; i <= n; i++) { pts.push({x: i === n ? 200 : 200 + side * rnd(50, 95 + 45 * e), y: 292 + i * 262 / n}); side *= -1; }
+  M.line = []; const q = [pts[0], ...pts, pts[n]]; for (let i = 1; i <= n; i++) for (let j = 0; j < 14; j++) { const t = j / 14, [a, b, c, d] = [q[i - 1], q[i], q[i + 1], q[i + 2]], f = k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); M.line.push({x: f('x'), y: f('y')}); } M.line.push(pts[n]);
+  M.w = w; M.at = {x: pts[0].x, y: pts[0].y}; M.i = 0; M.safe = 0; M.time = M.max = 15 - 6 * e; M.wait = .5;
+}
+const sway = () => M.L > 2 ? sin(M.t * (1.3 + M.e)) * (4 + 13 * M.e) : 0;
+function flinch() { if (M.done || M.wait > 0) return; if (packed('Numbing balm') && !M.balm) { M.balm = 1; M.say = 'The balm helped'; M.sayT = 1; } else M.hp--; M.ow = .8; M.wait = .6; M.shake = .3; snd('bad'); const p = M.line[M.safe]; M.at = {x: p.x, y: p.y}; M.i = M.safe; M.time = Math.max(M.time, M.max * .5); if (M.hp <= 0) endMini(false); }
+function dragSteady(dx, dy) {
+  if (M.done || M.wait > 0) return; const n = Math.ceil(Math.hypot(dx, dy) / 3) || 1;
+  for (let s = 0; s < n; s++) { M.at.x += dx / n; M.at.y += dy / n; let best = 1e9, bi = M.i; for (let i = Math.max(0, M.i - 6); i <= Math.min(M.line.length - 1, M.i + 6); i++) { const d = dist(M.line[i], M.at); if (d < best) { best = d; bi = i; } } M.i = bi; if (best > M.w / 2 - 4) return flinch();
+    const third = Math.floor(M.line.length / 3); if (bi >= third * 2) M.safe = third * 2; else if (bi >= third) M.safe = Math.max(M.safe, third);
+    if (bi >= M.line.length - 2) { M.n++; snd('good'); if (M.n >= M.of) endMini(true); else { groove(); M.say = 'Got it'; M.sayT = .8; } return; } }
+}
+function stepSteady(dt, inp) {
+  M.t += dt; if (M.ow > 0) M.ow -= dt; if (M.shake > 0) M.shake -= dt; if (M.sayT > 0) M.sayT -= dt; if (M.done) return; if (M.wait > 0) { M.wait -= dt; M.sw = sway(); return; }
+  const s = sway(), d = s - (M.sw || 0); M.sw = s; if (d && M.i > 1) dragSteady(-d, 0); // the beast breathes, so the path moves under your hand
+  if (keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright || keys.w || keys.a || keys.s || keys.d) dragSteady(inp.x * 110 * dt, inp.y * 110 * dt);
+  if (!M.done && (M.time -= dt) <= 0) { M.time = 0; flinch(); }
+}
+const HIDE = {slime: '#74702f', hound: '#4a2a27', basilisk: '#59603a', mimic: '#6d4227', kelpie: '#3d4a40', hydra: '#6b3b34', kraken: '#7a3a48', wyvern: '#7d2c26', phoenix: '#a3482c', dropbear: '#6f5a52', griffin: '#8d6036'};
+function drawSteady() {
+  const jig = M.shake > 0 ? sin(M.t * 60) * 5 : 0; box(110, 194, 180, 34, 8, '#5d3d29', 3); beast(M.b.sp, 200, 206, {t: M.t, m: M.done && M.won ? 'happy' : M.ow > 0 ? 'scared' : 'ok', hurt: true, s: 1.05, shake: 0});
+  box(22 + jig, 246, 356, 356, 30, '#2a1512', 3); box(28 + jig, 252, 344, 344, 26, HIDE[M.b.sp]); g.save(); g.beginPath(); g.roundRect(28 + jig, 252, 344, 344, 26); g.clip(); g.translate(sway() + jig, 0);
+  const r = rng(M.n * 7 + 3); for (let i = 0; i < 70; i++) { const x = r() * 380 + 10, y = 256 + r() * 340; L(`M${x | 0} ${y | 0}q6 5 12 0`, 'rgba(15,5,5,.3)', 2.5); }
+  const path = (w, c) => { g.lineWidth = w; g.strokeStyle = c; g.lineCap = g.lineJoin = 'round'; g.beginPath(); M.line.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); };
+  path(M.w + 12, '#1c0909'); path(M.w + 5, M.ow > 0 ? '#e0592f' : '#a8483a'); path(M.w, '#4a1815'); g.setLineDash([3, 13]); path(3, '#c98a6a'); g.setLineDash([]);
+  if (M.safe) { const p = M.line[M.safe]; O(p.x, p.y, 7, 7, '#d09a4a', 2.5); }
+  const end = M.line[M.line.length - 1]; O(end.x, end.y + 8, 40, 20, '#8a786d', 3); O(end.x, end.y + 6, 32, 14, '#3a2723'); for (let i = 0; i < M.n; i++) L(`M${end.x - 16 + i * 9 | 0} ${end.y + 10 | 0}l6 -9`, '#c9b58d', 4);
+  if (!M.done || !M.won) at(M.at.x, M.at.y, () => { g.globalAlpha = .5; O(0, 0, 22, 22, '#f1a544'); g.globalAlpha = 1; L('M-5 8L6 -10', INK, 9); L('M-5 8L6 -10', '#d9c7a0', 5); D('M-9 14l1 -9 6 4Z', '#a59a8e', 2); L('M4 -8L26 -44M8 -6L36 -38', INK, 7); L('M4 -8L26 -44M8 -6L36 -38', '#b0a595', 3.5); }); g.restore();
+}
+function overSteady() { levelTag(); hearts(M.hp, 3); text(`Splinter ${Math.min(M.of, M.n + 1)} of ${M.of}`, 190, -20, 15); bar(230, 40, 200, M.time / M.max, 'Patience', '#d09a4a'); if (M.t < 5 && !M.n) text('Drag slowly. Don’t touch the sides', 200, 622, 16); if (M.sayT > 0) text(M.say, 200, 240, 24, '#ffd9a0'); }
+
+/* Feeding time: throw each morsel to a beast that wants it before patience runs out */
+function startFeed() {
+  const L = lvl('feed'), e = ease(L), n = 3 + (L > 2) + (L > 5), spots = [[72, 250], [200, 220], [328, 250], [128, 405], [272, 405]].slice(0, n); if (n === 4) spots[3] = [200, 405];
+  const own = [...new Map(penBeasts().map(o => [o.b.sp, {sp: o.b.sp, lame: o.b.res === 'harrow'}])).values()].sort(() => Math.random() - .5), more = Object.keys(SPECIES).filter(k => !own.some(o => o.sp === k)).sort(() => Math.random() - .5).map(sp => ({sp}));
+  M = {kind: 'feed', L, e, b: {sp: 'griffin', name: 'Everyone', wing: 1}, t: 0, hp: 3 + packed('Big ladle'), top: 3 + packed('Big ladle'), fed: 0, of: 12 + Math.min(20, L * 2), kinds: ['cap', 'moss', 'fish', 'tonic'].slice(0, L > 3 ? 4 : 3), me: {x: 200, y: 560}, rocks: [], fly: [], q: [], floor: stone(AW, AH - 60, 60, 23, [48, 31, 28])};
+  M.mouths = spots.map(([x, y], i) => ({x, y, ...[...own, ...more][i], want: null, gap: .3 + i * .7, t: 0})); while (M.q.length < 3) M.q.push(null);
+}
+const patience = () => 9.5 - 5.6 * M.e;
+function nextFood() { const w = M.mouths.filter(m => m.want).map(m => m.want), left = w.slice(); for (const q of M.q) { const i = left.indexOf(q); if (i >= 0) left.splice(i, 1); } return left.length && Math.random() < .86 ? left[0] : pickOne(M.kinds); }
+function stepFeed(dt) {
+  M.t += dt; for (const f of M.fly) f.t += dt * 4; M.fly = M.fly.filter(f => f.t < 1); if (M.sayT > 0) M.sayT -= dt; if (M.shake > 0) M.shake -= dt; if (M.done) return;
+  M.mouths.forEach(m => { if (m.mad > 0) m.mad -= dt; if (m.yum > 0) m.yum -= dt; if (!m.want) { if ((m.gap -= dt) <= 0) { m.want = pickOne(M.kinds); m.p = m.max = patience() * rnd(.9, 1.15) + (M.mouths.length - 3) * .7; } } else if ((m.p -= dt) <= 0) { m.want = null; m.gap = 1; m.mad = 1; oops('Too slow'); } });
+  for (let i = 0; i < 3; i++) if (!M.q[i] && M.mouths.some(m => m.want)) M.q[i] = nextFood();
+}
+const oops = s => { if (M.done) return; M.hp--; M.shake = .25; M.say = s; M.sayT = .8; snd('bad'); if (M.hp <= 0) endMini(false); };
+function tapFeed(x, y) {
+  if (M.done || !M.q[0]) return; const m = M.mouths.map(m => [Math.hypot(m.x - x, m.y - 34 - y), m]).sort((a, b) => a[0] - b[0])[0], k = M.q[0];
+  if (y > 470) { M.q.shift(); M.q.push(null); M.fly.push({k, x0: 200, y0: 500, x1: 330, y1: 600, t: 0}); return; }
+  if (m[0] > 78) return; const o = m[1]; M.q.shift(); M.q.push(null); M.fly.push({k, x0: 200, y0: 500, x1: o.x, y1: o.y - 30, t: 0});
+  if (o.want === k) { o.want = null; o.gap = rnd(.5, 1.3) * (1 - .4 * M.e); o.yum = .7; M.fed++; snd('give'); if (M.fed >= M.of) endMini(true); } else { o.mad = .8; oops(o.want ? 'Not that one!' : 'It’s chewing'); }
+}
+function drawFeed() {
+  const j = M.shake > 0 ? sin(M.t * 60) * 4 : 0; g.save(); g.translate(j, 0);
+  for (const m of M.mouths) { O(m.x, m.y + 2, 56, 18, '#8d6b3c55'); beast(m.sp, m.x, m.y, {t: M.t + m.x, m: m.mad > 0 ? 'scared' : m.yum > 0 || !m.want ? 'happy' : 'ok', s: .78, lame: m.lame, flip: m.x > 200, shake: 0});
+    if (m.want) { const f = m.p / m.max, x = m.x, y = m.y - 92; O(x, y, 25, 25, f < .3 && sin(M.t * 16) > 0 ? '#f0a070' : '#e6cfa6', 3); g.lineWidth = 6; g.strokeStyle = f < .3 ? '#c0392b' : f < .6 ? '#d2782f' : '#7d8a3f'; g.beginPath(); g.arc(x, y, 21, -TAU / 4, -TAU / 4 + TAU * f); g.stroke(); icon(m.want, x, y, 1); } }
+  elf('keeper', 200, 556, {t: M.t, nolamp: 1}); box(262, 556, 116, 48, 10, '#5b3a26', 3); text('Bin it', 320, 580, 15, '#f0d3b0', 'center', 0);
+  if (M.q[0]) { g.globalAlpha = .4; O(200, 478, 32, 32, '#f1a544'); g.globalAlpha = 1; icon(M.q[0], 200, 478, 1.9); } if (M.q[1]) icon(M.q[1], 118, 560, 1.15); if (M.q[2]) icon(M.q[2], 72, 566, .85); text('Next', 95, 590, 14);
+  for (const f of M.fly) icon(f.k, f.x0 + (f.x1 - f.x0) * f.t, f.y0 + (f.y1 - f.y0) * f.t - sin(f.t * 3.14) * 50, 1.2); g.restore();
+}
+function overFeed() { levelTag(); hearts(M.hp, M.top); text(`Fed ${M.fed} of ${M.of}`, 200, -20, 15); if (M.t < 5) text('Tap a beast that wants it', 200, 622, 16); if (M.sayT > 0) text(M.say, 200, 320, 24, '#ffd9a0'); }
+/* ---------- The leap up the shaft, and the rising lava ---------- */
+const JG = 950, JV = 650; // gravity and the strongest leap
+function startJump() {
+  const b = S.calls.jump, L = lvl('jump'), e = ease(L), n = 7 + Math.round(8 * e), ls = [{x: 200, y: 0, w: 200, k: 'rock'}]; let x = 200;
+  for (let i = 1; i <= n; i++) {
+    const w = i === n ? 150 : 104 - 44 * e, far = 100 + 75 * e, dir = x > 260 ? -1 : x < 140 ? 1 : Math.random() < .5 ? -1 : 1; x = clamp(x + dir * rnd(65, far), 20 + w / 2, 380 - w / 2); if (i === n) x = clamp(x, 90, 310);
+    const o = {x, y: ls[i - 1].y - rnd(84, 104 + 24 * e), w, k: 'rock'}, r = Math.random(), was = ls[i - 1].k;
+    if (i < n && i > 1 && was === 'rock') { if (L > 1 && r < .3) o.k = 'move'; else if (L > 2 && r < .58) o.k = 'crumble'; else if (L > 3 && r < .82) { o.k = 'spike'; o.w = w + 46; o.side = Math.random() < .5 ? -1 : 1; o.x = clamp(o.x, 20 + o.w / 2, 380 - o.w / 2); x = o.x; } }
+    if (o.k === 'move') { o.cx = clamp(x, 110, 290); o.amp = 34 + 34 * e; o.ph = rnd(0, 6); o.v = 1.1 + e; o.x = o.cx; x = o.cx; } ls.push(o);
+  }
+  const saws = []; if (L > 5) for (let i = 3; i < n - 1; i += 4) saws.push({y: (ls[i].y + ls[i + 1].y) / 2, ph: rnd(0, 6), v: 1 + e, x: 200});
+  M = {kind: 'jump', b, L, e, t: 0, hp: 4, ls, saws, j: {x: 200, y: 0, vx: 0, vy: 0, on: 0, dir: 1}, safe: 0, cam: -430, aim: null, inv: 0, me: {x: 200, y: 430}, rocks: [], bits: [], floor: stone(AW, AH, 0, 87 + b.wing, [[37, 24, 22], [37, 24, 22], [30, 31, 26], [41, 26, 24]][b.wing])};
+}
+const aimV = a => { const d = Math.hypot(a.x, a.y), k = Math.min(JV, d * 5.4) / (d || 1); return {x: a.x * k, y: a.y * k}; };
+function leap() { const j = M && M.j; if (!j || M.done || j.on == null || !M.aim) return; const a = M.aim; M.aim = null; if (Math.hypot(a.x, a.y) < 16) return; const v = aimV(a); if (v.y > -60) return; j.vx = v.x; j.vy = v.y; if (M.ls[j.on].k === 'crumble') M.ls[j.on].go = M.ls[j.on].go || .01; j.on = null; j.dir = v.x < 0 ? -1 : 1; snd('pick'); }
+function stumble(s) { if (M.done) return; const j = M.j, l = M.ls[M.safe]; if (packed('Climbing rope') && !M.rope) { M.rope = 1; M.say = 'The rope caught you'; } else { M.hp--; M.say = s; } M.sayT = 1; M.shake = .3; M.inv = 1; snd('bad'); for (const o of M.ls) { o.go = 0; o.gone = false; } j.on = M.safe; j.vx = j.vy = 0; j.off = l.k === 'spike' ? -l.side * l.w * .25 : 0; j.x = l.x + j.off; j.y = l.y; M.aim = null; if (M.hp <= 0) endMini(false); }
+function stepJump(dt, inp) {
+  const j = M.j; M.t += dt; M.inv -= dt; if (M.sayT > 0) M.sayT -= dt; if (M.shake > 0) M.shake -= dt; for (const b of M.bits) b.t += dt; M.bits = M.bits.filter(b => b.t < .6);
+  for (const o of M.ls) { if (o.k === 'move') o.x = o.cx + sin(M.t * o.v + o.ph) * o.amp; if (o.go > 0 && !o.gone && !M.done) { o.go += dt; if (o.go > 1.5 - .5 * M.e) { o.gone = true; o.back = 2.5; M.bits.push({x: o.x, y: o.y, t: 0}); snd('crunch'); if (M.ls[j.on] === o) { j.on = null; M.aim = null; j.vy = 0; j.vx = 0; } } } if (o.gone && (o.back -= dt) <= 0) { o.gone = false; o.go = 0; } }
+  for (const s of M.saws) { s.x = 200 + sin(M.t * s.v + s.ph) * 160; if (!M.done && M.inv <= 0 && Math.hypot(s.x - j.x, s.y - j.y + 24) < 31) return stumble('Ouch!'); }
+  if (keys.arrowleft || keys.arrowright || keys.arrowup || keys.arrowdown) { M.aim = M.aim || {x: 0, y: -60}; M.aim.x = clamp(M.aim.x + inp.x * 90 * dt, -120, 120); M.aim.y = clamp(M.aim.y + inp.y * 90 * dt, -120, 0); }
+  if (j.on != null) { const o = M.ls[j.on]; j.x = o.x + (j.off || 0); j.y = o.y; }
+  else if (!M.done) {
+    const y0 = j.y; j.vy += JG * dt; j.x += j.vx * dt; j.y += j.vy * dt; if (j.x < 26 || j.x > 374) { j.x = clamp(j.x, 26, 374); j.vx *= -.6; }
+    if (j.vy > 0) M.ls.forEach((o, i) => { if (j.on == null && !o.gone && y0 <= o.y + 1 && j.y >= o.y && Math.abs(j.x - o.x) < o.w / 2 + 9) {
+      if (o.k === 'spike' && (j.x - o.x) * o.side > 4) { j.on = i; return stumble('Spikes!'); }
+      j.on = i; j.off = clamp(j.x - o.x, -o.w / 2, o.w / 2); j.y = o.y; if (o.k === 'crumble') o.go = o.go || .01; if (o.k !== 'crumble' && i > M.safe) M.safe = i; snd('give'); if (i === M.ls.length - 1) endMini(true); } });
+    if (j.y > M.ls[M.safe].y + 330 || j.y > 160) stumble('Whoops');
+  }
+  const want = j.y - 420; M.cam += (want - M.cam) * Math.min(1, dt * 5); M.me.x = j.x; M.me.y = j.y - M.cam;
+}
+function ledge(o) {
+  if (o.gone) return; const q = o.go > 0 ? sin(M.t * 50) * 1.8 : 0, x = o.x - o.w / 2 + q; box(x, o.y, o.w, 22, 7, o.k === 'crumble' ? '#6e5236' : o.k === 'move' ? '#6b4429' : '#5a3b33', 3); box(x + 3, o.y + 2, o.w - 6, 7, 4, o.k === 'crumble' ? '#a07c4c' : o.k === 'move' ? '#a8713f' : '#84604f', 0);
+  if (o.k === 'crumble') L(`M${x + o.w * .25 | 0} ${o.y + 2 | 0}l6 9 -5 9M${x + o.w * .62 | 0} ${o.y + 2 | 0}l-6 8 8 10`, '#2f1c12', 3); if (o.k === 'move') { O(x + 10, o.y + 15, 3, 3, INK); O(x + o.w - 10, o.y + 15, 3, 3, INK); }
+  if (o.k === 'spike') { const n = Math.floor(o.w / 2 / 13); for (let i = 0; i < n; i++) { const sx = o.side > 0 ? o.x + 6 + i * 13 : o.x - 6 - (i + 1) * 13; at(sx, o.y, () => D('M0 1L6 -17 12 1Z', '#b7aaa0', 2.5)); } }
+}
+function drawJump() {
+  const j = M.j; g.save(); g.beginPath(); g.rect(0, 0, AW, AH); g.clip(); const off = ((-M.cam * .8) % 600 + 600) % 600; for (const o of [off, off - 600, off + 600]) g.drawImage(M.floor, 0, o, AW, AH); g.fillStyle = '#1a0c0b'; g.fillRect(0, 0, 13, AH); g.fillRect(387, 0, 13, AH); if (M.shake > 0) g.translate(sin(M.t * 70) * 4, 0); g.translate(0, -M.cam);
+  g.fillStyle = '#0d0506'; g.fillRect(0, 110, AW, 700); for (let i = 0; i < 14; i++) at(i * 30, 112, () => D('M0 0L15 -26 30 0Z', '#7d7068', 2.5)); for (const s of M.saws) { box(20, s.y - 3, 360, 6, 3, '#2a1816', 2); at(s.x, s.y, () => D('M0 -24l6 14 15 -6 -6 15 14 6 -15 6 6 14 -14 -6 -6 15 -6 -15 -14 6 6 -14 -15 -6 14 -6 -6 -15 15 6Z', '#a59a8e', 3), 1, 1, M.t * 9); }
+  M.ls.forEach(ledge); const top = M.ls[M.ls.length - 1]; beast(M.b.sp, top.x + (j.on === M.ls.length - 1 ? 30 : 0), top.y, {t: M.t, m: M.done && M.won ? 'happy' : 'scared', hurt: true, s: .72, flip: j.x < top.x, shake: 0});
+  for (const b of M.bits) { g.globalAlpha = 1 - b.t / .6; for (let i = -1; i < 2; i++) O(b.x + i * 26, b.y + 10 + b.t * b.t * 400, 10, 7, '#7a5a3a', 2); g.globalAlpha = 1; }
+  if (M.aim && j.on != null) { const v = aimV(M.aim), n = Math.round(15 - 8 * M.e); if (Math.hypot(M.aim.x, M.aim.y) > 15) for (let i = 1; i <= n; i++) { const t = i * .055; let x = j.x + v.x * t; if (x < 26) x = 26 + (26 - x) * .6; if (x > 374) x = 374 - (x - 374) * .6; O(x, j.y - 22 + v.y * t + JG * t * t / 2, 5.5 - i * .22, 5.5 - i * .22, '#f1b45a', 1.5); } }
+  if (M.inv > 0 && (M.t * 12 | 0) % 2) g.globalAlpha = .45; elf('keeper', j.x, j.y, {t: M.t, walk: j.on == null, flip: (M.aim ? M.aim.x : j.dir) < 0, hit: M.inv > .4}); g.globalAlpha = 1; g.restore();
+}
+function overJump() { levelTag(); hearts(M.hp, 4); const n = M.ls.length - 1; text(`Ledge ${M.safe} of ${n}`, 200, -20, 15); if (M.t < 9 && M.safe < 2) text('Drag the way you want to leap, then let go', 200, 590, 16); if (M.sayT > 0) text(M.say, 200, 180, 24, '#ffd9a0'); }
+
+/* Rising lava: turn the pipes until the cistern water reaches the pit */
+const DIRS = [[0, -1, 1, 4], [1, 0, 2, 8], [0, 1, 4, 1], [-1, 0, 8, 2]], turn = m => (m << 1 | m >> 3) & 15;
+function startLava() {
+  const b = S.calls.lava, L = lvl('lava'), e = ease(L), n = L > 6 ? 6 : L > 2 ? 5 : 4; let best = null;
+  for (let k = 0; k < 12 + L * 4; k++) { // the longest of several wandering paths
+    const s = Math.random() * n | 0, path = [[s, 0]], seen = new Set([s]); let [x, y] = [s, 0], ok = true;
+    while (y < n - 1 || path.length < n + 1) { const o = DIRS.map(([a, c]) => [x + a, y + c]).filter(([a, c]) => a >= 0 && c >= 0 && a < n && c < n && !seen.has(c * n + a)); if (!o.length) { ok = false; break; } [x, y] = pickOne(o); seen.add(y * n + x); path.push([x, y]); if (y === n - 1 && Math.random() < .3) break; }
+    if (ok && path[path.length - 1][1] === n - 1 && (!best || path.length > best.length)) best = path;
+  }
+  if (!best) best = Array.from({length: n}, (_, i) => [0, i]);
+  const cells = Array(n * n).fill(0), at2 = ([x, y]) => y * n + x, len = best.length; cells[at2(best[0])] |= 1; cells[at2(best[len - 1])] |= 4;
+  for (let i = 1; i < len; i++) { const [a, c] = best[i - 1], [x, y] = best[i], d = DIRS.find(d => d[0] === x - a && d[1] === y - c); cells[at2(best[i - 1])] |= d[2]; cells[at2(best[i])] |= d[3]; }
+  const on = new Set(best.map(at2)), goal = cells.slice(), tiles = cells.map((m, i) => ({m: m || pickOne([5, 3, 3, 7]), rot: 0, fix: false, on: on.has(i)}));
+  let fixes = L > 4 ? 1 + (L > 8) : 0; for (const t of tiles.filter(t => t.on).sort(() => Math.random() - .5)) { if (fixes-- > 0) { t.fix = true; continue; } let k = 1 + Math.random() * 3 | 0; if (t.m === 5 || t.m === 10) k = Math.random() < .7 ? 1 : 0; while (k--) t.m = turn(t.m); } for (const t of tiles) if (!t.on) { let k = Math.random() * 4 | 0; while (k--) t.m = turn(t.m); }
+  M = {kind: 'lava', b, L, e, n, tiles, goal, sx: best[0][0], ex: best[len - 1][0], cs: Math.floor(344 / n), t: 0, max: [0, 0, 0, 0, 48, 62, 78][n] * (1 - .5 * e) * (1 + .15 * packed('Water flask') + .15 * packed('Frost charm')), left: 0, me: {x: 200, y: 260}, rocks: [], wet: new Set(), floor: stone(AW, AH - 60, 60, 51, [44, 27, 24])}; M.left = M.max; M.gx = (400 - M.cs * n) / 2; M.gy = 76; flow();
+  if (M.out) { const t = M.tiles.find(t => t.on && !t.fix); t.m = turn(t.m); flow(); if (M.out) { t.m = turn(t.m); flow(); } }
+}
+function flow() { // which pipes the water has reached
+  const {n, tiles} = M, seen = new Set(), go = [M.sx]; M.out = false; if (!(tiles[M.sx].m & 1)) { M.wet = seen; return; } seen.add(M.sx);
+  while (go.length) { const i = go.pop(), x = i % n, y = i / n | 0; if (i === (n - 1) * n + M.ex && tiles[i].m & 4) M.out = true; for (const [a, c, d, r] of DIRS) { const p = x + a, q = y + c, k = q * n + p; if (p < 0 || q < 0 || p >= n || q >= n || seen.has(k) || !(tiles[i].m & d) || !(tiles[k].m & r)) continue; seen.add(k); go.push(k); } } M.wet = seen;
+}
+function tapLava(x, y) { if (M.done) return; const c = Math.floor((x - M.gx) / M.cs), r = Math.floor((y - M.gy) / M.cs); if (c < 0 || r < 0 || c >= M.n || r >= M.n) return; const t = M.tiles[r * M.n + c]; if (t.fix) { M.say = 'Rusted solid'; M.sayT = .7; return; } t.m = turn(t.m); t.rot = -1; snd('pick'); flow(); if (M.out) endMini(true); }
+function stepLava(dt) { M.t += dt; if (M.sayT > 0) M.sayT -= dt; for (const t of M.tiles) if (t.rot < 0) t.rot = Math.min(0, t.rot + dt * 7); if (M.done) { M.pour = (M.pour || 0) + dt; return; } if ((M.left -= dt) <= 0) { M.left = 0; endMini(false); } }
+function drawLava() {
+  const {n, cs, gx, gy} = M, f = 1 - M.left / M.max, px = M.ex < n / 2 ? 292 : 108, ox = gx + (M.ex + .5) * cs, bottom = gy + n * cs, top = 632 - 92 * f;
+  g.fillStyle = '#170909'; g.fillRect(0, bottom + 14, 400, 640 - bottom); D(`M${px - 58} 640L${px - 44} 548H${px + 44}L${px + 58} 640Z`, '#5a3b33', 3); box(px - 48, 542, 96, 12, 6, '#84604f', 3);
+  beast(M.b.sp, px, 546, {t: M.t, m: M.won ? 'happy' : f > .55 ? 'scared' : 'ok', hurt: true, s: .74, flip: px > 200, shake: 0});
+  const cool = M.won ? Math.min(1, M.pour * 1.6 || 0) : 0; g.fillStyle = cool > .5 ? '#4a3a36' : '#d2481f'; g.beginPath(); g.moveTo(0, 640); for (let x = 0; x <= 400; x += 10) g.lineTo(x, top + sin(x * .05 + M.t * 2.4) * 4 * (1 - cool)); g.lineTo(400, 640); g.fill(); g.fillStyle = cool > .5 ? '#6b5750' : '#f5a040'; g.beginPath(); g.moveTo(0, top + 8); for (let x = 0; x <= 400; x += 10) g.lineTo(x, top + sin(x * .05 + M.t * 2.4) * 4 * (1 - cool)); for (let x = 400; x >= 0; x -= 10) g.lineTo(x, top + 6 + sin(x * .07 + M.t * 2) * 3); g.fill();
+  if (!cool) for (let i = 0; i < 6; i++) { const q = (M.t * .6 + i * .17) % 1; O((i * 71 + 30) % 400, top + 14 - q * 8, 5 * (1 - q) + 1, 5 * (1 - q) + 1, '#f5b752'); }
+  if (M.won) { g.globalAlpha = .9; box(ox - 11, bottom + 6, 22, Math.min(top - bottom, (M.pour || 0) * 700), 6, '#8fb0a0'); g.globalAlpha = .5; for (let i = 0; i < 8; i++) { const q = (M.t * .7 + i * .13) % 1; O(ox - 60 + i * 17, top - q * 90, 14 + q * 18, 12 + q * 14, '#d9c7b4'); } g.globalAlpha = 1; }
+  box(gx - 9, gy - 9, n * cs + 18, n * cs + 18, 14, '#241211', 3); for (const [x, y, wet] of [[gx + (M.sx + .5) * cs, gy - 22, true], [ox, bottom + 4, M.out]]) { box(x - 14, y, 28, 20, 4, '#8a786d', 3); box(x - 7, y + 3, 14, 14, 2, wet ? '#8fb0a0' : '#2a1816', 0); }
+  M.tiles.forEach((t, i) => { const x = gx + (i % n + .5) * cs, y = gy + ((i / n | 0) + .5) * cs, wet = M.wet.has(i), h = cs / 2; box(x - h + 2, y - h + 2, cs - 4, cs - 4, 8, t.fix ? '#3b3230' : '#4b2b25', 2); at(x, y, () => { for (const [w, c] of [[cs * .36, INK], [cs * .28, t.fix ? '#6b605a' : '#a3714c'], [cs * .13, wet ? '#8fc0ac' : '#33201b']]) { g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'butt'; g.lineJoin = 'round'; g.beginPath(); for (const [a, b, d] of DIRS) if (t.m & d) { g.moveTo(0, 0); g.lineTo(a * (h - 3), b * (h - 3)); } g.stroke(); O(0, 0, w / 2, w / 2, c); } }, 1, 1, t.rot * Math.PI / 2); if (t.fix) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) O(x + a * (h - 10), y + b * (h - 10), 3, 3, '#a59a8e', 1.5); });
+}
+function overLava() { levelTag(); bar(170, -20, 170, M.left / M.max, 'Time', M.left / M.max < .3 && sin(M.t * 12) > 0 ? '#f0a070' : '#d2572a'); if (M.t < 6) text('Tap pipes to turn them. Get water to the pit!', 200, 618, 16); if (M.sayT > 0) text(M.say, 200, 58, 18, '#ffd9a0'); }
+/* ---------- Going home: a five second scene per beast, in a 400 by 500 frame with the ground at 390 ---------- */
+let C = null; const CUT = 5.6, ez = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+const sky = (...c) => { const q = g.createLinearGradient(0, 0, 0, 400); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); g.fillStyle = q; g.fillRect(0, 0, 400, 500); };
+const hills = (c, y, a, s) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 500); for (let x = 0; x <= 400; x += 10) g.lineTo(x, y + sin(x * .017 * s + s * 9) * a + sin(x * .041 + s) * a * .4); g.lineTo(400, 500); g.fill(); };
+const peaks = (c, y, s) => { const r = rng(s); g.fillStyle = c; g.beginPath(); g.moveTo(0, 500); for (let x = -20, i = 0; x <= 440; x += 38, i++) g.lineTo(x, y - (i % 2 ? 40 + r() * 90 : r() * 20)); g.lineTo(440, 500); g.fill(); };
+const moon = (x, y, r, c = '#f3d9a8') => { g.globalAlpha = .15; O(x, y, r * 1.9, r * 1.9, c); g.globalAlpha = 1; O(x, y, r, r, c); O(x - r * .3, y - r * .1, r * .2, r * .2, 'rgba(120,60,40,.2)'); O(x + r * .3, y + r * .35, r * .14, r * .14, 'rgba(120,60,40,.2)'); };
+const land = (c, y = 380) => { g.fillStyle = c; g.fillRect(0, y, 400, 500 - y); };
+const tile = (a, b, y1) => { land(a, 0); for (let y = 0, i = 0; y < y1; y += 34, i++) for (let x = -(i % 2) * 36; x < 400; x += 72) box(x + 2, y + 2, 68, 30, 5, b); };
+const candle = (x, y, t) => { box(x - 5, y - 18, 10, 18, 3, '#d9c7a0', 2); const f = sin(t * 9 + x) * 2; D(`M${x - 4} ${y - 20}q0 -8 ${4 + f | 0} -16 6 8 ${4 - f | 0} 16Z`, '#f5b752', 0); g.globalAlpha = .13; O(x, y - 28, 50 + f, 50 + f, '#f5a040'); g.globalAlpha = 1; };
+const embers = (t, n, c = '#f0a848') => { for (let i = 0; i < n; i++) O((i * 71 + t * 14 + sin(t + i) * 12) % 400, 400 - (i * 47 + t * 34) % 400, 1.8, 1.8, c); };
+const reeds = (y, s, t, c) => { const r = rng(s); for (let i = 0; i < 26; i++) { const x = r() * 400, h = 30 + r() * 46, b = sin(t * 1.3 + x) * 4; g.lineWidth = 3; g.strokeStyle = c; g.beginPath(); g.moveTo(x, y + 20); g.quadraticCurveTo(x, y - h / 2, x + b, y - h); g.stroke(); if (i % 3 === 0) O(x + b, y - h, 3, 9, '#5a3524'); } };
+const run = (sp, x0, x1, y, u, o) => beast(sp, x0 + (x1 - x0) * ez(u), y - Math.abs(sin(o.t * 9)) * (u > 0 && u < 1 ? 7 : 0), {m: 'happy', ...o});
+const HOME = {
+  slime(t) {
+    tile('#1c100f', '#33211d', 390); land('#241513', 385); D('M210 386V350H250V314H290V278H330V242H370V206H410V386Z', '#4d342c', 3); L('M210 350h40M250 314h40M290 278h40M330 242h40', '#6b4a3c', 4); D('M262 386v-30q26 -26 52 0v30Z', '#120808', 2.5); candle(60, 386, t); candle(352, 242, t);
+    for (const [x, a] of [[90, .3], [150, 1.2], [190, .1]]) if (x > 40 + 210 * ez(t / 3)) at(x, 398, () => { L('M-9 0H9', INK, 7); L('M-9 0H9', '#b7a27c', 3.5); }, 1, 1, a);
+    g.save(); g.beginPath(); g.rect(0, 0, 290, 500); g.clip(); if (t < 4) run('slime', -40, 330, 404, t / 3.8, {t, s: .85}); g.restore(); if (t > 3.9) { eye(280, 370, 5, sin(t * 6) > .93 ? 'sleep' : 'ok'); eye(294, 370, 4, 'ok'); }
+  },
+  hound(t) {
+    sky('#2a0b0c', '#7a2417', '#d2642a'); peaks('#3a1210', 330, 5); D('M250 336L300 214 326 214 380 336Z', '#2a0c0c', 0); D('M296 218q18 -30 34 0Z', '#f0a040', 0); hills('#2b1412', 350, 10, 1.3); land('#3b2321', 385); embers(t, 26);
+    for (const [x, s, f] of [[262, .95, 0], [320, 1.15, 1], [372, .8, 0]]) at(0, 0, () => { beast('hound', x, 398 - Math.max(0, sin(t * 7 + x)) * (t > 2.4 ? 8 : 0), {t: t + x, m: t > 2.4 ? 'happy' : 'ok', flip: true, s}); }); run('hound', -50, 190, 412, t / 2.6, {t, s: .75});
+  },
+  basilisk(t) {
+    sky('#3a1612', '#a04a26', '#e09a4a'); hills('#6b3020', 330, 14, 1.1); land('#5d3a26', 380); for (const [x, h] of [[50, 210], [120, 120], [300, 230], [362, 90]]) { box(x - 17, 385 - h, 34, h, 3, '#8a6248', 3); L(`M${x - 7} ${392 - h}V380M${x + 6} ${392 - h}V380`, '#6b4836', 3); box(x - 24, 380, 48, 14, 3, '#9a7052', 3); if (h > 200) box(x - 24, 375 - h, 48, 14, 3, '#9a7052', 3); } D('M130 412L146 384H290L312 412Z', '#a87a55', 3);
+    const u = t / 2.4; run('basilisk', -50, 215, 402, u, {t, s: .95, m: t > 3 ? 'sleep' : 'happy'}); if (t > 3.3) text('z z', 262, 330 - (t * 8 % 14), 20);
+  },
+  mimic(t) {
+    tile('#1a0e0c', '#3b251d', 390); land('#2b1914', 385); const r = rng(8); for (let i = 0; i < 90; i++) { const x = r() * 400; O(x, 402 - r() * 46 * (1 - Math.abs(x - 200) / 260), 6, 4, r() < .5 ? '#d99a35' : '#b5782a', 1.5); } const chest = (x, s) => at(x, 404, () => { D('M-38 -28H38V0H-38Z', '#6d4227'); D('M-40 -28C-40 -52 -26 -58 0 -58S40 -52 40 -28Z', '#7b4b2b'); D('M-38 -28h9V0h-9ZM29 -28h9V0h-9Z', '#4a4038', 2.5); D('M-7 -34h14v13h-14Z', '#a2773a', 2.5); }, s); chest(70, .95); chest(335, .95); candle(130, 392, t); candle(272, 392, t);
+    run('mimic', -60, 202, 408, t / 2.6, {t, s: .95, m: t > 3.1 && !(t > 4.3 && t < 4.9) ? 'sleep' : 'happy'});
+  },
+  kelpie(t) {
+    sky('#160c10', '#45202a', '#8a4038'); moon(300, 92, 34); hills('#26131a', 300, 18, 1.2); land('#141c1a', 330); for (let i = 0; i < 12; i++) { g.globalAlpha = .5; const x = 300 + sin(t * 2 + i) * 8 - 16 - i; O(x + 16, 340 + i * 8, 26 - i, 2, '#f3d9a8'); g.globalAlpha = 1; }
+    const u = ez((t - 1.2) / 3), y = 412 + u * 78, x = -40 + 210 * ez(t / 1.7) + u * 60; g.save(); g.beginPath(); g.rect(0, 0, 400, 404); g.clip(); beast('kelpie', x, y - (t < 1.7 ? Math.abs(sin(t * 9)) * 6 : 0), {t, m: 'happy', s: .95, nosh: 1}); g.restore(); land('#0e1514', 404); D('M0 500V396q60 -6 104 12t30 92Z', '#3a2a26', 3);
+    if (u > 0) for (let i = 0; i < 3; i++) { const q = (t * .7 + i / 3) % 1; g.globalAlpha = (1 - q) * .7; g.lineWidth = 2.5; g.strokeStyle = '#8fa08a'; g.beginPath(); g.ellipse(x, 408, 30 + q * 80, 5 + q * 12, 0, 0, TAU); g.stroke(); g.globalAlpha = 1; } reeds(440, 4, t, '#3f4a2a');
+  },
+  hydra(t) {
+    sky('#1c100e', '#4a3320', '#8a6a34'); moon(80, 90, 24, '#e6c98a'); hills('#2a2114', 320, 12, 1.4); land('#20281a', 360); reeds(370, 2, t, '#4a4f28'); run('hydra', 440, 190, 420, t / 3.4, {t, flip: true, s: 1.1}); g.globalAlpha = .85; O(200, 432, 130, 14, '#2c3522'); g.globalAlpha = 1; for (let i = 0; i < 5; i++) { g.globalAlpha = .5 + sin(t * 3 + i * 2) * .5; O(40 + i * 80, 250 + sin(t + i) * 30, 3, 3, '#f0d070'); g.globalAlpha = 1; } if (t > 3.5) { text('grr', 150, 300, 14); text('hmph', 230, 282, 14); } reeds(480, 9, t, '#33391d');
+  },
+  kraken(t) {
+    sky('#2f4038', '#16241f', '#080f0d'); g.globalAlpha = .12; for (let i = 0; i < 4; i++) D(`M${60 + i * 80} 0h40l${50 + i * 10} 520h-90Z`, '#d9d0a0', 0); g.globalAlpha = 1; at(300, 470, () => { g.globalAlpha = .55 * ez(t / 3); BEAST.kraken(t * .5, 'happy'); g.globalAlpha = 1; }, 2.3); for (let i = 0; i < 16; i++) O(30 + i * 23 + sin(t * 2 + i) * 5, 500 - (t * 50 + i * 61) % 500, 2 + i % 4, 2 + i % 4, '#8fa08a66');
+    at(80 + 90 * ez(t / 4), 90 + 250 * ez(t / 4), () => BEAST.kraken(t * 2, 'happy'), .85, .85, sin(t * 2) * .15); hills('#0a1210', 470, 10, 1.7);
+  },
+  wyvern(t) {
+    sky('#1a0b10', '#55202a', '#a8503a'); moon(270, 130, 52); peaks('#33141a', 340, 3); peaks('#1f0c10', 410, 9); D('M0 500V384l90 -14 60 26 20 104Z', '#3a221e', 3); const u = ez((t - 1) / 3.6); beast('wyvern', 80 + 220 * u, 384 - 270 * u - sin(t * 6) * 5, {t: t * 1.4, m: 'happy', s: 1 - .72 * u, nosh: u > 0});
+  },
+  phoenix(t) {
+    sky('#1b0b12', '#5a1f22', '#c4602c'); hills('#451a1a', 330, 26, 1.2); hills('#2b1113', 390, 16, 1.7); land('#241010', 420); const p = u => [70 + 270 * u, 400 - 300 * u + sin(u * 9) * 22], u = ez((t - .8) / 3.8); for (let i = 1; i < 22; i++) { const q = p(Math.max(0, u - i * .016)); g.globalAlpha = (1 - i / 22) * (u > 0 ? .8 : 0); O(q[0] + sin(i * 3 + t * 5) * 4, q[1] - 24 + i, 5 - i * .18, 5 - i * .18, i % 2 ? '#ec9a3c' : '#c14a26'); g.globalAlpha = 1; } const [x, y] = p(u); beast('phoenix', x, y, {t: t * 2, m: 'happy', s: .95 - .65 * u, nosh: u > 0});
+  },
+  dropbear(t) {
+    sky('#2a1014', '#8a3a28', '#d88a4a'); hills('#4a2a1e', 340, 14, 1.3); land('#3a2318', 385); for (const x of [40, 350]) { D(`M${x - 9} 390L${x - 5} 40h12L${x + 11} 390Z`, '#7a5a48', 3); O(x, 60, 60, 34, '#4b4f2b', 3); } D('M176 400C188 280 184 160 178 -10H232C226 160 224 280 244 400Z', '#b89a80', 3); L('M196 360q6 -60 2 -110M216 300q-4 -70 0 -120', '#8a6a55', 4); L('M206 150Q270 130 316 96', INK, 20); L('M206 150Q270 130 316 96', '#a88a70', 14);
+    const u = ez((t - 1) / 3); if (t < 1) run('dropbear', 60, 208, 414, t, {t, s: .85}); else beast('dropbear', 208 + sin(t * 9) * 5 * (1 - u), 414 - 340 * u, {t, m: 'happy', s: .85, nosh: 1}); for (const [x, y, r] of [[120, 26, 70], [220, 6, 80], [310, 40, 74], [60, 0, 60], [380, 6, 60]]) O(x, y + sin(t + x) * 2, r, r * .55, x % 3 ? '#5d6433' : '#4b5129', 3); if (t > 4.2) { eye(196, 34, 6, 'ok', '#d8622f'); eye(218, 34, 6, 'ok', '#d8622f'); }
+  },
+  griffin(t) {
+    sky('#24101a', '#8a3a34', '#e8a05a'); moon(110, 110, 26); peaks('#5a2a2a', 360, 6); peaks('#34181a', 430, 12); D('M400 500V250l-60 14 -20 60 -34 20 -10 156Z', '#4a2c26', 3); for (let i = 0; i < 9; i++) L(`M${322 + i * 8} ${262 - i % 3 * 3}l26 -9`, '#8d6b3c', 4); D('M0 500V404l84 -10 40 24 10 82Z', '#3a221e', 3); beast('griffin', 60, 406, {t, m: 'happy', lame: true, s: .72});
+    const u = ez((t - .5) / 3.9), x = 130 + 230 * u - sin(u * 6.28) * 90, y = 412 - 160 * u - sin(u * 3.14) * 150; beast('griffin', x, y, {t: t * 2, m: 'happy', s: .6 - .1 * u, nosh: 1});
+  }
+};
+function drawScene() {
+  const k = Math.min(W / 400, (H - 150) / 500), ox = (W - 400 * k) / 2, oy = (H - 90 - 500 * k) / 2, t = C.t; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0a0404'; g.fillRect(0, 0, W, H);
+  g.save(); g.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy); g.beginPath(); g.rect(0, 0, 400, 500); g.clip(); HOME[C.sp](t); g.restore();
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); const y = oy + 500 * k, fade = Math.max(0, 1 - t * 2.5, (t - CUT + .4) * 2.5); if (fade > 0) { g.globalAlpha = Math.min(1, fade); g.fillStyle = '#0a0404'; g.fillRect(0, 0, W, y); g.globalAlpha = 1; }
+  text(`${C.name} is home`, W / 2, y + 26, 24, '#f3d9ae', 'center', 0); const f = Math.min(1, (W - 28) / (C.line.length * 7.8)) * 15; text(C.line, W / 2, y + 54, Math.max(12.5, f), '#dcb78f', 'center', 0); text(`+${C.pay} coins from the wardens`, W / 2, y + 78, 14, '#e0a56c', 'center', 0);
+}
+function endScene() { const c = C; C = null; document.body.classList.remove('cine'); letGo(); if (c.full) card('The ledger is full', 'You’ve sent home every kind of beast at least once. The sanctuary is everything it was meant to be.', [['Carry on']]); }
+/* ---------- Screen, controls and panels ---------- */
+const $ = i => document.getElementById(i), cv = $('cv'), cx2 = cv.getContext('2d'); g = cx2;
+let W = 0, H = 0, dpr = 1, Z = 1, cam = {x: 400, y: 0}, paused = true, floors = {}, dark = document.createElement('canvas'), dk = dark.getContext('2d');
+function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; dark.width = Math.ceil(W / 5); dark.height = Math.ceil(H / 5); Z = clamp(Math.min(W / 430, H / 640), .7, 1.5); }
+const TINT = [[56, 36, 31], [50, 31, 29], [43, 42, 35], [58, 37, 33]];
+const floorOf = i => floors[i] = floors[i] || stone(RW, RH, WALL, 11 + i * 31, TINT[i], i < 3);
+
+/* Sound: off until switched on, and marked as ambient so it leaves other audio playing */
+let ac = null; const TONES = {pick: [[520, 0, .05]], give: [[390, 0, .06]], coin: [[880, 0, .05], [1175, .04, .06]], good: [[440, 0, .1], [587, .08, .14]], buy: [[330, 0, .1], [440, .08, .1], [660, .16, .2]], free: [[392, 0, .2], [494, .14, .2], [587, .28, .2], [784, .42, .4]], bad: [[170, 0, .2], [120, .1, .25]], crunch: [[140, 0, .05], [90, .04, .07]]};
+function snd(n) {
+  if (!S.snd) return;
+  try { if (!ac) { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; ac = new (window.AudioContext || webkitAudioContext)(); } if (ac.state !== 'running') ac.resume();
+    for (const [f, d, l] of TONES[n]) { const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + d; o.type = 'triangle'; o.frequency.value = f; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(.07, t + .01); a.gain.exponentialRampToValueAtTime(.0001, t + l + .08); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + l + .1); } } catch (e) {}
+}
+
+/* One thumb: touch anywhere and drag. Arrow keys and WASD work too. */
+const stick = {id: null, x0: 0, y0: 0, x: 0, y: 0}, keys = {};
+const letGo = () => { stick.id = null; stick.x = stick.y = 0; };
+cv.addEventListener('pointerdown', e => { if (paused) return; e.preventDefault(); if (C) { if (C.t > .4) endScene(); return; } if (M && MINI[M.kind].tap && (M.kind === 'feed' || M.kind === 'lava' || M.phase === 'calm')) return MINI[M.kind].tap((e.clientX - M.v[1]) / M.v[0], (e.clientY - M.v[2]) / M.v[0]); if (stick.id !== null) return; stick.id = e.pointerId; stick.x0 = stick.px = e.clientX; stick.y0 = stick.py = e.clientY; stick.x = stick.y = 0; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+cv.addEventListener('pointermove', e => { if (e.pointerId !== stick.id) return; if (M && M.kind === 'steady') { if (!paused) dragSteady((e.clientX - stick.px) / M.v[0], (e.clientY - stick.py) / M.v[0]); stick.px = e.clientX; stick.py = e.clientY; return; } if (M && M.kind === 'jump') { if (!paused && M.j.on != null) M.aim = {x: (e.clientX - stick.x0) / M.v[0], y: (e.clientY - stick.y0) / M.v[0]}; return; } let dx = e.clientX - stick.x0, dy = e.clientY - stick.y0; const d = Math.hypot(dx, dy); if (d > 60) { stick.x0 += dx * (1 - 60 / d); stick.y0 += dy * (1 - 60 / d); } const k = d < 7 ? 0 : Math.min(1, d / 42) / d; stick.x = dx * k; stick.y = dy * k; });
+for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(n, e => { if (e.pointerId === stick.id) { if (M && M.kind === 'jump') { if (n === 'pointerup') leap(); else M.aim = null; } letGo(); } });
+cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false}); document.addEventListener('gesturestart', e => e.preventDefault());
+addEventListener('keydown', e => { if (paused) return; keys[e.key.toLowerCase()] = 1; if (/^arrow| $/i.test(e.key)) e.preventDefault(); if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { if (C) endScene(); else if (M && M.kind === 'feed') tapFeed(320, 580); else if (M && M.kind === 'jump') leap(); else if (M) tapHunt(); } if (M && M.kind === 'feed' && M.mouths[e.key - 1]) tapFeed(M.mouths[e.key - 1].x, M.mouths[e.key - 1].y - 34); });
+addEventListener('keyup', e => delete keys[e.key.toLowerCase()]); addEventListener('blur', () => { for (const k in keys) delete keys[k]; letGo(); });
+const input = () => { let x = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0), y = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0); if (x && y) { x *= .71; y *= .71; } return x || y ? {x, y} : stick; };
+
+/* Panels */
+const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
+const elfBig = (k, x, y, s) => at(x, y, () => elf(k, 0, 0, {t: 1}), s);
+function portrait(o, w = 150, h = 118) { const c = el('canvas', 'pic'), k = 2, old = g; c.width = w * k; c.height = h * k; c.style.width = w + 'px'; c.style.height = h + 'px'; g = c.getContext('2d'); g.scale(k, k); const s = Math.min(w / 142, h / 112); if (o.elf) { const was = ELF[o.elf]; if (o.look) ELF[o.elf] = {...LOOK0[o.elf], ...o.look}; elfBig(o.elf, w / 2, h - 8, h / 88); ELF[o.elf] = was; g = old; return c; } if (o.cat) { at(w / 2 + 4, h - 10, () => cat(0, 0, {t: 1.4, still: 2}), h / 62); g = old; return c; } beast(o.sp, w / 2 + 4 * s, h - 10 * s, {t: 1.4, m: o.m || 'ok', hurt: o.hurt, lame: o.lame, s, shake: 0, nosh: o.unknown}); if (o.unknown) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1c0c0b'; g.fillRect(0, 0, w, h); } g = old; return c; }
+let queue = [];
+function show(node) { letGo(); for (const k in keys) delete keys[k]; paused = true; $('veil').hidden = false; for (const c of $('card').querySelectorAll('canvas')) c.width = c.height = 0; $('card').replaceChildren(node); $('card').scrollTop = 0; $('card').focus({preventScroll: true}); }
+const closer = f => { const x = el('button', 'x'); x.setAttribute('aria-label', 'Close'); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.onclick = hide; f.append(x); };
+function hide() { $('veil').hidden = true; paused = false; if (queue.length) { const q = queue.shift(); card(...q); } }
+function card(title, body, btns, o = {}) {
+  if (!$('veil').hidden && !o.force) { queue.push([title, body, btns, o]); return; }
+  const f = document.createDocumentFragment(); if (o.icon) { const c = el('canvas', 'pic'), old = g; c.width = 200; c.height = 160; c.style.width = '100px'; c.style.height = '80px'; g = c.getContext('2d'); g.scale(2, 2); at(50, 42, ICON[o.icon], 2.1); g = old; f.append(c); } if (o.sp || o.elf) f.append(portrait(o, 220, btns.length > 2 ? 130 : 160)); f.append(el('h2', '', title)); if (o.sub) f.append(el('p', 'sub', o.sub)); f.append(el('p', '', body)); if (o.trust) { const b = o.trust, n = b.trust || 0, c = el('canvas', 'hearts'), old = g; c.width = 280; c.height = 56; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Trust ${n} of 5`); g = c.getContext('2d'); g.scale(2, 2); for (let i = 0; i < 5; i++) icon(i < n ? 'heart' : 'gone', 15 + i * 27, 14, 1.05); g = old; const r = el('p', 'trust', 'Trust '); r.append(c); f.append(r); } if (o.note) f.append(el('p', 'note', o.note));
+  btns.forEach(([s, fn], i) => { const b = el('button', 'b' + (i || o.even ? '' : ' go'), s); b.onclick = () => { hide(); if (fn) fn(); }; f.append(b); }); show(f);
+}
+function openBoard() {
+  const c = calls(), f = document.createDocumentFragment(), D0 = DEST[S.dest]; S.look = 0; closer(f); f.append(el('h2', '', 'Rescue board'));
+  const tabs = el('div', 'tabs'); for (let r = 1; r < S.open; r++) { const b = el('button', r === S.dest ? 'on' : '', 'Level ' + DEST[r].lv); b.setAttribute('aria-pressed', r === S.dest); b.onclick = () => { S.dest = r; S.look = 1; openBoard(); }; tabs.append(b); } if (S.open > 2) f.append(tabs); f.append(el('p', '', `${S.open > 2 ? '' : `Level ${D0.lv}, `}${D0.n}. ${D0.d}`));
+  if (!offered().some(k => c[k])) f.append(el('p', '', pads().some(p => p.pen) ? `No free pen in ${ROOMS[S.dest].n.replace('The', 'the')}. Clear another, or send someone home first.` : `No free pen in ${ROOMS[S.dest].n.replace('The', 'the')}. Send someone home first.`));
+  else for (const k of offered()) if (c[k]) f.append(job(k, c[k].sp, `${SPECIES[c[k].sp].n}. ${c[k].wound}.`));
+  show(f);
+}
+// One tappable row for a mini game
+function job(k, sp, words, off, lame) {
+  const r = el('button', 'call'), t = el('span'), n = el('b', '', MINI[k].n), l = el('i', '', 'Level ' + lvl(k)); r.append(portrait({sp, m: k === 'feed' ? 'happy' : 'scared', hurt: k !== 'feed', lame}, 88, 72), t); t.append(n, l, el('span', '', words)); r.disabled = !!off; r.onclick = () => { hide(); begin(k); }; return r;
+}
+function openTable() {
+  const f = document.createDocumentFragment(), p = patient(); closer(f); f.append(el('h2', '', 'Healer’s table'));
+  f.append(job('steady', p ? p.sp : 'hound', p ? `Ease the splinters out of ${p.name}, and skip a stage of treatment.` : 'Nobody has splinters right now. New patients usually do.', !p));
+  f.append(job('feed', 'griffin', S.feedCd > 0 ? `Everyone’s full. Ready again in about ${Math.ceil(S.feedCd / 60)} min.` : 'Feed a rowdy crowd against the clock. Earns coins and keeps your residents full.', S.feedCd > 0, true)); show(f);
+}
+function openMenu() {
+  const f = document.createDocumentFragment(); closer(f); f.append(el('h2', '', TITLE), el('p', 'sub', SUBTITLE));
+  const s = el('label', 'row', 'Sound'), i = el('input'); i.type = 'checkbox'; i.checked = S.snd; i.onchange = () => { S.snd = i.checked; if (!S.snd && ac) { ac.close().catch(() => {}); ac = null; } snd('good'); save(); }; s.append(i); f.append(s);
+  if (S.up.kit) { f.append(el('h3', '', 'Rescue kit')); const l = el('ul', 'kit'); KIT.slice(0, S.up.kit).forEach(i => { const d = el('li'); d.append(el('b', '', i.n), el('span', '', i.d)); l.append(d); }); f.append(l); const nx = KIT[S.up.kit]; if (nx) f.append(el('p', 'note', `Next to pack: ${nx.n.toLowerCase()}.`)); }
+  { f.append(el('h3', '', 'Staff')); const st = el('div', 'grid'), h = el('div'), c = el('div'); h.append(portrait({elf: 'keeper'}, 92, 82), el('b', '', HERO), el('small', '', 'Head keeper')); c.append(portrait({cat: 1}, 92, 82), el('b', '', 'The cat'), el('small', '', 'Supervises')); st.append(h, c); for (const k of Object.values(JOBS)) if (S.crew[k]) { const c = who(k), m = cheer(k), d = el('div'); d.append(portrait({elf: k, look: c.look}, 92, 82), el('b', '', c.n), el('small', '', m > 4 ? 'Delighted' : m > 2 ? 'Content' : 'A bit fed up')); st.append(d); } f.append(st); }
+  const told = STORY.filter((c, i) => S.story[i]); if (told.length) { f.append(el('h3', '', 'The story so far')); for (const [, t, , s] of told) { const d = el('details'); d.append(el('summary', '', t), el('p', '', s)); f.append(d); } if (S.story.end) { const d = el('details'); d.append(el('summary', '', 'Sable'), el('p', '', S.story.how === 'mop' ? 'The Furrier was Sable, the first keeper. Now Sable mops the front hall, and Harrow supervises.' : 'The Furrier was Sable, the first keeper. You let Sable go, and level 13 vanished from the maps for good.')); f.append(d); } }
+  f.append(el('h3', '', 'Residents')); const rs = el('div', 'grid');
+  for (const k in RESIDENTS) { const r = RESIDENTS[k], here = penBeasts().some(o => o.b.res === k && o.b.settled), d = el('div'); d.append(portrait({sp: r.sp, unknown: !here, lame: k === 'harrow'}, 92, 76), el('b', '', here ? r.name : '?'), el('small', '', here ? r.wound : 'Not found yet')); rs.append(d); } f.append(rs);
+  f.append(el('h3', '', 'Sent home')); const gr = el('div', 'grid');
+  for (const k in SPECIES) { const n = S.book[k] || 0, d = el('div'); d.append(portrait({sp: k, unknown: !n, m: 'happy'}, 92, 76), el('b', '', n ? SPECIES[k].n : '?'), el('small', '', n ? n + (n > 1 ? ' released' : ' released') : 'None yet')); gr.append(d); } f.append(gr);
+  const back = el('button', 'b go', 'Back to work'); back.onclick = hide; const re = el('button', 'b', 'Start over'); let sure = false; re.onclick = () => { if (!sure) { sure = true; re.textContent = 'Tap again to erase everything'; return; } const on = S.snd; S = fresh(); S.snd = on; S.paid = {}; coins = []; folk = []; staff = []; crows = []; fly = []; me.bag = []; me.x = 296; me.y = ry(0) + 300; me.trail = []; cam.set = 0; save(); hide(); intro(); };
+  f.append(back, re); show(f);
+}
+const intro = () => card(TITLE, `Adventurers come through here swinging at everything. Someone has to patch up what’s left. You’re ${HERO}, the new head keeper. You’ve brought your cat, and your first patient is Harrow, a griffin whose wing will never mend.`, [['Light the lantern']], {sp: 'griffin', lame: true, sub: SUBTITLE, note: 'Drag anywhere to walk. Everything happens by standing close.'});
+
+/* Moving between the sanctuary and the mini games */
+function begin(kind) {
+  MINI[kind].go(); document.body.classList.add('mini'); S.met = S.met || {};
+  if (!S.met[kind]) { S.met[kind] = 1; card(...MINI[kind].how, [['Start']]); }
+}
+function leaveMini() { if (M && M.floor) M.floor.width = M.floor.height = 0; M = null; document.body.classList.remove('mini'); boardLock = tableLock = true; letGo(); save(); }
+$('leave').onclick = () => { if (M && !M.done) leaveMini(); }; $('menuBtn').onclick = openMenu; $('act').onclick = () => { const a = nearby(); if (a) a[1](); }; $('empty').onclick = () => { for (const k of me.bag.slice(-12)) floats.length < 1 && float('Satchel emptied', me.x, me.y - 80); me.bag = []; };
+
+/* Drawing the sanctuary */
+function bubble(p, b) {
+  const x = p.cx, y = p.y + 34 + sin(T * 2 + p.x) * 1.5, ks = Object.keys(b.need || {}).filter(k => b.need[k] > 0);
+  if (b.follow) return;
+  if (b.rest > 0) { const w = 76; box(x - w / 2, y - 7, w, 14, 7, '#2a1212', 3); const f = 1 - b.rest / REST[b.stage]; box(x - w / 2 + 2, y - 5, Math.max(8, (w - 4) * f), 10, 5, '#a9a860'); text('z', x + 48 + sin(T * 2) * 3, y - 10, 18); return; }
+  if (!ks.length) { if (b.stage >= 3 && !b.settled) { box(x - 24, y - 18, 48, 36, 12, '#5a2a1c', 3); icon('moon', x, y, 1 + sin(T * 4) * .08); } return; }
+  const w = ks.length * 58 + 10; box(x - w / 2, y - 18, w, 36, 12, '#e6cfa6', 3); D(`M${x - 6} ${y + 17}l6 9 6 -9Z`, '#e6cfa6', 0); ks.forEach((k, i) => { const q = x - w / 2 + 22 + i * 58; icon(k, q, y, .95); text(b.need[k], q + 25, y + 1, 18, '#3a1512', 'center', 0); });
+}
+function penBack(p) {
+  const o = S.pens[p.id], {x, y, w, h} = p; box(x + 5, y, w - 10, h, 10, o ? 'rgba(30,14,12,.62)' : 'rgba(18,8,8,.7)', 3);
+  if (!o) { for (let i = 0; i < 6; i++) { const r = rng(p.x + p.y + i * 97); O(x + 40 + r() * 150, y + 60 + r() * 120, 14 + r() * 16, 10 + r() * 9, '#4d322b', 3); } D(`M${x + 24} ${y + 30}l180 150 6 -8 -178 -150ZM${x + 200} ${y + 26}l-172 152 7 8 172 -150Z`, '#5b3a28', 3); return; }
+  const r = rng(p.x * 3 + p.y); g.strokeStyle = '#8d6b3c'; g.lineWidth = 2.5; g.beginPath(); for (let i = 0; i < 46; i++) { const a = x + 24 + r() * (w - 60), b = y + 92 + r() * (h - 118), q = r() * 6; g.moveTo(a, b); g.lineTo(a + cos(q) * 14, b + sin(q) * 7); } g.stroke();
+  O(p.side > 0 ? x + 38 : x + w - 38, y + h - 40, 17, 9, '#3a2723', 3); O(p.side > 0 ? x + 38 : x + w - 38, y + h - 43, 13, 5, p.room === 2 ? '#39453a' : '#55392f');
+  for (let i = 0; i < 9; i++) box(x + 14 + i * 25, y - 6, 5, 34, 2, '#5d4f49', 2); box(x + 6, y - 2, w - 12, 6, 3, '#6f5f57', 2);
+}
+function penFront(p) {
+  const o = S.pens[p.id]; if (!o) return; const {x, y, w, h} = p, ex = p.side > 0 ? x + w - 6 : x + 6;
+  for (let i = 0; i < 7; i++) box(ex - 3, y + 12 + i * 32 - 22, 6, 32, 2, '#6d5d55', 2); box(ex - 4, y - 8, 8, h - 8, 3, '#80706680', 0);
+  for (let i = 0; i < 9; i++) box(x + 14 + i * 25, y + h - 32, 5, 36, 2, '#75655c', 2); box(x + 4, y + h - 28, w - 8, 7, 3, '#8a786d', 2.5);
+  if (o.b) { const n = o.b.name, q = n.length * 9 + 26; box(p.cx - q / 2, y + h - 22, q, 24, 6, o.b.settled ? '#7a3a28' : '#5b3a26', 3); text(n, p.cx, y + h - 9, 14, '#f0d3b0', 'center', 0); }
+}
+function drawPad(p) {
+  const near = padOut === p.id, a = p.lock ? .65 : 1, paid = (S.paid[p.id] || 0) / p.cost; g.globalAlpha = a; const s = near ? 1.06 : 1;
+  at(p.x, p.y, () => { box(-33, -33, 66, 66, 13, '#241110', 0); g.setLineDash([9, 7]); g.lineWidth = 3; g.strokeStyle = S.coins + (S.paid[p.id] || 0) >= p.cost && !p.lock ? '#f1b45a' : '#8a6247'; g.beginPath(); g.roundRect(-33, -33, 66, 66, 13); g.stroke(); g.setLineDash([]);
+    if (near && !p.lock && !me.spent && me.payT > .1 && me.payT < PAUSE && S.coins >= 1) { g.lineWidth = 6; g.lineCap = 'round'; g.strokeStyle = '#ffe0a0'; g.beginPath(); g.arc(0, 0, 45, -TAU / 4, -TAU / 4 + TAU * me.payT / PAUSE); g.stroke(); }
+    if (paid > 0) { g.save(); g.beginPath(); g.roundRect(-31, -31, 62, 62, 11); g.clip(); g.fillStyle = '#8c4a24'; g.fillRect(-31, 31 - 62 * paid, 62, 62 * paid); g.restore(); }
+    icon(p.ic, 0, -10, 1.15); if (p.lock) { text(`${S.rel}/${p.lock}`, 0, 16, 16, '#d8b48f'); } else { const c = String(Math.ceil(p.cost - (S.paid[p.id] || 0))); icon('coin', -c.length * 4.5 - 3, 17, .62); text(c, 7, 18, 16); } }, s); g.globalAlpha = 1;
+}
+function drawWorld(dt) {
+  const vw = W / Z, vh = H / Z, tx = vw >= RW ? 400 : clamp(me.x, vw / 2, RW - vw / 2), ty = clamp(me.y - 26, ry(3) - WALL + vh / 2 - 74 / Z, ry(0) + RH - vh / 2 + 64 / Z);
+  if (!cam.set) { cam.x = tx; cam.y = ty; cam.set = 1; } const k = 1 - Math.exp(-dt * 9); cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k;
+  const top = cam.y - vh / 2, bot = cam.y + vh / 2, vis = (y, m = 90) => y > top - m && y < bot + m;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d0506'; g.fillRect(0, 0, W, H);
+  g.setTransform(dpr * Z, 0, 0, dpr * Z, dpr * (W / 2 - cam.x * Z), dpr * (H / 2 - cam.y * Z));
+  for (let i = 0; i < 4; i++) if (ry(i) - WALL < bot && ry(i) + RH > top) { if (i < S.open) g.drawImage(floorOf(i), 0, ry(i) - WALL, RW, RH + WALL); else { g.fillStyle = '#120809'; g.fillRect(0, ry(i) - WALL, RW, RH + WALL); } }
+  for (let i = 1; i < 4; i++) { const y = ry(i - 1); if (i >= S.open && i - 1 < S.open && vis(y)) { box(344, y - 58, 112, 60, 4, '#3f2820', 3); for (let j = 0; j < 5; j++) box(348 + j * 21, y - 56, 19, 56, 3, '#5d3d29', 2); box(344, y - 46, 112, 7, 2, '#75655c', 2); box(344, y - 18, 112, 7, 2, '#75655c', 2); O(400, y - 28, 9, 9, '#8a786d', 3); D(`M398 ${y - 30}h4v8h-4Z`, INK, 0); } }
+  if (vis(ry(0) + RH)) { g.fillStyle = '#1c0e0d'; g.fillRect(0, ry(0) + RH, RW, 60); box(330, ry(0) + RH - 2, 140, 30, 4, '#5d3d29', 3); text('Visitors', 400, ry(0) + RH + 13, 14, '#e6cfa6', 'center', 0); }
+  // Sign, portal
+  if (vis(ry(0))) { const y = ry(0); box(18, y - 52, 292, 42, 6, '#5b3a26', 3); box(22, y - 48, 284, 34, 4, '#75492e', 0); text(TITLE, 164, y - 37, 17, '#f3d9ae', 'center', 0); text(SUBTITLE, 164, y - 21, 13, '#e0b98c', 'center', 0);
+portal(GATE.x, y - 26, T); g.globalAlpha = .16 + sin(T * 2) * .05; O(GATE.x, y + 38, 64, 28, '#f0a060'); g.globalAlpha = 1; text(PORTAL, GATE.x, y + 40, 14, '#f3d9ae'); }
+  // Beds
+  for (const b of BEDS) if (S.open > b.room && vis(b.y + 60, 130)) {
+    if (b.solid) { box(b.x - 6, b.y - 6, b.w + 12, b.h + 12, 26, '#6b5147', 3); box(b.x + 5, b.y + 6, b.w - 10, b.h - 11, 20, '#1d2a25', 3); g.globalAlpha = .5; for (let i = 0; i < 4; i++) L(`M${b.x + 22 + i * 24} ${b.y + 26 + i * 21 + sin(T * 1.5 + i) * 2}q9 -5 18 0t18 0`, '#51685a', 2.5); g.globalAlpha = 1; }
+    else { box(b.x - 6, b.y - 6, b.w + 12, b.h + 14, 14, '#4a3026', 3); box(b.x, b.y, b.w, b.h, 10, b.k === 'cap' ? '#2f1a14' : '#29200f'); }
+    for (const n of bedNodes[b.k]) if (n.grow > .15) icon(b.k, n.x, n.y + (b.solid ? sin(T * 2 + n.i) * 2 : 0), (b.solid ? .8 : .95) * n.grow);
+  }
+  if (S.open > 1 && vis(BOARD.zy)) { g.globalAlpha = .75; g.lineWidth = 3; g.setLineDash([9, 7]); g.strokeStyle = freePens().some(p => p.room) ? '#f1b45a' : '#8a6247'; g.beginPath(); g.ellipse(BOARD.zx, BOARD.zy, 40, 26, 0, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; text('Rescue board', BOARD.zx, BOARD.zy, 13); }
+  if (S.rel > 0 && vis(TABLE.zy)) { const c = patient() || S.feedCd <= 0; g.globalAlpha = .75; g.lineWidth = 3; g.setLineDash([9, 7]); g.strokeStyle = c ? '#f1b45a' : '#8a6247'; g.beginPath(); g.ellipse(TABLE.zx, TABLE.zy, 40, 24, 0, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; text('Healer’s table', TABLE.zx, TABLE.zy, 13); }
+  const pl = pads(); for (const p of pl) if (vis(p.y)) drawPad(p);
+  for (const p of PENS) if (S.open > p.room && vis(p.fy, 170)) penBack(p);
+  for (const c of coins) if (vis(c.y)) { O(c.x, c.y + 6, 8, 3, 'rgba(10,3,4,.5)'); icon('coin', c.x, c.y - Math.abs(sin(Math.min(c.t, .6) / .6 * Math.PI)) * 24, .85); }
+  // Everything that stands up, back to front
+  const q = [], add = (y, f) => vis(y, 170) && q.push({y, f});
+  for (const p of PENS) if (S.open > p.room) { const b = S.pens[p.id] && S.pens[p.id].b; if (b) { const o = {t: T + p.x + p.y, m: b.follow ? 'happy' : mood(b), hurt: b.stage < 2 && !b.settled, lame: b.res === 'harrow'}; if (b.follow) add(b.pos.y, () => beast(b.sp, b.pos.x, b.pos.y - (b.walk ? Math.abs(sin(T * 10)) * 5 : 0), {...o, flip: b.pos.dir < 0, s: .85})); else add(p.y + 150, () => beast(b.sp, p.cx - 4 * p.side, p.y + 164, {...o, flip: p.side < 0, s: b.settled ? 1.02 : .94})); } add(p.y + p.h, () => penFront(p)); }
+  if (S.open > 1) add(BOARD.y + BOARD.h, () => { const {x, y, w, h} = BOARD; box(x + 8, y - 40, 9, 76, 2, '#4a2f20', 3); box(x + w - 17, y - 40, 9, 76, 2, '#4a2f20', 3); box(x, y - 58, w, 62, 6, '#6b4429', 3); box(x + 5, y - 53, w - 10, 52, 4, '#8a5a36'); at(x + 25, y - 28, () => { box(-20, -20, 40, 40, 2, '#dcc398', 2); O(0, -20, 3, 3, '#a8382c', 1.5); icon('heart', 0, 1, .95); }, .85, .85, -.07); at(x + 68, y - 27, () => { box(-20, -20, 40, 40, 2, '#d3b78a', 2); O(0, -20, 3, 3, '#a8382c', 1.5); D('M-12 12L-3 -6 3 2 7 -4 14 12Z', '#6b483b', 2); }, .85, .85, .04); at(x + 111, y - 26, () => { box(-22, -20, 44, 40, 2, '#cfb283', 2); O(0, -20, 3, 3, '#a8382c', 1.5); L('M-9 -8L9 10M9 -8L-9 10', '#8c2f26', 4); }, .85, .85, -.05); });
+  if (S.rel > 0) add(TABLE.y, () => { const {x, y} = TABLE; box(x - 38, y - 22, 9, 26, 2, '#4a2f20', 3); box(x + 29, y - 22, 9, 26, 2, '#4a2f20', 3); box(x - 45, y - 34, 90, 18, 5, '#8a5a36', 3); box(x - 30, y - 40, 34, 14, 3, '#cdb793', 2); icon('tonic', x + 18, y - 42, .85); L(`M${x + 32} ${y - 30}l6 -16`, '#b0a595', 3); });
+  if (S.open > 3) add(POT.y + POT.h, () => { O(400, POT.y + POT.h - 4, 58, 16, 'rgba(10,3,4,.5)'); L('M366 ' + (POT.y + 58) + 'l70 -8M370 ' + (POT.y + 48) + 'l66 12', INK, 11); L('M366 ' + (POT.y + 58) + 'l70 -8M370 ' + (POT.y + 48) + 'l66 12', '#6b4429', 6); at(400, POT.y + 20, () => { for (let i = -1; i < 2; i++) D(`M${i * 18 - 8} 40C${i * 18 - 12} 28 ${i * 18 + sin(T * 9 + i) * 4} 26 ${i * 18} 16 ${i * 18 + 8} 26 ${i * 18 + 12} 32 ${i * 18 + 8} 40Z`, '#d2572a', 0); D('M-46 -14C-54 26 -30 34 0 34S54 26 46 -14Z', '#3d302e', 3); O(0, -14, 47, 15, '#57463f', 3); O(0, -13, 39, 11, '#8a3a4a'); for (let i = 0; i < 4; i++) { const f = (T * .8 + i * .27) % 1; O(-24 + i * 16, -13 - f * 5, 4 * f + 1, 3 * f + 1, '#c9664a'); } }); });
+  for (const e of folk) add(e.y, () => { visitor(e.x, e.y, {t: T, walk: e.walk, i: e.i, flip: e.dir < 0}); if (e.love > 0) icon('heart', e.x, e.y - 72 - (1.2 - e.love) * 14, .7); });
+  for (const e of staff) add(e.y, () => { elf(e.k, e.x, e.y, {t: T, walk: e.walk, flip: e.dir < 0}); for (let i = 0; i < Math.min(5, e.bag); i++) icon(e.k, e.x, e.y - 82 - i * 9, .62); });
+  if (S.visit) add(GATE.y + 52, () => beast(S.visit.sp, GATE.x - 34, GATE.y + 52, {t: T, m: 'happy', s: .72, flip: me.x < GATE.x - 34}));
+  if (S.mop) add(mopper.y, () => { poacher(mopper.x, mopper.y, {k: 'net', t: T, walk: true, flip: mopper.dir < 0}); const d = mopper.dir, x = mopper.x + d * 26 + sin(T * 5) * 5; L(`M${mopper.x + d * 8 | 0} ${mopper.y - 34 | 0}L${x | 0} ${mopper.y - 2 | 0}`, '#8a6a42', 4); O(x, mopper.y, 11, 5, '#c9b58d', 2); });
+  for (const c of crows) add(c.y + 1, () => crow(c.x, c.y, {t: c.fly ? T : .1, flip: c.dir < 0}));
+  add(puss.y, () => cat(puss.x, puss.y, {t: T, walk: puss.walk, still: puss.still, flip: puss.dir < 0}));
+  add(me.y, () => { elf('keeper', me.x, me.y, {t: T, walk: me.walk, flip: me.dir < 0}); me.bag.forEach((k, i) => { const col = i / 12 | 0, sway = me.walk ? sin(T * 10 - i * .4) * i * .12 : 0; icon(k, me.x + sway + (cap() > 12 ? col * 20 - 10 : 0), me.y - 92 - (i % 12) * 10, .8); }); });
+  q.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  for (let i = 0; i < S.open; i++) for (const x of i ? [285, 515] : [325, 515]) if (vis(ry(i))) torch(x, ry(i) - 34, T);
+  // Darkness, with holes cut by every light
+  const dz = Z / 5; dk.setTransform(1, 0, 0, 1, 0, 0); dk.globalCompositeOperation = 'source-over'; dk.clearRect(0, 0, dark.width, dark.height); dk.fillStyle = 'rgba(14,4,6,.66)'; dk.fillRect(0, 0, dark.width, dark.height); dk.globalCompositeOperation = 'destination-out';
+  const lights = [[me.x, me.y - 20, 235]], lit = (x, y, r) => vis(y, r) && lights.push([x, y, r]);
+  for (let i = 0; i < S.open; i++) { for (const x of i ? [285, 515] : [325, 515]) lit(x, ry(i) - 20, 250 + sin(T * 9 + x + i) * 7); lit(400, ry(i) + 390, 190); lit(120, ry(i) + 120, 170); lit(680, ry(i) + 120, 170); lit(120, ry(i) + 440, 170); lit(680, ry(i) + 440, 170); lit(400, ry(i) + 560, 170); }
+  for (const [x, y, r] of lights) dk.drawImage(HOLE, dark.width / 2 + (x - cam.x - r) * dz, dark.height / 2 + (y - cam.y - r) * dz, r * 2 * dz, r * 2 * dz);
+  g.drawImage(dark, cam.x - vw / 2, cam.y - vh / 2, vw, vh);
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = .55; for (let i = 0; i < S.open; i++) for (const x of i ? [285, 515] : [325, 515]) if (vis(ry(i), 200)) { const r = 130 + sin(T * 11 + x) * 5; g.drawImage(WARM, x - r, ry(i) - 40 - r, r * 2, r * 2); } g.drawImage(WARM, me.x + me.dir * 18 - 60, me.y - 74, 120, 120); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // On top of the dark
+  for (const {p, b} of penBeasts()) if (vis(p.y + 40, 60)) bubble(p, b);
+  for (const p of pl) if (vis(p.y) && dist(p, me) < 125) text(p.lock ? `${p.n}: release ${p.lock}` : p.n, p.x, p.y + 46, 14);
+  if (S.open > 3 && vis(POT.y)) { const y = POT.y + 84; ['cap', 'moss', 'tonic'].forEach((k, i) => { icon(k, 340 + i * 46, y, .75); text(k === 'tonic' ? S.pot.out : S.pot[k], 361 + i * 46, y, 15); }); }
+  for (const f of fly) { const t = f.t, x = f.x0 + (f.x1 - f.x0) * t, y = f.y0 + (f.y1 - f.y0) * t - sin(t * Math.PI) * 38; icon(f.k, x, y, .8); }
+  for (const f of floats) { g.globalAlpha = Math.min(1, (1.8 - f.t) * 2); text(f.s, clamp(f.x, 90, 710), f.y - f.t * 22, 16, f.col); g.globalAlpha = 1; }
+  for (const {p, b} of penBeasts()) if (b.ask && !(b.rest > 0) && vis(p.y + 60, 60)) { const x = p.cx + p.side * 74, y = p.y + 78 + sin(T * 4) * 3; O(x, y, 14, 14, '#f1a544', 3); text('?', x, y + 1, 19, '#33100f', 'center', 0); }
+  if (S.ask) { const e = staff.find(e => e.k === S.ask.k); if (e && vis(e.y)) { const y = e.y - 92 + sin(T * 5) * 3; O(e.x, y, 13, 13, '#f1a544', 3); text('!', e.x, y + 1, 18, '#33100f', 'center', 0); } }
+  if (S.visit && vis(GATE.y)) icon('heart', GATE.x - 34, GATE.y - 48 + sin(T * 4) * 3, 1);
+  for (const e of staff) if (dist(e, me) < 85 && !(S.ask && S.ask.k === e.k)) text(who(e.k).n, e.x, e.y + 14, 13);
+  // Pointer to the next useful thing
+  const go = goal(); $('goal').textContent !== go.s && ($('goal').textContent = go.s);
+  if (go.x != null) { const d = dist(go, me); if (d > 40) { const n = towards(me, go), near = d < 330 && n === go, a = Math.atan2(n.y - me.y, n.x - me.x); if (d > 130) at(me.x + cos(a) * 58, me.y - 34 + sin(a) * 74, () => D('M-7 -9L11 0 -7 9 -2 0Z', '#f1a544', 3), 1 + sin(T * 5) * .1, undefined, a); if (near) at(go.x, go.y - 42 + sin(T * 5) * 5, () => D('M-10 -10H10L0 6Z', '#f1a544', 3)); } }
+}
+function drawMini() {
+  const k = Math.min(W / AW, (H - 70) / AH), ox = (W - AW * k) / 2, oy = 62 + Math.max(0, (H - 70 - AH * k) / 2);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d0506'; g.fillRect(0, 0, W, H); g.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+  g.drawImage(M.floor, 0, 0, AW, AH); MINI[M.kind].draw(); weather(); M.v = [k, ox, oy];
+  dk.setTransform(1, 0, 0, 1, 0, 0); dk.globalCompositeOperation = 'source-over'; dk.clearRect(0, 0, dark.width, dark.height); dk.fillStyle = `rgba(12,3,5,${{hunt: .7, raid: .5, run: .55, steady: .3, feed: .35, jump: .5, lava: .25}[M.kind]})`; dk.fillRect(0, 0, dark.width, dark.height); dk.globalCompositeOperation = 'destination-out';
+  const dz = dark.width / W; for (const [x, y, r] of [[M.me.x, M.me.y - 20, hazard() === 1 ? 135 : 190], ...(M.kind === 'hunt' ? [[M.pos.x, M.pos.y - 30, 150]] : [[200, 90, 210], [200, 330, 260]])]) dk.drawImage(HOLE, (ox + (x - r) * k) * dz, (oy + (y - r) * k) * dz, r * 2 * k * dz, r * 2 * k * dz);
+  g.drawImage(dark, -ox / k, -oy / k, W / k, H / k); MINI[M.kind].over();
+}
+function drawStick() { if (stick.id === null || paused || C || M && (M.kind === 'steady' || M.kind === 'jump')) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = .3; O(stick.x0, stick.y0, 46, 46, '#2a1212'); g.lineWidth = 3; g.strokeStyle = '#f0d3b0'; g.stroke(); g.globalAlpha = .6; O(stick.x0 + stick.x * 36, stick.y0 + stick.y * 36, 19, 19, '#f1a544'); g.globalAlpha = 1; }
+const fmt = n => n >= 1e4 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.floor(n));
+function hud() { const c = fmt(S.coins), r = String(S.rel), b = `${me.bag.length}/${cap()}`; if ($('coins').textContent !== c) $('coins').textContent = c; if ($('rel').textContent !== r) $('rel').textContent = r; if ($('bag').textContent !== b) $('bag').textContent = b; const act = !M && !C && !paused ? nearby() : null; $('act').hidden = !act; if (act && $('act').textContent !== act[0]) $('act').textContent = act[0]; $('goal').hidden = !!act; $('empty').hidden = !!act || me.bag.length < cap(); }
+function tick(dt) { if (!paused) { let n = dt; while (n > 0) { const d = Math.min(.04, n); n -= d; if (C) { if ((C.t += d) > CUT) endScene(); } else M ? MINI[M.kind].step(d, terrain(input(), d)) : step(d, input()); if (paused) break; } } }
+function draw(dt) { g = cx2; C ? drawScene() : M ? drawMini() : drawWorld(dt); drawStick(); hud(); }
+let last = 0; function frame(now) { const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; tick(dt); draw(dt); if (!window.hold) requestAnimationFrame(frame); }
+
+for (const k of ['coin', 'moon', 'bag']) { const c = document.querySelector(`[data-ic=${k}]`); c.width = c.height = 60; g = c.getContext('2d'); g.scale(2, 2); at(15, 16, ICON[k], .95); } g = cx2;
+addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (document.hidden) { letGo(); save(); } }); addEventListener('pagehide', save);
+function start(d) { load(d && d.v ? d : null); S.paid = S.paid || {}; for (const u in JOBS) if (S.up[u] && !S.crew[JOBS[u]]) S.crew[JOBS[u]] = {who: 0, mood: 3}; crew(); size(); paused = false; S.fed || S.coins || S.open > 1 ? 0 : intro(); requestAnimationFrame(frame); }
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => save()); hot && hot.ready ? hot.ready(start) : start(hot && hot.data);
+}
+</script>
+<div id="off" role="status" style="position:fixed;z-index:99;left:50%;top:62px;transform:translateX(-50%);width:max-content;max-width:88vw;padding:9px 16px;border-radius:14px;background:#321917f2;color:#f0d3b0;text-align:center;pointer-events:none" hidden></div>
+<script>
+(() => {
+  const o = document.getElementById('off'), say = (t, ms) => { o.textContent = t; o.hidden = false; if (ms) setTimeout(() => { o.hidden = true; }, ms); };
+  if (!('serviceWorker' in navigator)) return say('This browser can\u2019t save the game for offline play. Try Safari or Chrome.', 9000);
+  const app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!navigator.serviceWorker.controller) say('Saving the game for offline play\u2026');
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => say(app ? 'Ready to play offline' : 'Saved. Add this page to your Home Screen, then open it from there once.', app ? 3000 : 9000)).catch(() => say(navigator.onLine ? 'Couldn\u2019t save for offline play. Reload to try again.' : 'Playing offline', 5000));
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+</script>
+</body>
+</html>
