@@ -26,6 +26,7 @@ li{counter-increment:s}li h3::before{content:counter(s) ". "}
 .play h3::before{content:none}
 .pic{position:relative;height:310px;border-radius:26px;overflow:hidden;margin-bottom:14px;background:#160a0a;border:5px solid #110606}
 .pic>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.real{height:auto}.pic.real>img{height:auto}.pic .ring{position:absolute;outline-offset:0}.pic .ring::after{top:-36px}.pic .below::after{top:auto;bottom:-38px}
 /* drawn phone parts */
 .bar{position:absolute;left:12px;right:12px;bottom:14px;height:54px;border-radius:27px;background:#f4f1ee;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:15px}.bar>span:not(.tap){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sheet{position:absolute;inset:44px 0 0;background:#f4f1ee;color:#222;border-radius:22px 22px 0 0;padding:16px;font-size:16px}
@@ -54,29 +55,32 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 
 <section id="iphone">
 <h2>Put it on an iPhone</h2>
-<p>The phone menus below are drawings, so yours may look a little different. Pictures of the game are real.</p>
+<p>Do all six steps before you disconnect from the internet.</p>
 <ol>
 <li><div class="pic"><img style="object-position:top" src="guide/saved.jpg" alt="The game’s first screen with a message at the top that starts with Saved"></div><h3>Open the game in Safari</h3><p><a href="./">Click here to open it</a>, then wait until the message at the top says <strong>Saved</strong>. If you came from a chat app, make sure you’re in Safari itself and not a page inside that app.</p></li>
-<li><div class="pic"><img src="guide/walk.jpg" alt=""><div class="bar"><span class="tap l"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>phantompasserby.github.io</span><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></div></div><h3>Open the page menu</h3><p>Tap the button with <strong>three lines</strong> beside the web address. On an older iPhone it may be <strong>three dots</strong>, or you may see the Share button (a square with an arrow) straight away.</p></li>
-<li><div class="pic"><div class="sheet"><b>Page menu</b><div style="height:26px"></div><div class="row tap">Share <svg viewBox="0 0 24 24"><path d="M8 10H5v11h14V10h-3M12 15V3M8 6.500l4-4 4 4"/></svg></div><div class="row dim">Add Bookmark</div><div class="row dim">Find on Page</div></div></div><h3>Tap Share</h3><p>If you tapped the square with an arrow in the last step, you’ve already done this one.</p></li>
-<li><div class="pic"><div class="sheet"><b>Share</b><div class="row dim">Copy</div><div class="row dim">Find on Page</div><div style="height:24px"></div><div class="row tap">Add to Home Screen <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div></div></div><h3>Tap Add to Home Screen</h3><p>Can’t see it? Tap <strong>View More</strong>, or scroll down the list.</p></li>
-<li><div class="pic"><div class="sheet"><div class="row" style="background:none;padding:0 4px"><span class="dim">Cancel</span><strong>Add to Home Screen</strong><span class="tap" id="add" style="color:#0a63d8;font-weight:750;padding:3px 6px">Add</span></div><div class="row"><img src="icon-180.png" alt="" width="46" style="border-radius:11px"><span style="flex:1">Monsters</span></div><div class="row"><span>Open as Web App</span><span class="sw"></span></div></div></div><h3>Tap Add</h3><p>If there’s an <strong>Open as Web App</strong> switch, leave it on.</p></li>
+<li><div class="pic real"><img src="guide/ios-lines.jpg" alt="The bottom of Safari, with a button of three lines at the left of the address bar"><span class="tap ring l" style="left:24.5%;top:81.9%;width:8.4%;height:11.7%"></span></div><h3>Open the page menu</h3><p>Tap the button with <strong>three lines</strong> beside the web address. On an older iPhone it may be <strong>three dots</strong>, or you may see the Share button (a square with an arrow) straight away.</p></li>
+<li><div class="pic real"><img src="guide/ios-menu.jpg" alt="Safari’s page menu, with Share near the top"><span class="tap ring" style="left:27.8%;top:23.2%;width:51.5%;height:11.7%"></span></div><h3>Tap Share</h3><p>If you tapped the square with an arrow in the last step, you’ve already done this one.</p></li>
+<li><div class="pic real"><img src="guide/ios-share.jpg" alt="The Share list, with Add to Home Screen at the bottom of the first group"><span class="tap ring" style="left:6.8%;top:86.5%;width:86.5%;height:10.8%"></span></div><h3>Tap Add to Home Screen</h3><p>Can’t see it? Tap <strong>View More</strong>, the round button with an arrow on the right. It changes to View Less once the full list is open.</p></li>
+<li><div class="pic real"><img src="guide/ios-add.jpg" alt="The Add to Home Screen page, with a blue Add button in the top right corner"><span class="tap ring below" style="left:79.7%;top:4.8%;width:16.6%;height:14.9%"></span></div><h3>Tap Add</h3><p>Leave <strong>Open as Web App</strong> switched on.</p></li>
+<li><div class="pic"><div class="home"><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><span class="tap l" style="display:block;border-radius:18px"><img src="icon-180.png" alt="The Monsters icon"></span><span style="display:block;margin-top:8px">Monsters</span></div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div></div></div><h3>Open it from your Home Screen while you’re still online</h3><p><strong>Don’t skip this one.</strong> Before you disconnect from the internet, tap the new Monsters icon and wait for the message <strong>Ready to play offline</strong>.</p></li>
 </ol>
 </section>
 
 <section id="android" class="alt">
 <h2>Put it on an Android phone</h2>
+<p>The phone menus here are drawings, so yours may look a little different.</p>
 <ol>
 <li><div class="pic"><img style="object-position:top" src="guide/saved.jpg" alt="The game’s first screen with a message at the top that starts with Saved"></div><h3>Open the game in Chrome</h3><p><a href="./">Click here to open it</a>, then wait until the message at the top says <strong>Saved</strong>.</p></li>
 <li><div class="pic"><img src="guide/walk.jpg" alt=""><div class="bar" style="top:46px;bottom:auto"><span>phantompasserby.github.io</span><span class="tap" id="dots"><svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/></svg></span></div></div><h3>Open the menu</h3><p>Tap the <strong>three dots</strong> beside the web address.</p></li>
 <li><div class="pic"><div class="sheet"><b>Menu</b><div class="row dim">Bookmarks</div><div style="height:26px"></div><div class="row tap">Add to Home screen</div><div class="row dim">Settings</div></div></div><h3>Tap Add to Home screen</h3><p>Then tap <strong>Install</strong>, and follow what your phone says.</p></li>
+<li><div class="pic"><div class="home"><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><span class="tap l" style="display:block;border-radius:18px"><img src="icon-180.png" alt="The Monsters icon"></span><span style="display:block;margin-top:8px">Monsters</span></div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div></div></div><h3>Open it from your Home screen while you’re still online</h3><p><strong>Don’t skip this one.</strong> Before you disconnect from the internet, tap the new Monsters icon and wait for the message <strong>Ready to play offline</strong>.</p></li>
 </ol>
 </section>
 
 <section id="check">
 <h2>Check it works before you fly</h2>
+<p>Do this once you’ve seen <strong>Ready to play offline</strong>.</p>
 <ol>
-<li><div class="pic"><div class="home"><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><span class="tap l" style="display:block;border-radius:18px"><img src="icon-180.png" alt="The Monsters icon"></span><span style="display:block;margin-top:8px">Monsters</span></div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div></div></div><h3>Open it from the new icon</h3><p>Do this once <strong>while you’re still online</strong>. Wait for the message <strong>Ready to play offline</strong>.</p></li>
 <li><div class="pic"><div class="home" style="grid-template-columns:1fr;place-content:center;justify-items:center"><span style="display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#e8762c"><svg viewBox="0 0 24 24" style="width:58px;height:58px;fill:#fff;stroke:#fff;stroke-width:1"><path d="M21 15v-2l-7.500-4.500V4a1.500 1.500 0 0 0-3 0v4.500L3 13v2l7.500-2.200V18L8.500 19.500V21l3.500-1 3.500 1v-1.500L13.500 18v-5.200Z"/></svg></span><span style="font-size:17px;font-weight:700">Airplane mode on</span></div></div><h3>Turn on airplane mode</h3><p>Turn off Wi-Fi too. Close the game completely.</p></li>
 <li><div class="pic"><img src="guide/walk.jpg" alt="Livvi and Nova the cat in the Front Hall"></div><h3>Open it again</h3><p>If the game opens, you’re ready to fly. Always play from the icon, because that’s where your progress is kept.</p></li>
 </ol>
