@@ -136,6 +136,7 @@ const POT = {x: 352, y: ry(3) + 345, w: 96, h: 60};
 const BOARD = {x: 632, y: ry(0) + 300, w: 136, h: 34, zx: 700, zy: ry(0) + 385};
 const TABLE = {x: 537, y: ry(0) + 40, zx: 537, zy: ry(0) + 92}; // healer's table
 const HERO = 'Livvi'; // the head keeper, who you play as
+const CAT = 'Nova'; // her cat, he/him
 const PORTAL = 'Hiccuping Portal'; // its name, everywhere in the game
 const GATE = {x: 670, y: ry(0) + 34};
 // Things you buy by standing on them
@@ -478,31 +479,35 @@ function portal(x, y, t) {
   if (c < 1.3) { const q = c / 1.3; g.globalAlpha = 1 - q; text('hic!', x + 40, y - 34 - q * 20, 17, '#ffe0a8'); for (let i = 0; i < 4; i++) O(x - 30 + i * 18 + sin(i * 5) * 6, y - 30 - q * (26 + i * 7), 5 - i * .7, 5 - i * .7, '#e08a4888', 1.5); g.globalAlpha = 1; }
 }
 
-/* The head keeper's cat: orange and white. Trots, then sits, then curls up if you stand about */
+/* Nova, the head keeper's cat, drawn from photos: fluffy and white, with ginger patches and a big ginger tail.
+   He trots, then sits, then curls up if you stand about */
 function cat(x, y, o) {
-  const t = o.t, OR = '#dd7a2c', ST = '#a94f18', WH = '#f8ead6', w = o.walk ? sin(t * 15) : 0, s = o.still || 0, blink = t % 3.7 < .14 || (!o.walk && s > 5);
+  const t = o.t, OR = '#dc9552', DK = '#bf7638', WH = '#fbf1e2', SH = '#e6d3bd', w = o.walk ? sin(t * 15) : 0, s = o.still || 0, blink = t % 3.7 < .14 || (!o.walk && s > 5);
   const head = (hx, hy, r = 0) => at(hx, hy, () => {
-    D('M-10 -5L-11 -19 -2 -12Z', OR, 2.5); D('M10 -5L12 -19 3 -12Z', OR, 2.5); D('M-8 -9L-9 -15 -4 -11Z', '#eaa08c', 0); D('M8 -9L10 -15 5 -11Z', '#eaa08c', 0);
-    D('M-13 -1C-13 -11 -6 -13 1 -13S14 -10 14 0C14 7 8 10 1 10S-13 7 -13 -1Z', OR, 2.5);
-    D('M2 -9C4 -4 5 -1 10 1 14 4 9 9 2 9S-7 7 -6 3C-3 0 0 -3 2 -9Z', WH, 0); L('M-6 -11L-5 -7M-1 -12V-8M7 -11L6 -8', ST, 2); L('M-12 1L-8 1.5M-11 5L-8 4.5', ST, 2);
-    if (blink) L('M-6 -1q2.5 2.5 5 0M6 -1q2.5 2.5 5 0', INK, 2); else { O(-3.5, -1, 2.9, 3.3, '#a9b84a', 1.5); O(8, -1, 2.7, 3.3, '#a9b84a', 1.5); O(-3, -1, 1.1, 2.7, INK); O(8.4, -1, 1.1, 2.7, INK); }
-    D('M1.5 3H5L3.2 5Z', '#d9756b', 0); L('M3.2 5q-2 3 -4 1M3.2 5q2 3 4 1', INK, 1.5); L('M-7 4L-15 3M-7 6L-14 8M12 4L19 3M12 6L18 8', '#fff1de', 1);
+    D('M-11 -5L-12 -18 -3 -12Z', OR, 2.5); D('M10 -5L12 -18 3 -12Z', OR, 2.5); D('M-9 -9L-10 -14.5 -5 -11Z', '#f0b7a2', 0); D('M8 -9L10 -14.5 5 -11Z', '#f0b7a2', 0);
+    D('M-14 -2C-14 -11 -7 -13 1 -13S15 -10 15 -1L18 4 14 5 14 9 9 9C5 12 -4 12 -8 9L-13 9 -13 5 -17 4Z', WH, 2.5);
+    D('M-13 -2C-13 -10 -7 -12 -1 -12L1.500 -6 -1 2C-4 5 -10 5 -13 2Z', OR, 0); D('M14 -1C14 -9 9 -12 4 -12L4 -6 6 2C8 4 12 4 14 2Z', OR, 0);
+    if (blink) L('M-8 -1q2.5 2.5 5 0M6 -1q2.5 2.5 5 0', INK, 2); else { O(-5, -1, 2.9, 3.2, '#e2b04a', 1.5); O(8.5, -1, 2.7, 3.2, '#e2b04a', 1.5); O(-4.6, -1, 1.2, 2.6, INK); O(8.8, -1, 1.2, 2.6, INK); }
+    D('M1 3.500H5L3 5.800Z', '#e08a80', 0); L('M3 5.500q-2 3 -4 1M3 5.500q2 3 4 1', INK, 1.5); L('M-8 5L-18 3M-8 7L-17 9M12 5L21 3M12 7L20 9', '#fff8ec', 1);
   }, 1, 1, r);
+  const tail = (p, tx, ty) => { L(p, INK, 16); L(p, OR, 12); O(tx, ty, 6.2, 6.2, '#f0c08c'); };
   at(x, y, () => {
-    shadow(17, .35);
+    shadow(20, .35);
     if (!o.walk && s > 9) { // asleep in a ball
-      const b = 1 + sin(t * 2) * .02; g.scale(1, b); D('M-22 -6C-22 -20 -8 -23 2 -22 16 -21 23 -13 22 -5 20 2 -20 2 -22 -6Z', OR, 2.5); L('M-10 -21L-8 -14M-2 -22L-1 -15M6 -22L6 -16', ST, 2.5); D('M-14 -2C-8 -7 4 -7 10 -3 4 1 -10 1 -14 -2Z', WH, 0); head(11, -9, .18); L('M-20 -5C-18 3 -4 3 2 0', INK, 9); L('M-20 -5C-18 3 -4 3 2 0', OR, 5.5); L('M-2 1.5L2 0', WH, 5.5);
-      g.globalAlpha = .7; for (let i = 0; i < 2; i++) { const q = (t * .4 + i * .5) % 1; g.globalAlpha = .7 * (1 - q); L(`M${22 + q * 8 | 0} ${-28 - q * 16 | 0}h5l-5 6h5`, '#f3d9ae', 1.8); } g.globalAlpha = 1; return;
+      const b = 1 + sin(t * 2) * .02; g.scale(1, b); D('M-25 -6L-27 -11 -23 -13C-20 -23 -8 -26 2 -25 16 -24 25 -15 24 -5 21 3 -21 3 -25 -6Z', WH, 2.5); D('M-22 -13C-19 -22 -10 -24 -3 -24 -1 -17 -4 -9 -11 -7 -17 -7 -21 -9 -22 -13Z', OR, 0); D('M3 -23C8 -23 9 -18 6 -16 3 -16 2 -20 3 -23Z', OR, 0); head(12, -9, .18); tail('M-21 -4C-18 2 -8 3 -1 0', -1, 0);
+      for (let i = 0; i < 2; i++) { const q = (t * .4 + i * .5) % 1; g.globalAlpha = .7 * (1 - q); L(`M${24 + q * 8 | 0} ${-28 - q * 16 | 0}h5l-5 6h5`, '#f3d9ae', 1.8); } g.globalAlpha = 1; return;
     }
     if (!o.walk && s > .7) { // sitting
-      const f = Math.round(sin(t * 2.2) * 5); L(`M-9 -3C-20 -1 -26 -5 -25 ${-13 + f}`, INK, 8.5); L(`M-9 -3C-20 -1 -26 -5 -25 ${-13 + f}`, OR, 5); O(-25, -13 + f, 2.7, 2.7, WH);
-      D('M-13 -1C-17 -14 -8 -27 2 -29 10 -27 12 -12 10 -1Z', OR, 2.5); L('M-12 -13L-6 -12M-9 -20L-4 -18', ST, 2.5); D('M2 -27C9 -24 10 -10 8 -2H-1C-1 -10 -2 -20 2 -27Z', WH, 0); L('M2 -10V-3', INK, 1.5); O(-1, -2, 4.5, 2.8, WH, 2); O(7, -2, 4.5, 2.8, WH, 2); head(3, -35); return;
+      const f = Math.round(sin(t * 2.2) * 4); tail(`M-12 -6C-21 -4 -28 -7 -28 ${-15 + f}`, -28, -15 + f);
+      D('M-15 -1L-19 -5 -16 -8C-17 -19 -8 -29 2 -31 12 -29 15 -14 13 -1Z', WH, 2.5); D('M-16 -6C-16 -13 -12 -20 -8 -20 -3 -17 -2 -9 -7 -4 -11 -2 -15 -3 -16 -6Z', OR, 0); D('M-8 -24C-5 -26 -2 -24 -3 -21 -5 -19 -8 -21 -8 -24Z', OR, 0); L('M1 -21l2 3 3 -3M4 -15l2 3 3 -3', SH, 1.8);
+      L('M3 -10V-3', INK, 1.5); O(-1, -2, 5, 3, WH, 2); O(8, -2, 5, 3, WH, 2); head(3, -37); return;
     }
-    const hop = Math.abs(w) * 2, a = Math.round(w * 7), leg = (lx, d, c, sock) => { L(`M${lx} -13L${lx + d} -3`, INK, 7.5); L(`M${lx} -13L${lx + d} -3`, c, 4.5); if (sock) O(lx + d, -3, 3, 2.8, WH); };
-    leg(-9, -a, ST, 1); leg(10, a, ST, 1); g.translate(0, -hop);
-    const f = Math.round(sin(t * 6) * 3); L(`M-15 -19C-24 -21 -27 -30 ${-23 + f} -38`, INK, 8.5); L(`M-15 -19C-24 -21 -27 -30 ${-23 + f} -38`, OR, 5); O(-23 + f, -38, 2.7, 2.7, WH);
-    D('M-18 -15C-19 -24 -10 -26 2 -25 13 -26 18 -22 17 -14 15 -8 -16 -8 -18 -15Z', OR, 2.5); D('M-13 -11C-6 -14 8 -14 16 -16 15 -9 -8 -8 -13 -11Z', WH, 0); L('M-11 -24L-10 -18M-4 -25L-3 -19M3 -25L3 -20', ST, 2.5);
-    g.translate(0, hop); leg(-13, a, OR, 1); leg(14, -a, OR, 1); head(16, -28 - hop);
+    const hop = Math.abs(w) * 2, a = Math.round(w * 6), leg = (lx, d, c) => { L(`M${lx} -13L${lx + d} -3`, INK, 10); L(`M${lx} -13L${lx + d} -3`, c, 6.5); };
+    leg(-9, -a, SH); leg(10, a, SH); g.translate(0, -hop);
+    const f = Math.round(sin(t * 6) * 3); tail(`M-18 -19C-27 -21 -31 -29 ${-28 + f} -39`, -28 + f, -39);
+    D('M-21 -14L-23 -19 -19 -22C-15 -29 -6 -29 2 -28 14 -29 20 -24 19 -14L15 -10 12 -7 7 -9 2 -6 -3 -9 -8 -6 -13 -9 -18 -8Z', WH, 2.5); // shaggy underneath
+    D('M-20 -20C-15 -28 -8 -28 -3 -27 -1 -22 -1 -16 -5 -11 -10 -11 -11 -17 -20 -20Z', OR, 0); D('M0 -27C4 -28 6 -26 5 -22 2 -20 0 -23 0 -27Z', OR, 0); L('M-10 -24L-8 -19M-6 -21L-5 -16', DK, 1.5);
+    g.translate(0, hop); leg(-13, a, WH); leg(14, -a, WH); head(17, -29 - hop);
   }, (o.flip ? -1 : 1) * .92, .92);
 }
 /* ---------- The sanctuary: rules, movement, money ---------- */
@@ -1384,7 +1389,7 @@ function openMenu() {
   const f = document.createDocumentFragment(); closer(f); f.append(el('h2', '', TITLE), el('p', 'sub', SUBTITLE));
   const s = el('label', 'row', 'Sound'), i = el('input'); i.type = 'checkbox'; i.checked = S.snd; i.onchange = () => { S.snd = i.checked; if (!S.snd && ac) { ac.close().catch(() => {}); ac = null; } snd('good'); save(); }; s.append(i); f.append(s);
   if (S.up.kit) { f.append(el('h3', '', 'Rescue kit')); const l = el('ul', 'kit'); KIT.slice(0, S.up.kit).forEach(i => { const d = el('li'); d.append(el('b', '', i.n), el('span', '', i.d)); l.append(d); }); f.append(l); const nx = KIT[S.up.kit]; if (nx) f.append(el('p', 'note', `Next to pack: ${nx.n.toLowerCase()}.`)); }
-  { f.append(el('h3', '', 'Staff')); const st = el('div', 'grid'), h = el('div'), c = el('div'); h.append(portrait({elf: 'keeper'}, 92, 82), el('b', '', HERO), el('small', '', 'Head keeper')); c.append(portrait({cat: 1}, 92, 82), el('b', '', 'The cat'), el('small', '', 'Supervises')); st.append(h, c); for (const k of Object.values(JOBS)) if (S.crew[k]) { const c = who(k), m = cheer(k), d = el('div'); d.append(portrait({elf: k, look: c.look}, 92, 82), el('b', '', c.n), el('small', '', m > 4 ? 'Delighted' : m > 2 ? 'Content' : 'A bit fed up')); st.append(d); } f.append(st); }
+  { f.append(el('h3', '', 'Staff')); const st = el('div', 'grid'), h = el('div'), c = el('div'); h.append(portrait({elf: 'keeper'}, 92, 82), el('b', '', HERO), el('small', '', 'Head keeper')); c.append(portrait({cat: 1}, 92, 82), el('b', '', CAT), el('small', '', 'Supervises')); st.append(h, c); for (const k of Object.values(JOBS)) if (S.crew[k]) { const c = who(k), m = cheer(k), d = el('div'); d.append(portrait({elf: k, look: c.look}, 92, 82), el('b', '', c.n), el('small', '', m > 4 ? 'Delighted' : m > 2 ? 'Content' : 'A bit fed up')); st.append(d); } f.append(st); }
   const told = STORY.filter((c, i) => S.story[i]); if (told.length) { f.append(el('h3', '', 'The story so far')); for (const [, t, , s] of told) { const d = el('details'); d.append(el('summary', '', t), el('p', '', s)); f.append(d); } if (S.story.end) { const d = el('details'); d.append(el('summary', '', 'Sable'), el('p', '', S.story.how === 'mop' ? 'The Furrier was Sable, the first keeper. Now Sable mops the front hall, and Harrow supervises.' : 'The Furrier was Sable, the first keeper. You let Sable go, and level 13 vanished from the maps for good.')); f.append(d); } }
   f.append(el('h3', '', 'Residents')); const rs = el('div', 'grid');
   for (const k in RESIDENTS) { const r = RESIDENTS[k], here = penBeasts().some(o => o.b.res === k && o.b.settled), d = el('div'); d.append(portrait({sp: r.sp, unknown: !here, lame: k === 'harrow'}, 92, 76), el('b', '', here ? r.name : '?'), el('small', '', here ? r.wound : 'Not found yet')); rs.append(d); } f.append(rs);
@@ -1393,7 +1398,7 @@ function openMenu() {
   const back = el('button', 'b go', 'Back to work'); back.onclick = hide; const re = el('button', 'b', 'Start over'); let sure = false; re.onclick = () => { if (!sure) { sure = true; re.textContent = 'Tap again to erase everything'; return; } const on = S.snd; S = fresh(); S.snd = on; S.paid = {}; coins = []; folk = []; staff = []; crows = []; fly = []; me.bag = []; me.x = 296; me.y = ry(0) + 300; me.trail = []; cam.set = 0; save(); hide(); intro(); };
   f.append(back, re); show(f);
 }
-const intro = () => card(TITLE, `Adventurers come through here swinging at everything. Someone has to patch up what’s left. You’re ${HERO}, the new head keeper. You’ve brought your cat, and your first patient is Harrow, a griffin whose wing will never mend.`, [['Light the lantern']], {sp: 'griffin', lame: true, sub: SUBTITLE, note: 'Drag anywhere to walk. Everything happens by standing close.'});
+const intro = () => card(TITLE, `Adventurers come through here swinging at everything. Someone has to patch up what’s left. You’re ${HERO}, the new head keeper. You’ve brought your cat, ${CAT}, and your first patient is Harrow, a griffin whose wing will never mend.`, [['Light the lantern']], {sp: 'griffin', lame: true, sub: SUBTITLE, note: 'Drag anywhere to walk. Everything happens by standing close.'});
 
 /* Moving between the sanctuary and the mini games */
 function begin(kind) {
