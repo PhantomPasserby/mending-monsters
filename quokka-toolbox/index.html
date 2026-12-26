@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quokka Toolbox</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toolbox">
+<meta name="robots" content="noindex">
+
+<meta name="claude:search" content="A 3D screw puzzle for touch. Turn a little building or vehicle around, tap its coloured screws and send each one to the toolbox of the same colour. Pieces come off once their screws are out, and a quokka turns up when the last piece is gone. Opens on a menu with play, settings and a hands-on tutorial. Colours can be dim bedtime reds, a bright day or vivid on dark, and sound is off to start. Also known as a screw pin, unscrew or 3D disassembly puzzle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#210b0f">
+<style>
+:root{color-scheme:dark;--round:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--s1);color:var(--ink);font:600 16px/1.4 var(--round);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+[hidden]{display:none!important}
+#app{position:relative;height:100%;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 45%,var(--s3) 78%,var(--s4))}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#cv:focus{outline:none}#cv:focus-visible{outline:3px solid var(--deep);outline-offset:-3px}
+.col{position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:460px;padding:0 14px;pointer-events:none}
+#top{top:0;padding-top:8px}
+header{display:flex;align-items:center;gap:10px;min-height:46px}
+header div{flex:1}
+h1{margin:0;font-size:22px;font-weight:900;line-height:1.1}
+#left{font-size:14px;line-height:1.2}
+.col button{pointer-events:auto}
+#boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+#boxes svg{display:block;width:100%;height:auto;max-height:92px}
+#boxes button{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;border-radius:12px;display:block}
+#boxes button:focus-visible{outline:3px solid var(--deep)}
+.slot{transition:transform .2s,opacity .2s}
+.slot.away{transform:translateY(-70px);opacity:0}
+#tray{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;margin-top:7px;min-height:34px}
+#next,#jar{font-size:13px;line-height:1.1}
+#jar{text-align:right}
+.pips{display:flex;gap:4px;margin-top:3px}#jar .pips{justify-content:flex-end}
+.pips svg{width:15px;height:15px;flex:none}
+#spare{display:flex;justify-content:center;gap:5px}
+#spare svg{width:30px;height:30px;flex:0 1 30px}
+#spare.warn{animation:warn 1.6s ease-in-out infinite}
+@keyframes warn{50%{transform:scale(1.05)}}
+footer{bottom:0;padding-bottom:12px!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b{font:800 15px/1.1 var(--round);min-height:50px;border:0;border-radius:16px;background:var(--btn);color:var(--ink);box-shadow:0 4px 0 var(--under);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;cursor:pointer;position:relative}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--under)}
+.b:disabled{color:color-mix(in srgb,var(--ink) 50%,transparent);background:var(--off)}
+.b:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+footer .b{flex-direction:column;gap:4px;font-size:13px;min-height:60px;padding:4px 2px}
+.b i{position:absolute;top:-6px;right:-3px;font-style:normal;min-width:22px;height:22px;border-radius:11px;background:var(--deep);color:var(--badge);font-size:13px;line-height:22px;text-align:center}
+.b:disabled i{opacity:.5}
+.b[aria-pressed=true]{background:var(--coral);color:var(--goInk)}
+#menuBtn{width:46px;min-height:44px;padding:0;flex:none;box-shadow:0 3px 0 var(--under)}
+#toast{position:absolute;z-index:3;left:50%;bottom:92px;transform:translateX(-50%);background:var(--toast);color:var(--toastInk);padding:8px 14px;border-radius:14px;text-align:center;font-size:15px;line-height:1.3;width:max-content;max-width:calc(100% - 32px);pointer-events:none}
+.fly{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px;z-index:2;pointer-events:none}
+#veil{position:absolute;inset:0;z-index:5;background:var(--veil);display:grid;place-items:end center;padding:16px}
+#veil.light{background:linear-gradient(transparent 40%,var(--veil))}
+.card{width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--sand);border-radius:26px;padding:22px 20px 20px}
+.card h2{margin:0 0 6px;font-size:32px;font-weight:900;line-height:1.05}
+.card p{margin:0 0 12px}
+.card .b{width:100%;margin-top:12px}
+.go{background:var(--coral);color:var(--goInk);box-shadow:0 4px 0 var(--goUnder)}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);gap:12px}
+.step{display:flex;align-items:center;gap:8px}.step output{min-width:34px;text-align:center;font-weight:900;font-size:20px}
+.card .step .b{width:44px;min-height:44px;margin:0;padding:0;font-size:22px;box-shadow:none}
+.row input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--hole);position:relative;margin:0;flex:none}
+.row input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--toastInk);top:3px;left:3px;transition:left .15s}
+.row input:checked{background:var(--coral)}.row input:checked::after{left:25px}
+.row input:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media(max-height:620px){#boxes svg{max-height:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#home{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 20px 22px;pointer-events:none}
+#home h2{margin:0;font-size:46px;font-weight:900;line-height:1;text-align:center;max-width:7em}
+#homeB{width:100%;max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px;pointer-events:auto}
+#homeB .go{grid-column:1/-1;min-height:66px;font-size:24px;flex-direction:column;gap:3px}
+#homeB small{font-size:14px;font-weight:700}
+.home .col{visibility:hidden}
+#coach{position:absolute;z-index:3;left:50%;bottom:86px;transform:translateX(-50%);width:calc(100% - 28px);max-width:432px;background:var(--sand);border-radius:20px;padding:14px 16px;font-size:16px;line-height:1.35;box-shadow:0 4px 0 var(--under)}
+#coach p{margin:0}#coach .b{min-height:46px;width:100%;margin-top:10px}
+#ring{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px;border-radius:50%;border:4px solid var(--deep);z-index:1;pointer-events:none}
+.lesson #toast{bottom:auto;top:216px;font-size:20px}
+.lesson #coach{font-size:22px;line-height:1.3;bottom:96px}.lesson #coach .b{font-size:22px;min-height:56px}
+.lesson h1{font-size:27px}.lesson #left{font-size:18px}.lesson #next{font-size:17px}.lesson footer .b{font-size:15px;min-height:72px}
+.lesson #won p{font-size:22px;line-height:1.3}.lesson #won .b{font-size:20px;min-height:58px}
+fieldset{border:0;margin:0 0 6px;padding:0;display:grid;gap:8px}legend{padding:0 0 8px}
+.pick{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-radius:16px;border:3px solid transparent;cursor:pointer}
+.pick:has(:checked){border-color:var(--deep)}.pick:has(:focus-visible){outline:3px solid var(--deep);outline-offset:2px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick b{flex:1;font-weight:900}.pick span{display:grid;grid-template-columns:repeat(4,22px);gap:3px}.pick svg{width:22px;height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<main id="app">
+  <svg id="hills" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120Q70 60 150 105T300 80T400 110V300H0Z" fill="var(--h1)"/>
+    <path d="M0 175Q90 120 190 165T400 150V300H0Z" fill="var(--h2)"/>
+    <path d="M0 235Q120 195 230 225T400 215V300H0Z" fill="var(--h3)"/>
+  </svg>
+  <canvas id="cv" tabindex="0" role="application" aria-label="The model. Drag to turn it and tap a screw to take it out. With a keyboard, use the arrow keys to turn it, N to move to the next loose screw and Enter to take it out."></canvas>
+  <div class="col" id="top">
+    <header><div><h1 id="lv">Level 1</h1><span id="left"></span></div>
+    <button class="b" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></header>
+    <div id="boxes"></div>
+    <div id="tray"><div id="next"></div><div id="spare"></div><div id="jar"></div></div>
+  </div>
+  <div id="home" hidden>
+    <h2>Quokka Toolbox</h2>
+    <div id="homeB"><button class="b go" id="play">Play<small id="playLv">Level 1</small></button><button class="b" id="toSet">Settings</button><button class="b" id="toTut">Joy’s Tutorial</button></div>
+  </div>
+  <div id="ring" hidden></div>
+  <div id="coach" hidden><p id="coachP" role="status"></p><button class="b go" id="coachB">Got it</button></div>
+  <div id="toast" role="status" hidden></div>
+  <footer class="col">
+    <button class="b" id="undo"><svg viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button>
+    <button class="b" id="hole"><svg viewBox="0 0 24 24"><circle cx="9.500" cy="13.500" r="6.500"/><path d="M19 3v7M15.500 6.500h7"/></svg>Extra hole<i id="nhole"></i></button>
+    <button class="b" id="hammer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4h8l4 3v2H6ZM9 9v11h3V9"/></svg>Break piece<i id="nhammer"></i></button>
+    <button class="b" id="clear"><svg viewBox="0 0 24 24"><path d="M7 4h10M8 4v3Q5 9 5 12v6q0 2 2 2h10q2 0 2-2v-6q0-3-3-5V4M5 13h14"/></svg>Clear holes<i id="nclear"></i></button>
+  </footer>
+  <div id="veil" hidden>
+    <section class="card" id="won" role="dialog" aria-labelledby="wonT" hidden>
+      <h2 id="wonT">All apart</h2><p id="wonP"></p>
+      <button class="b go" id="nextLv">Next level</button>
+      <button class="b" id="wonHome">Main menu</button>
+    </section>
+    <section class="card" id="stuck" role="dialog" aria-labelledby="stuckT" hidden>
+      <h2 id="stuckT">No holes left</h2>
+      <p>None of the loose screws match an open toolbox, and the spare holes are full.</p>
+      <button class="b go" id="sUndo">Undo the last move</button>
+      <button class="b" id="sLook">Look around and use a helper</button>
+      <button class="b" id="sAgain">Start this level again</button>
+    </section>
+    <section class="card" id="menu" role="dialog" aria-labelledby="menuT" hidden>
+      <h2 id="menuT">Paused</h2>
+      <div class="row"><span>Level</span><span class="step"><button class="b" id="lvDown" aria-label="Earlier level">‹</button><output id="lvPick">1</output><button class="b" id="lvUp" aria-label="Later level">›</button></span></div>
+      <button class="b go" id="close">Back to the game</button>
+      <button class="b" id="fresh">Start this level again</button>
+      <div class="two"><button class="b" id="mSet">Settings</button><button class="b" id="mHome">Main menu</button></div>
+    </section>
+    <section class="card" id="settings" role="dialog" aria-labelledby="setT" hidden>
+      <h2 id="setT">Settings</h2>
+      <fieldset id="looks"><legend>Colours</legend></fieldset>
+      <label class="row" for="snd">Sound<input type="checkbox" id="snd"></label>
+      <button class="b go" id="setDone">Done</button>
+    </section>
+  </div>
+</main>
+
+<script>
+/* ---------- Models: every piece is a few simple solids plus the faces that can carry screws ---------- */
+const Models = (() => {
+  const rad = Math.PI / 180;
+  const rot = ([x, y, z]) => { // row-major rotation: x first, then y, then z
+    const [a, b, c, d, e, f] = [Math.cos(x * rad), Math.sin(x * rad), Math.cos(y * rad), Math.sin(y * rad), Math.cos(z * rad), Math.sin(z * rad)];
+    return [e * c, e * d * b - f * a, e * d * a + f * b, f * c, f * d * b + e * a, f * d * a - e * b, -d, c * b, c * a];
+  };
+  const solid = (t, p, s, c, r, more) => ({t, p, s, c, m: rot(r || [0, 0, 0]), far: Math.hypot(...s), ...more});
+  // X is a box by its centre, B a box by the middle of its underside. C is a cylinder or cone, P a gable, E a ball.
+  const X = (x, y, z, w, h, d, c, r, more) => solid('box', [x, y, z], [w / 2, h / 2, d / 2], c, r, more);
+  const B = (x, y, z, w, h, d, c, r, more) => X(x, y + h / 2, z, w, h, d, c, r, more);
+  const C = (x, y, z, r1, h, c, r2 = r1, r, more) => solid('cyl', [x, y + h / 2, z], [Math.max(r1, r2), h / 2, Math.max(r1, r2)], c, r, {r1, r2, ...more});
+  const P = (x, y, z, w, h, d, c) => solid('gable', [x, y + h / 2, z], [w / 2, h / 2, d / 2], c);
+  const E = (x, y, z, a, b, d, c, more) => solid('ball', [x, y, z], [a, b, d], c, null, more);
+  const lit = {glow: 1};
+  const K = {brick: '#94503e', clay: '#b0664a', timber: '#a5714e', dark: '#6b4334', plum: '#6b3d4c', sand: '#c39b74', slate: '#5d4a50', rust: '#8a3f2c', olive: '#7b7050', glass: '#ffc67a', soot: '#40292a', tin: '#93807a'};
+
+  const walls = (w, h, d, y, c, c2 = c) => [
+    [[B(0, y, d / 2 - .1, w, h, .2, c)], 'f'], [[B(0, y, .1 - d / 2, w, h, .2, c)], 'b'],
+    [[B(.1 - w / 2, y, 0, .2, h, d - .41, c2)], 'l'], [[B(w / 2 - .1, y, 0, .2, h, d - .41, c2)], 'r']];
+  const roof = (w, rh, d, y, c, cap = c) => {
+    const a = Math.atan2(rh, w / 2), len = Math.hypot(rh, w / 2) + .3;
+    const slab = k => [[X(k * (w / 4 + .13 * Math.cos(a) + .09 * Math.sin(a)), y + rh / 2 - .13 * Math.sin(a) + .09 * Math.cos(a), 0, len, .16, d + .4, c, [0, 0, -k * a / rad])], 't'];
+    return [slab(1), slab(-1), [[B(0, y + rh + .06, 0, .36, .2, d + .56, cap)], 't f b']];
+  };
+  const gables = (w, rh, d, y, c) => [[[P(0, y, d / 2 - .1, w, rh, .2, c)], 'f'], [[P(0, y, .1 - d / 2, w, rh, .2, c)], 'b']];
+  const door = (x, y, z, c, w = .62, h = 1.05) => [[B(x, y, z + .06, w, h, .12, c), E(x + w * .3, y + h * .42, z + .15, .05, .05, .05, K.glass)], 'f'];
+  const win = (x, y, z, c, w = .7, h = .62) => [[B(x, y, z + .05, w, h, .1, c), B(x, y + .1, z + .07, w - .2, h - .2, .1, K.glass, null, lit), B(x, y - .06, z + .1, w + .12, .1, .2, c)], 'f1'];
+  const winSide = (k, x, y, z, c, w = .7, h = .62) => [[B(x + k * .05, y, z, .1, h, w, c), B(x + k * .07, y + .1, z, .1, h - .2, w - .2, K.glass, null, lit)], k > 0 ? 'r1' : 'l1'];
+  const wheel = (x, y, z, k, r = .4, c = K.soot) => [[C(x, y - .11, z, r, .22, c, r, [k * 90, 0, 0]), C(x, y - .13, z, r * .55, .28, K.tin, r * .55, [k * 90, 0, 0])], 't1'];
+  const barrel = (x, z, y = 0) => [[C(x, y, z, .27, .6, K.timber), C(x, y + .12, z, .29, .07, K.soot), C(x, y + .42, z, .29, .07, K.soot)], 't'];
+  const crate = (x, y, z, s = .56, c = K.sand) => [[B(x, y, z, s, s, s, c), B(x, y + s * .4, z, s + .05, .1, s + .05, K.dark)], 't'];
+
+  const list = [
+    // The first one is only for the menu and the tutorial
+    {name: 'Toolbox', R: 2.1, H: 2.1, quokka: .95, parts: () => [
+      [[B(0, 0, .78, 2.9, .95, .18, K.clay), B(0, .86, .78, 2.94, .12, .24, K.rust)], 'f'], [[B(0, 0, -.78, 2.9, .95, .18, K.clay), B(0, .86, -.78, 2.94, .12, .24, K.rust)], 'b'],
+      [[B(-1.36, 0, 0, .18, .95, 1.37, K.brick)], 'l'], [[B(1.36, 0, 0, .18, .95, 1.37, K.brick)], 'r'],
+      [[B(-1.36, .95, 0, .16, .95, .42, K.dark), B(1.36, .95, 0, .16, .95, .42, K.dark), C(0, 0, 0, .13, 2.9, K.sand, .13, [0, 0, 90], {p: [0, 1.78, 0]})], 'l0 r1'],
+      [[B(0, .2, .93, 1.0, .5, .14, K.sand)], 'f']]},
+    {name: 'Cubby house', R: 2.35, H: 2.9, quokka: 1, parts: () => [
+      ...walls(2.3, 1.4, 2.1, .16, K.clay), ...gables(2.3, .95, 2.1, 1.56, K.sand), ...roof(2.3, .95, 2.1, 1.56, K.plum, K.dark),
+      [[B(0, 0, 0, 2.7, .16, 2.5, K.dark)], 't'], door(-.45, .16, 1.05, K.plum), win(.62, .62, 1.05, K.dark), winSide(1, 1.15, .6, 0, K.dark), winSide(-1, -1.15, .6, 0, K.dark),
+      [[B(.72, 2.15, -.5, .44, .95, .44, K.brick), B(.72, 3.05, -.5, .56, .14, .56, K.dark)], 'f r t1'], barrel(1.75, .9), crate(-1.75, 0, .5)]},
+    {name: 'Lighthouse', R: 2.3, H: 4.4, parts: () => [
+      [[C(0, 0, 0, 1.35, .3, K.slate, 1.25)], 't s'], [[C(0, .3, 0, 1.0, .8, K.sand, .9)], 's'], [[C(0, 1.1, 0, .9, .75, K.rust, .8)], 's'], [[C(0, 1.85, 0, .8, .7, K.sand, .7)], 's'], [[C(0, 2.55, 0, .7, .5, K.rust, .64)], 's t'],
+      [[C(0, 3.05, 0, .92, .13, K.dark)], 't'], [[C(0, 3.18, 0, .5, .6, K.glass, .5, null, lit)], 's'], [[C(0, 3.78, 0, .68, .5, K.plum, .08), E(0, 4.32, 0, .12, .12, .12, K.sand)], 's'],
+      door(0, .3, .93, K.plum, .56, .85), [[B(0, 1.95, .76, .4, .46, .14, K.dark), B(0, 2.02, .79, .24, .32, .14, K.glass, null, lit)], 'f1'],
+      [[B(1.6, 0, -.3, .9, .75, .9, K.clay)], 'f r b'], [[P(1.6, .75, -.3, 1.1, .5, 1.1, K.plum)], 'L R f b'],
+      [[E(-1.6, .05, .75, .5, .36, .42, K.slate)], 't'], [[E(-1.5, .05, -.7, .42, .42, .45, K.slate)], 't s'], barrel(1.25, 1.15)]},
+    {name: 'Caravan', R: 2.55, H: 2.7, quokka: .9, qy: .1, parts: () => [
+      [[B(0, .42, 0, 3.0, .16, 1.75, K.dark)], 't'], ...walls(3.0, 1.35, 1.7, .58, K.sand, K.clay),
+      [[B(0, 1.93, 0, 2.7, .2, 1.8, K.brick)], 't'], [[C(-1.35, 1.03, 0, .2, 1.8, K.brick, .2, [90, 0, 0])], 's'], [[C(1.35, 1.03, 0, .2, 1.8, K.brick, .2, [90, 0, 0])], 's'],
+      [[B(0, .72, .87, 3.02, .2, .06, K.brick)], 'f'], [[B(0, .72, -.87, 3.02, .2, .06, K.brick)], 'b'],
+      door(.85, .6, .88, K.plum, .58, 1.12), win(-.55, 1.02, .88, K.dark, 1.2, .62), winSide(1, 1.5, 1.05, 0, K.dark, .9), winSide(-1, -1.5, 1.05, 0, K.dark, .9),
+      [[X(-.55, 1.86, 1.22, 1.5, .08, .75, K.rust, [24, 0, 0])], 't'],
+      wheel(-.75, .4, .9, 1), wheel(.75, .4, .9, 1), wheel(-.75, .4, -.9, -1), wheel(.75, .4, -.9, -1),
+      [[B(1.9, .42, 0, .8, .14, .26, K.soot), C(2.2, 0, 0, .1, .5, K.tin)], 't'], [[C(.7, 2.13, -.2, .3, .16, K.dark), C(.7, 2.29, -.2, .2, .1, K.tin)], 't1'], [[B(.85, 0, 1.4, .8, .22, .45, K.timber)], 't f'], crate(-1.6, 0, 1.45, .5)]},
+    {name: 'Windmill', R: 2.4, H: 4.1, parts: () => [
+      [[C(0, 0, 0, 1.3, .35, K.slate, 1.25)], 't s'], [[C(0, .35, 0, 1.05, .9, K.clay, .92)], 's'], [[C(0, 1.25, 0, .92, .85, K.sand, .8)], 's'], [[C(0, 2.1, 0, .8, .7, K.clay, .7)], 's'],
+      [[C(0, 2.8, 0, .88, .14, K.dark)], 't'], [[C(0, 2.94, 0, .74, .75, K.plum, .12)], 's'],
+      door(0, .35, .95, K.plum, .56, .9), [[C(0, 2.55, .95, .14, .6, K.soot, .14, [90, 0, 0]), C(0, 2.63, 1.27, .2, .16, K.soot, .2, [90, 0, 0])], 't1'],
+      ...[45, 135, 225, 315].map(a => { const c = Math.cos(a * rad), s = Math.sin(a * rad); return [[X(c * .9, 2.7 + s * .9, 1.18, 1.35, .12, .08, K.dark, [0, 0, a]), X(c * 1.0 - s * .16, 2.7 + s * 1.0 + c * .16, 1.2, 1.1, .36, .06, K.sand, [0, 0, a])], 'f1']; }),
+      winSide(1, .86, 1.45, 0, K.dark, .5, .55), winSide(-1, -.86, 1.45, 0, K.dark, .5, .55), [[B(0, 1.4, -.86, .5, .55, .14, K.dark)], 'b'],
+      barrel(1.6, .8), [[C(-1.6, 0, .7, .34, .5, K.sand, .26), E(-1.6, .52, .7, .25, .16, .25, K.sand)], 't1'], crate(1.55, 0, -.75)]},
+    {name: 'Old ute', R: 2.65, H: 2.3, quokka: .85, qx: .1, qy: .1, parts: () => [
+      [[B(0, .42, 0, 3.7, .18, 1.5, K.soot)], 't'], [[B(1.3, .6, 0, 1.05, .55, 1.5, K.rust)], 't f b'], [[B(1.88, .5, 0, .16, .6, 1.4, K.tin)], 'r'],
+      [[B(.1, .6, .7, 1.3, .62, .16, K.rust)], 'f'], [[B(.1, .6, -.7, 1.3, .62, .16, K.rust)], 'b'], [[X(.68, 1.52, 0, .1, .72, 1.4, K.glass, [0, 0, 14], lit)], 'r'], [[B(-.5, .6, 0, .12, 1.28, 1.5, K.rust)], 'l'],
+      [[B(.08, 1.22, .7, 1.0, .62, .1, K.glass, null, lit)], 'f'], [[B(.08, 1.22, -.7, 1.0, .62, .1, K.glass, null, lit)], 'b'], [[B(.02, 1.86, 0, 1.25, .16, 1.6, K.brick)], 't'],
+      [[B(-1.25, .6, .72, 1.3, .5, .12, K.timber)], 'f'], [[B(-1.25, .6, -.72, 1.3, .5, .12, K.timber)], 'b'], [[B(-1.88, .6, 0, .12, .5, 1.5, K.timber)], 'l'],
+      crate(-1.5, .6, -.3, .55), barrel(-1.05, .28, .6), wheel(1.2, .42, .78, 1, .42), wheel(-1.2, .42, .78, 1, .42), wheel(1.2, .42, -.78, -1, .42), wheel(-1.2, .42, -.78, -1, .42),
+      [[C(1.94, .73, .48, .15, .16, K.glass, .15, [0, 0, -90], lit)], 't'], [[C(1.94, .73, -.48, .15, .16, K.glass, .15, [0, 0, -90], lit)], 't'], [[B(2.05, .3, 0, .16, .2, 1.7, K.tin)], 'r t'], [[C(.02, 1.38, 0, .22, 1.5, K.olive, .22, [90, 0, 0], {p: [.02, 2.24, 0]})], 's']]},
+    {name: 'Corner bakery', R: 2.6, H: 3.2, quokka: 1, parts: () => [
+      [[B(0, 0, 0, 3.0, .16, 2.6, K.slate)], 't'], ...walls(2.6, 1.7, 2.2, .16, K.brick), [[B(0, 1.86, 0, 2.8, .18, 2.4, K.dark)], 't'],
+      [[B(0, 2.04, 1.1, 2.8, .36, .16, K.sand)], 'f'], [[B(0, 2.04, -1.1, 2.8, .36, .16, K.sand)], 'b'], [[B(-1.32, 2.04, 0, .16, .36, 2.03, K.sand)], 'l'], [[B(1.32, 2.04, 0, .16, .36, 2.03, K.sand)], 'r'],
+      [[E(0, 2.72, .5, .85, .34, .36, K.timber), X(-.3, 2.98, .5, .1, .1, .5, K.sand, [0, 30, 0]), X(.3, 2.98, .5, .1, .1, .5, K.sand, [0, 30, 0])], 's'],
+      door(.75, .16, 1.1, K.plum, .66, 1.15), win(-.5, .5, 1.1, K.dark, 1.35, .82), [[X(-.0, 1.6, 1.42, 2.5, .08, .8, K.rust, [26, 0, 0])], 't'],
+      winSide(1, 1.3, .7, -.3, K.dark, .9, .75), winSide(-1, -1.3, .7, 0, K.dark, .9, .75), [[B(-.8, 2.04, -.6, .46, .95, .46, K.brick), C(-.8, 2.99, -.6, .14, .2, K.soot)], 'l b f'],
+      [[B(-1.0, 0, 1.75, 1.0, .1, .36, K.dark, null, {p: [-1.0, .42, 1.75]}), B(-1.35, 0, 1.75, .1, .4, .3, K.soot), B(-.65, 0, 1.75, .1, .4, .3, K.soot)], 't'], barrel(1.9, .6), crate(1.85, 0, -.3, .5), [[C(.5, .4, -1.18, .3, .1, K.tin, .3, [-90, 0, 0], {p: [.4, 1.1, -1.17]})], 't']]},
+    {name: 'Tram', R: 2.75, H: 2.9, quokka: 1, qy: 0, parts: () => [
+      [[B(0, .25, 0, 4.0, .2, 1.6, K.soot)], 't'], [[B(0, .45, .72, 3.9, .7, .16, K.rust)], 'f'], [[B(0, .45, -.72, 3.9, .7, .16, K.rust)], 'b'], [[B(1.9, .45, 0, .16, 1.6, 1.26, K.brick)], 'r'], [[B(-1.9, .45, 0, .16, 1.6, 1.26, K.brick)], 'l'],
+      ...[-1.3, 0, 1.3].flatMap(x => [[[B(x, 1.15, .72, 1.24, .9, .14, K.sand), B(x, 1.28, .75, .96, .62, .14, K.glass, null, lit)], 'f1'], [[B(x, 1.15, -.72, 1.24, .9, .14, K.sand), B(x, 1.28, -.75, .96, .62, .14, K.glass, null, lit)], 'b1']]),
+      [[B(-1, 2.05, 0, 2.05, .18, 1.8, K.dark)], 't'], [[B(1.03, 2.05, 0, 1.99, .18, 1.8, K.dark)], 't'], [[B(0, 2.23, 0, 2.6, .22, .8, K.plum)], 't f b'],
+      [[X(-.35, 2.75, 0, 1.1, .07, .1, K.soot, [0, 0, 35]), B(.1, 3.05, 0, .3, .08, 1.1, K.tin), B(-.8, 2.45, 0, .3, .1, .4, K.soot)], 't1'],
+      winSide(1, 1.98, 1.2, 0, K.dark, 1.0, .7), winSide(-1, -1.98, 1.2, 0, K.dark, 1.0, .7), [[C(2.0, .67, 0, .17, .14, K.glass, .17, [0, 0, -90], lit)], 't'], [[C(-2.0, .67, 0, .17, .14, K.glass, .17, [0, 0, 90], lit)], 't'],
+      [[B(0, .62, .83, 1.5, .36, .08, K.sand)], 'f'], [[B(0, .62, -.83, 1.5, .36, .08, K.sand)], 'b'], [[B(2.1, .22, 0, .24, .16, 1.3, K.tin)], 'r t'], [[B(-2.1, .22, 0, .24, .16, 1.3, K.tin)], 'l t'],
+      wheel(-1.3, .3, .84, 1, .3), wheel(1.3, .3, .84, 1, .3), wheel(-1.3, .3, -.84, -1, .3), wheel(1.3, .3, -.84, -1, .3)]},
+    {name: 'Rocket', R: 2.3, H: 4.7, parts: () => [
+      [[C(0, 0, 0, 1.2, .2, K.slate)], 't'], [[C(0, .2, 0, .62, .45, K.soot, .4)], 's'], [[C(0, .65, 0, .72, .75, K.rust, .86)], 's'], [[C(0, 1.4, 0, .86, .9, K.sand)], 's'], [[C(0, 2.3, 0, .86, .8, K.clay, .76)], 's'], [[C(0, 3.1, 0, .76, .5, K.sand, .58)], 's'], [[C(0, 3.6, 0, .58, .8, K.rust, .06), E(0, 4.45, 0, .1, .1, .1, K.glass, lit)], 's'],
+      ...[45, 135, 225, 315].map(a => { const c = Math.cos(a * rad), s = Math.sin(a * rad); return [[X(c * 1.12, .75, s * 1.12, .7, 1.1, .3, K.plum, [0, -a, 0]), X(c * 1.45, .35, s * 1.45, .3, .7, .32, K.dark, [0, -a, 0])], 'f b']; }),
+      [[C(0, 1.68, .88, .36, .14, K.dark, .36, [90, 0, 0], {p: [0, 1.85, .88]}), C(0, 0, 0, .25, .18, K.glass, .25, [90, 0, 0], {p: [0, 1.85, .9], ...lit})], 't1'],
+      [[C(0, 0, 0, .28, .14, K.dark, .28, [90, 0, 0], {p: [0, 2.72, .84]}), C(0, 0, 0, .19, .18, K.glass, .19, [90, 0, 0], {p: [0, 2.72, .86], ...lit})], 't1'],
+      [[B(0, 1.5, -.88, .7, .75, .14, K.dark)], 'b'], [[C(.98, 1.35, 0, .24, 1.1, K.tin), C(.98, 2.45, 0, .24, .3, K.rust, .05)], 's'], [[C(-.98, 1.35, 0, .24, 1.1, K.tin), C(-.98, 2.45, 0, .24, .3, K.rust, .05)], 's'],
+      [[B(0, .2, 1.35, .6, .9, .1, K.timber, [-24, 0, 0])], 'f'], barrel(1.75, .2), crate(-1.75, 0, -.2)]},
+    {name: 'Clock tower', R: 2.3, H: 4.7, quokka: .95, parts: () => [
+      [[B(0, 0, 0, 2.6, .2, 2.6, K.slate)], 't'], ...walls(1.8, 1.5, 1.8, .2, K.brick), [[B(0, 1.7, 0, 2.05, .18, 2.05, K.dark)], 't'], ...walls(1.6, 1.4, 1.6, 1.88, K.clay), [[B(0, 3.28, 0, 1.9, .16, 1.9, K.dark)], 't'],
+      ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [[B(a * .66, 3.44, b * .66, .3, .5, .3, K.sand)], b > 0 ? 'f' : 'b']), [[C(0, 3.5, 0, .34, .36, K.olive, .16)], 's'],
+      [[B(0, 3.94, 0, 1.8, .13, 1.8, K.dark)], 't'], [[C(0, 4.07, 0, .8, .85, K.plum, .06)], 's'],
+      ...[[0, 1, 90], [0, -1, -90]].map(([x, k, r]) => [[C(0, 0, 0, .52, .12, K.dark, .52, [r, 0, 0], {p: [0, 2.6, k * .85]}), C(0, 0, 0, .42, .16, K.glass, .42, [r, 0, 0], {p: [0, 2.6, k * .86], ...lit}), X(0, 2.72, k * .95, .06, .28, .03, K.soot), X(.09, 2.6, k * .95, .22, .06, .03, K.soot)], k > 0 ? 't1' : 't1']),
+      winSide(1, .8, 2.25, 0, K.dark, .7, .8), winSide(-1, -.8, 2.25, 0, K.dark, .7, .8), door(0, .2, .9, K.plum, .7, 1.1), winSide(1, .9, .65, 0, K.dark, .7, .7), winSide(-1, -.9, .65, 0, K.dark, .7, .7),
+      [[B(0, 0, 1.55, 1.0, .16, .5, K.timber)], 't f'], barrel(-1.0, 1.35, .2), crate(1.05, .2, -1.2, .45)]},
+    {name: 'Steam train', R: 2.75, H: 2.9, quokka: .85, qx: -1.05, qy: .5, parts: () => [
+      [[B(0, .5, 0, 4.1, .18, 1.3, K.soot)], 't f b'], [[C(.35, 0, 0, .56, .85, K.rust, .56, [0, 0, 90], {p: [1.3, 1.26, 0]})], 's'], [[C(0, 0, 0, .56, .85, K.brick, .56, [0, 0, 90], {p: [.42, 1.26, 0]})], 's'], [[C(0, 0, 0, .62, .2, K.dark, .62, [0, 0, -90], {p: [1.82, 1.26, 0]}), C(0, 0, 0, .3, .1, K.tin, .3, [0, 0, -90], {p: [1.94, 1.26, 0]})], 't1 t'],
+      [[C(1.4, 1.74, 0, .18, .6, K.soot, .3)], 't'], [[E(.55, 1.85, 0, .28, .3, .28, K.olive)], 't'], [[B(-.12, .68, 0, .16, 1.35, 1.4, K.plum)], 'r'], [[B(-1.05, .68, .64, 1.7, .72, .14, K.plum)], 'f'], [[B(-1.05, .68, -.64, 1.7, .72, .14, K.plum)], 'b'], [[B(-1.92, .68, 0, .14, 1.35, 1.4, K.plum)], 'l'],
+      [[B(-1.05, 1.4, .64, 1.6, .63, .1, K.glass, null, lit)], 'f'], [[B(-1.05, 1.4, -.64, 1.6, .63, .1, K.glass, null, lit)], 'b'], [[B(-1.0, 2.03, 0, 2.2, .16, 1.7, K.dark)], 't'], [[B(-1.0, 2.19, 0, 1.4, .16, .8, K.rust)], 't'],
+      wheel(-1.45, .45, .74, 1, .45), wheel(-.45, .45, .74, 1, .45), wheel(.6, .36, .74, 1, .36), wheel(1.45, .36, .74, 1, .36), wheel(-1.45, .45, -.74, -1, .45), wheel(-.45, .45, -.74, -1, .45), wheel(.6, .36, -.74, -1, .36), wheel(1.45, .36, -.74, -1, .36),
+      [[X(2.25, .32, 0, .55, .12, 1.2, K.tin, [0, 0, -38])], 't'], [[C(0, 0, 0, .16, .2, K.glass, .16, [0, 0, -90], {p: [1.98, 1.98, 0], ...lit}), B(1.9, 1.7, 0, .12, .2, .12, K.soot)], 't'], [[B(-.95, .36, .9, 1.5, .24, .08, K.tin)], 'f'], [[B(-.95, .36, -.9, 1.5, .24, .08, K.tin)], 'b']]}
+  ];
+
+  // Is a point inside a solid?
+  function inside(q, x, y, z) {
+    const m = q.m, a = x - q.p[0], b = y - q.p[1], c = z - q.p[2], s = q.s;
+    if (a * a + b * b + c * c > q.far * q.far) return false;
+    const u = m[0] * a + m[3] * b + m[6] * c, v = m[1] * a + m[4] * b + m[7] * c, w = m[2] * a + m[5] * b + m[8] * c;
+    if (q.t === 'ball') return (u / s[0]) ** 2 + (v / s[1]) ** 2 + (w / s[2]) ** 2 < 1;
+    if (Math.abs(v) > s[1]) return false;
+    const t = (v + s[1]) / (2 * s[1]);
+    if (q.t === 'cyl') return Math.hypot(u, w) < q.r1 + (q.r2 - q.r1) * t;
+    return Math.abs(w) < s[2] && Math.abs(u) < s[0] * (q.t === 'gable' ? 1 - t : 1);
+  }
+  const turn = (m, [x, y, z]) => [m[0] * x + m[1] * y + m[2] * z, m[3] * x + m[4] * y + m[5] * z, m[6] * x + m[7] * y + m[8] * z];
+  // Places a screw could go on one face, in the solid's own directions: [position, way out]
+  function sites(q, face) {
+    const [a, b, c] = q.s, along = h => { if (h < .1) return []; const n = h > 1.2 ? 4 : h > .72 ? 3 : h > .42 ? 2 : 1; return Array.from({length: n}, (_, i) => n === 1 ? 0 : (.24 - h) * (1 - 2 * i / (n - 1))); };
+    const grid = (h, k, f) => along(h).flatMap(u => along(k).map(v => f(u, v)));
+    if (q.t === 'box') return {f: () => grid(a, b, (u, v) => [[u, v, c], [0, 0, 1]]), b: () => grid(a, b, (u, v) => [[u, v, -c], [0, 0, -1]]), l: () => grid(c, b, (u, v) => [[-a, v, u], [-1, 0, 0]]), r: () => grid(c, b, (u, v) => [[a, v, u], [1, 0, 0]]), t: () => grid(a, c, (u, v) => [[u, b, v], [0, 1, 0]])}[face]();
+    if (q.t === 'gable') {
+      const L = Math.hypot(a, 2 * b);
+      if (face === 'L' || face === 'R') { const k = face === 'R' ? 1 : -1; return along(c).map(w => [[k * a / 2, 0, w], [k * 2 * b / L, a / L, 0]]); }
+      const k = face === 'f' ? 1 : -1; return [[0, .1 * b], ...(a > .9 ? [[-.42 * a, -.55 * b], [.42 * a, -.55 * b]] : [])].map(([u, v]) => [[u, v, k * c], [0, 0, k]]);
+    }
+    if (q.t === 'ball') return face === 't' ? [[[0, b, 0], [0, 1, 0]]] : [0, 90, 180, 270].map(d => { const u = Math.cos(d * rad) * .92, w = Math.sin(d * rad) * .92, v = .39, n = [u / a, v / b, w / c], l = Math.hypot(...n); return [[u * a, v * b, w * c], n.map(e => e / l)]; });
+    if (face === 't') return q.r2 > .5 ? [90, 210, 330].map(d => [[Math.cos(d * rad) * q.r2 * .72, b, Math.sin(d * rad) * q.r2 * .72], [0, 1, 0]]) : [[[0, b, 0], [0, 1, 0]]];
+    const lean = (q.r1 - q.r2) / (2 * b), l = Math.hypot(1, lean), n = q.s[0] > .6 ? 6 : 4;
+    return along(b).flatMap((v, i) => Array.from({length: n}, (_, j) => { const d = (90 + 360 / n * (j + i / 2)) * rad, r = q.r1 + (q.r2 - q.r1) * (v + b) / (2 * b); return [[Math.cos(d) * r, v, Math.sin(d) * r], [Math.cos(d) / l, lean / l, Math.sin(d) / l]]; }));
+  }
+  const ring = [[0, 0], ...Array.from({length: 8}, (_, i) => [Math.cos(i * Math.PI / 4) * .15, Math.sin(i * Math.PI / 4) * .15])];
+  const side = n => { const a = Math.abs(n[1]) < .8 ? [0, 1, 0] : [1, 0, 0], u = norm(cross(a, n)); return [u, cross(n, u)]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  // Does a piece sit in the way of a screw coming out?
+  function blocks(solids, p, n) {
+    const [u, v] = side(n);
+    for (let h = .03; h < .45; h += .06) for (const [a, b] of ring) {
+      const x = p[0] + n[0] * h + u[0] * a + v[0] * b, y = p[1] + n[1] * h + u[1] * a + v[1] * b, z = p[2] + n[2] * h + u[2] * a + v[2] * b;
+      if (y < 0) return true;
+      if (solids.some(q => inside(q, x, y, z))) return true;
+    }
+    return false;
+  }
+  // Can a point be seen from far away in direction d?
+  function clear(p, d, solids) {
+    for (const q of solids) {
+      const a = q.p[0] - p[0], b = q.p[1] - p[1], c = q.p[2] - p[2], t = a * d[0] + b * d[1] + c * d[2], off = a * a + b * b + c * c - t * t;
+      if (off > q.far * q.far || t < -q.far) continue;
+      for (let h = Math.max(.01, t - q.far); h < t + q.far; h += .03) if (inside(q, p[0] + d[0] * h, p[1] + d[1] * h, p[2] + d[2] * h)) return false;
+    }
+    return true;
+  }
+  const seen = (w, d, solids) => {
+    if (w.n[0] * d[0] + w.n[1] * d[1] + w.n[2] * d[2] < .08) return false;
+    const [u, v] = side(w.n); let ok = 0;
+    for (const [a, b] of [[0, 0], [.12, 0], [-.12, 0], [0, .12], [0, -.12]]) if (clear(w.p.map((e, i) => e + w.n[i] * .1 + u[i] * a + v[i] * b), d, solids) && ++ok > 2) return true;
+    return false;
+  };
+  const views = [.4, .15, .75, 1.15].flatMap(p => Array.from({length: 16}, (_, i) => [Math.sin(i * Math.PI / 8) * Math.cos(p), Math.sin(p), Math.cos(i * Math.PI / 8) * Math.cos(p)]));
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let last = {};
+  // Later levels bolt extra covers over some of the screws, so there is more to work through.
+  function get(i, covers = 0, r = null, skip = []) {
+    const key = i + ':' + covers; if (last.key === key) return last.M;
+    const total = covers;
+    const M = list[i], parts = M.parts().map(([solids, faces]) => ({solids, faces}));
+    parts.forEach((P, k) => P.sites = P.faces.split(' ').flatMap(f => { const q = P.solids[+(f[1] || 0)]; return sites(q, f[0]).map(([p, n]) => ({part: k, p: turn(q.m, p).map((v, j) => v + q.p[j]), n: turn(q.m, n)})); }).filter(s => s.n[1] > -.3 && !blocks(P.solids, s.p, s.n)));
+    const all = parts.flatMap(P => P.sites), whole = parts.flatMap(P => P.solids), used = [];
+    for (let tries = covers * 12; covers && tries--;) {
+      const s = all[r() * all.length | 0], [u, v] = side(s.n), size = .44 + r() * .12, at = (a, b, h) => s.p.map((e, j) => e + u[j] * a + v[j] * b + s.n[j] * h);
+      if (s.deep > 1 || used.some(o => o !== s.on && Math.hypot(...o.p.map((e, j) => e - s.p[j])) < .72)) continue;
+      if ([-1, 0, 1].some(a => [-1, 0, 1].some(b => [.07, .2, .5].some(h => { const [x, y, z] = at(a * size / 2, b * size / 2, h); return y < .02 || whole.some(q => inside(q, x, y, z)); })))) continue;
+      const box = X(0, 0, 0, size, .24, size, [K.tin, K.sand, K.olive, K.dark][r() * 4 | 0]); box.p = at(0, 0, .1); box.m = [u[0], s.n[0], v[0], u[1], s.n[1], v[1], u[2], s.n[2], v[2]];
+      covers--; used.push(s); if (skip.includes(used.length)) continue;
+      const top = {part: parts.length, p: at(0, 0, .22), n: s.n, on: s, deep: (s.deep || 0) + 1};
+      s.first = 1; s.deep = 9; parts.push({cover: used.length, solids: [box], sites: [top]}); all.push(top, top, top);
+    }
+    // What is in each screw's way, and can it be seen from somewhere once that is gone?
+    parts.forEach((P, k) => {
+      P.sites.forEach(s => s.block = parts.flatMap((o, j) => j !== k && blocks(o.solids, s.p, s.n) ? [j] : []));
+      P.sites = P.sites.filter(s => { const rest = parts.flatMap((o, j) => s.block.includes(j) ? [] : o.solids); return views.slice().sort((a, b) => dot(b, s.n) - dot(a, s.n)).some(d => seen(s, d, rest)); });
+      P.mid = [0, 1, 2].map(j => P.solids.reduce((a, q) => a + q.p[j], 0) / P.solids.length);
+    });
+    // A cover that can't be reached is left out, and the model is worked out again without it.
+    const lost = parts.filter(P => P.cover && !P.sites.length).map(P => P.cover);
+    if (lost.length) return get(i, total, r.again(), [...skip, ...lost]);
+    // Find an order the pieces could come off in. If two pieces hold each other in, drop the screws that cause it, so nothing can ever jam.
+    const off = new Set(), clearOf = s => s.block.every(b => off.has(b));
+    for (;;) {
+      const todo = parts.map((_, k) => k).filter(k => !off.has(k)), k = todo.find(k => parts[k].sites.length && parts[k].sites.every(clearOf)) ?? todo.find(k => parts[k].sites.some(clearOf));
+      if (k === undefined) { todo.forEach(k => parts[k].sites = []); break; }
+      parts[k].sites = parts[k].sites.filter(clearOf); off.add(k);
+    }
+    last = {key, M: {...M, parts}}; return last.M;
+  }
+  return {get, count: list.length - 1, inside, seen, cross, norm, side, K, B, C, E, X};
+})();
+
+/* ---------- Rules (no drawing in this block) ---------- */
+const Rules = (() => {
+  const LOCKED = -1, EMPTY = -2;
+  const dice = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const start = L => ({out: L.screws.map(() => 0), need: L.need.slice(), boxes: [[L.queue[0], 0], L.queue.length > 1 ? [L.queue[1], 0] : EMPTY, LOCKED, LOCKED], qi: 2, spare: [-1, -1, -1, -1, -1], jar: []});
+  const copy = s => ({out: s.out.slice(), need: s.need.slice(), boxes: s.boxes.map(b => Array.isArray(b) ? b.slice() : b), qi: s.qi, spare: s.spare.slice(), jar: s.jar.slice()});
+  const free = (L, s, i) => !s.out[i] && L.screws[i].block.every(p => !s.need[p]);
+  const home = (s, c) => { let best = -1; s.boxes.forEach((b, i) => { if (Array.isArray(b) && b[0] === c && b[1] < 3 && (best < 0 || b[1] > s.boxes[best][1])) best = i; }); return best; };
+  const left = s => s.out.reduce((n, o) => n + !o, 0);
+  function settle(L, s, ev) {
+    for (let again = true; again;) {
+      again = false;
+      s.boxes.forEach((b, i) => {
+        if (!Array.isArray(b)) return;
+        if (b[1] === 3) { ev.push({k: 'done', b: i}); const c = L.queue[s.qi]; if (c === undefined) s.boxes[i] = EMPTY; else { s.boxes[i] = [c, 0]; s.qi++; } ev.push({k: 'new', b: i, c}); again = true; }
+      });
+      for (let j = 0; j < s.spare.length; j++) if (s.spare[j] >= 0) { const c = s.spare[j], b = home(s, c); if (b >= 0) { s.spare[j] = -1; ev.push({k: 'in', c, spare: j, b, n: s.boxes[b][1]++}); again = true; } }
+      for (let j = 0; j < s.jar.length; j++) { const c = s.jar[j], b = home(s, c); if (b >= 0) { s.jar.splice(j--, 1); ev.push({k: 'in', c, jar: 1, b, n: s.boxes[b][1]++}); again = true; } }
+    }
+    return ev;
+  }
+  // Each move changes the state and returns what happened, or a word saying why it can't be done.
+  function tap(L, s, i) {
+    if (!free(L, s, i)) return 'blocked';
+    const {c, part} = L.screws[i], b = home(s, c), ev = [];
+    if (b >= 0) ev.push({k: 'in', c, screw: i, b, n: s.boxes[b][1]++});
+    else { const j = s.spare.indexOf(-1); if (j < 0) return 'full'; s.spare[j] = c; ev.push({k: 'spare', c, screw: i, j}); }
+    s.out[i] = 1; s.need[part]--;
+    return settle(L, s, ev);
+  }
+  function smash(L, s, part) {
+    if (!s.need[part]) return 'gone';
+    const ev = [];
+    L.screws.forEach((w, i) => {
+      if (w.part !== part || s.out[i]) return;
+      s.out[i] = 1; const b = home(s, w.c);
+      if (b >= 0) ev.push({k: 'in', c: w.c, screw: i, b, n: s.boxes[b][1]++}); else { s.jar.push(w.c); ev.push({k: 'jar', c: w.c, screw: i}); }
+    });
+    s.need[part] = 0;
+    return settle(L, s, ev);
+  }
+  function sweep(L, s) {
+    const ev = []; s.spare.forEach((c, j) => { if (c >= 0) { s.spare[j] = -1; s.jar.push(c); ev.push({k: 'jar', c, spare: j}); } });
+    return ev.length ? ev : 'none';
+  }
+  function unlock(L, s, i) {
+    if (s.boxes[i] !== LOCKED) return 'open';
+    const c = L.queue[s.qi]; if (c === undefined) return 'none';
+    s.boxes[i] = [c, 0]; s.qi++;
+    return settle(L, s, [{k: 'new', b: i, c}]);
+  }
+  const stuck = (L, s) => left(s) > 0 && !s.spare.includes(-1) && !L.screws.some((w, i) => free(L, s, i) && home(s, w.c) >= 0);
+
+  // The tutorial teaches the rules, so level 1 is already a proper puzzle. dig is how often the winning order goes for a
+  // screw that has only just been uncovered: the higher it is, the more the boxes want what is buried.
+  const plan = n => ({screws: Math.min(96, 45 + 3 * n), colours: n < 3 ? 6 : n < 6 ? 7 : 8, wander: Math.min(.5, .3 + n * .02), hold: n < 4 ? 4 : 5, covers: Math.min(34, 18 + 2 * n), dig: Math.min(.95, .6 + n * .03), ease: Math.max(.02, .28 - n * .03)});
+
+  const coverDice = n => Object.assign(dice(n * 613 + 7), {again: () => coverDice(n)});
+  const model = n => Models.get((n - 1) % Models.count + 1, plan(n).covers, coverDice(n));
+  // Build one version of a level by playing it backwards from a known way to win: first an order the screws can
+  // come out in, then boxes that this order fills, then colours. Returns null if the replay doesn't win.
+  function attempt(n, k) {
+    const r = dice(n * 7919 + k * 104729), {screws: want, colours, wander, hold, dig} = plan(n), M = model(n);
+    const near = (a, b) => !a.block.includes(b.part) && !b.block.includes(a.part) && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) < .36;
+    const pick = [], add = s => { if (pick.some(o => near(o, s))) return false; pick.push(s); return true; };
+    for (const P of M.parts.slice().sort((a, b) => a.sites.length - b.sites.length)) if (!shuffle(P.sites.slice(), r).some(add)) return null;
+    for (const s of shuffle(M.parts.flatMap(P => P.sites), r).sort((a, b) => (b.first || 0) - (a.first || 0))) { if (pick.length >= want && pick.length % 3 === 0) break; add(s); }
+    const need = M.parts.map(() => 0); pick.forEach(s => need[s.part]++);
+    while (pick.length % 3) { const j = pick.findIndex(s => need[s.part] > 1); if (j < 0) return null; need[pick[j].part]--; pick.splice(j, 1); }
+    pick.sort((a, b) => a.part - b.part);
+    const L = {n, name: M.name, screws: pick.map(s => ({...s})), need, queue: []};
+    // An order the screws can come out in
+    const s = {out: pick.map(() => 0), need: need.slice()}, order = [];
+    const since = pick.map(() => -1);
+    while (order.length < pick.length) {
+      const f = pick.map((_, i) => i).filter(i => free(L, s, i)); if (!f.length) return null;
+      f.forEach(i => { if (since[i] < 0) since[i] = order.length; });
+      const newest = Math.max(...f.map(i => since[i])), from = r() < dig ? f.filter(i => since[i] === newest) : f, i = from[r() * from.length | 0];
+      s.out[i] = 1; s.need[pick[i].part]--; order.push(i);
+    }
+    // Share the order out between boxes, sometimes for a box that hasn't come yet
+    const K = pick.length / 3, got = Array(K).fill(0), box = []; let open = [0, 1].filter(b => b < K), come = open.length, held = 0;
+    for (const i of order) {
+      const later = [come, come + 1, come + 2].filter(b => b < K && got[b] < 3);
+      if (later.length && held < hold && r() < wander) { const b = later[r() * later.length | 0]; got[b]++; box[i] = b; held++; continue; }
+      const b = open[r() * open.length | 0]; got[b]++; box[i] = b;
+      while (open.some(b => got[b] === 3)) { open = open.filter(b => got[b] < 3); while (open.length < 2 && come < K) { held -= got[come]; open.push(come++); } }
+    }
+    const set = shuffle([0, 1, 2, 3, 4, 5, 6, 7].slice(0, Math.max(5, colours)), r).slice(0, colours);
+    for (let b = 0; b < K; b++) { const last = L.queue.slice(-2), ok = set.filter(c => !last.includes(c)); L.queue.push(ok[r() * ok.length | 0]); }
+    L.screws.forEach((w, i) => w.c = L.queue[box[i]]);
+    const t = start(L); if (!order.every(i => Array.isArray(tap(L, t, i)))) return null;
+    L.answer = order; return L;
+  }
+  // A simple player: matches when it can, else sets aside a screw that a coming box wants. Its win rate says how hard a level is.
+  function bot(L, r) {
+    const s = start(L);
+    for (;;) {
+      const f = L.screws.map((_, i) => i).filter(i => free(L, s, i)); if (!f.length) return true;
+      const hit = f.filter(i => home(s, L.screws[i].c) >= 0), soon = L.queue.slice(s.qi, s.qi + 2), good = f.filter(i => soon.includes(L.screws[i].c));
+      const from = hit.length ? hit : good.length ? good : f;
+      if (!Array.isArray(tap(L, s, from[r() * from.length | 0]))) return false;
+    }
+  }
+  const ease = (L, games = 20) => { const r = dice(L.n * 31 + 5); let w = 0; for (let i = 0; i < games; i++) w += bot(L, r); return w / games; };
+  function level(n) {
+    let best = null, gap = 9; const goal = plan(n).ease;
+    for (let k = 0, found = 0; k < 400 && found < 90; k++) { const L = attempt(n, k); if (!L) continue; found++; L.ease = ease(L); const g = Math.abs(L.ease - goal); if (g < gap) { gap = g; best = L; } if (g < .07) break; }
+    return best;
+  }
+  return {LOCKED, EMPTY, model, start, copy, free, home, left, tap, smash, sweep, unlock, stuck, level, ease, bot, dice, plan};
+})();
+
+/* ---------- Screws: each colour also has its own slot shape ---------- */
+const SCREW = (() => {
+  const reg = (n, r, x = 0, a = 0) => Array.from({length: n}, (_, i) => [x + Math.cos(a + i * 2 * Math.PI / n) * r, Math.sin(a + i * 2 * Math.PI / n) * r]);
+  const bar = (w, h) => [[-w, -h], [w, -h], [w, h], [-w, h]], q = Math.PI / 2;
+  const star = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6, r = i % 2 ? .33 : .68; return [Math.cos(a) * r, Math.sin(a) * r]; });
+  const hoop = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6, b = a + Math.PI / 6; return [[a, .62], [b, .62], [b, .36], [a, .36]].map(([t, r]) => [Math.cos(t) * r, Math.sin(t) * r]); });
+  return [[bar(.68, .17), bar(.17, .68)], [bar(.74, .17)], [bar(.42, .42)], [star], [reg(6, .56)], [reg(3, .7, 0, -q)], hoop, [reg(8, .22, -.38), reg(8, .22, .38)]].map(cut => ({cut}));
+})();
+/* ---------- Colour schemes: the page, the screws, and what the wood and paint of the models turn into ---------- */
+const names = (s, n4 = 'cream') => s.split(' ').map((hex, i) => ({hex, name: ['red', 'yellow', 'green', 'violet', n4, 'pink', 'teal', 'orange'][i]}));
+const SCHEMES = {
+  bedtime: {label: 'Bedtime reds', screws: names('#e23b2e #f3c52f #4fa84f #955ddb #fbeedb #f78fbd #27a9a9 #f5842a'), rim: '#1c0a0c', cut: '#1c0a0c', paint: {}, amb: [.42, .30, .31, .60, .50, .47], sun: [.72, .648, .562],
+    css: {s1: '#210b0f', s2: '#3a1217', s3: '#6a2620', s4: '#7d3324', h1: '#54201f', h2: '#421819', h3: '#2f1013', ink: '#f0c8a0', deep: '#e0a070', sand: '#45191a', coral: '#c65a40', goInk: '#250a08', goUnder: '#6f2a20', btn: '#642a26', under: '#2c0e10', off: '#4d2020', badge: '#33100f', toast: '#7a332b', toastInk: '#ffdcb8', veil: '#14060ab0', hole: '#1a080b', box: '#3a1518', ring: '#7d3a33', dash: '#f0c8a030'}},
+  bright: {label: 'Bright day', light: 1, screws: names('#f0182d #ffc400 #10b13c #a03cff #16224a #ff5cb8 #00b9e8 #ff7300', 'navy'), rim: '#16213d', cut: '#16213d', amb: [.50, .52, .58, .74, .75, .76], sun: [.42, .41, .38],
+    paint: {'#94503e': '#e9ddd0', '#b0664a': '#f3ead9', '#a5714e': '#d9c4a3', '#6b4334': '#a99680', '#6b3d4c': '#9fb0c4', '#c39b74': '#fbf5e9', '#5d4a50': '#b3bcc9', '#8a3f2c': '#cfd9e4', '#7b7050': '#c7cdbb', '#ffc67a': '#cdeefc', '#40292a': '#6f7a8d', '#93807a': '#c5ccd6', '#7a4a36': '#f5e2b8', '#4a2a24': '#d9bd86'},
+    css: {s1: '#6fd0f7', s2: '#9fe0fa', s3: '#d2f2fb', s4: '#eefaf3', h1: '#a5dd8d', h2: '#7fcb6c', h3: '#5cb655', ink: '#14233f', deep: '#0b5fd6', sand: '#dff2fb', coral: '#ffc400', goInk: '#14233f', goUnder: '#c98f00', btn: '#ffffff', under: '#2f6f8f', off: '#d9ecf3', badge: '#ffffff', toast: '#14233f', toastInk: '#ffffff', veil: '#0c3a5cb0', hole: '#8fa3b8', box: '#f4f8fb', ring: '#ffffff', dash: '#14233f50'}},
+  vivid: {label: 'Vivid on dark', screws: names('#ff2e3f #ffd60a #22d452 #a25bff #ffffff #ff79cc #12d2f2 #ff8a1f', 'white'), rim: '#090b18', cut: '#090b18', amb: [.44, .45, .52, .62, .63, .68], sun: [.62, .62, .60],
+    paint: {'#94503e': '#4c5470', '#b0664a': '#5a6382', '#a5714e': '#666c84', '#6b4334': '#343a52', '#6b3d4c': '#3d4568', '#c39b74': '#77809c', '#5d4a50': '#444a60', '#8a3f2c': '#3f496b', '#7b7050': '#59627a', '#ffc67a': '#b9c8ee', '#40292a': '#23273a', '#93807a': '#7a8198', '#7a4a36': '#353b57', '#4a2a24': '#20243a'},
+    css: {s1: '#0d0f1f', s2: '#141832', s3: '#1f2650', s4: '#2a3468', h1: '#1d2449', h2: '#171c3a', h3: '#10142a', ink: '#eaf0ff', deep: '#ffd60a', sand: '#1b2145', coral: '#ffd60a', goInk: '#11142a', goUnder: '#a88900', btn: '#323c74', under: '#0a0c1c', off: '#22294f', badge: '#11142a', toast: '#eaf0ff', toastInk: '#11142a', veil: '#070918b8', hole: '#070918', box: '#171c38', ring: '#4a5698', dash: '#eaf0ff30'}}
+};
+let LOOK = SCHEMES.bedtime; const paint = h => LOOK.paint[h] || h; SCREW.forEach((s, i) => Object.assign(s, LOOK.screws[i]));
+const head = (c, x = 0, y = 0, r = 10, k = LOOK) => `<g transform="translate(${x} ${y}) scale(${r})"><circle r="1" fill="${k.rim}"/><circle r=".9" fill="${k.screws[c].hex}"/><path d="${SCREW[c].cut.map(p => 'M' + p.map(v => v.map(e => e.toFixed(2)).join(' ')).join('L') + 'Z').join('')}" fill="${c === 4 && k.light ? '#ffffff' : k.cut}"/></g>`;
+const pin = (c, k) => `<svg viewBox="-11 -11 22 22" aria-hidden="true">${head(c, 0, 0, 10, k)}</svg>`;
+
+/* ---------- 3D drawing ---------- */
+const View = (() => {
+  const cv = document.getElementById('cv'), gl = cv.getContext('webgl2', {antialias: true, alpha: true, premultipliedAlpha: true});
+  const {cross, norm, side, K, B, C, E} = Models;
+  const cam = {yaw: .6, pitch: .4, zoom: 1, px: 0, py: 0}, D = 15;
+  let W = 1, H = 1, F = 1, cx = 0, cy = 0, zone = [0, 0], M = {R: 2.4, H: 3};
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+  /* Shapes to triangles. A vertex is place, direction, colour and glow. */
+  const tri = (o, a, b, c, na, nb, nc, col, g) => { for (const [p, n] of [[a, na], [b, nb], [c, nc]]) o.push(...p, ...n, ...col, g); };
+  const quad = (o, a, b, c, d, n, col, g) => { tri(o, a, b, c, n, n, n, col, g); tri(o, a, c, d, n, n, n, col, g); };
+  function lathe(o, prof, seg, col, g, smooth) {
+    for (let i = 0; i < seg; i++) {
+      const at = (j, p) => { const a = j / seg * 2 * Math.PI; return [Math.cos(a) * p[0], p[1], Math.sin(a) * p[0]]; };
+      for (let k = 0; k + 1 < prof.length; k++) {
+        const p = prof[k], q = prof[k + 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nr = (q[1] - p[1]) / l, ny = (p[0] - q[0]) / l;
+        const nn = (j, e) => { const a = j / seg * 2 * Math.PI; return smooth ? norm(at(j, e).map((v, x) => x === 1 ? v : v || 1e-6)) : [Math.cos(a) * nr, ny, Math.sin(a) * nr]; };
+        const a = at(i, p), b = at(i + 1, p), c = at(i + 1, q), d = at(i, q);
+        tri(o, a, b, c, nn(i, p), nn(i + 1, p), nn(i + 1, q), col, g); tri(o, a, c, d, nn(i, p), nn(i + 1, q), nn(i, q), col, g);
+      }
+    }
+  }
+  function mesh(solids) {
+    const out = [];
+    for (const q of solids) {
+      const o = [], col = rgb(paint(q.c)), g = q.glow || 0, s = q.s;
+      if (q.t === 'box') {
+        const b = Math.min(.045, Math.min(...s) * .4), P = (x, y, z, k) => [x * (s[0] - (k ? b : 0)), y * (s[1] - (k !== 1 ? b : 0)), z * (s[2] - (k !== 2 ? b : 0))], u = [-1, 1];
+        for (const e of u) {
+          quad(o, P(e, -1, -1, 0), P(e, 1, -1, 0), P(e, 1, 1, 0), P(e, -1, 1, 0), [e, 0, 0], col, g);
+          quad(o, P(-1, e, -1, 1), P(1, e, -1, 1), P(1, e, 1, 1), P(-1, e, 1, 1), [0, e, 0], col, g);
+          quad(o, P(-1, -1, e, 2), P(1, -1, e, 2), P(1, 1, e, 2), P(-1, 1, e, 2), [0, 0, e], col, g);
+          for (const f of u) {
+            quad(o, P(e, f, -1, 0), P(e, f, 1, 0), P(e, f, 1, 1), P(e, f, -1, 1), norm([e, f, 0]), col, g);
+            quad(o, P(e, -1, f, 0), P(e, 1, f, 0), P(e, 1, f, 2), P(e, -1, f, 2), norm([e, 0, f]), col, g);
+            quad(o, P(-1, e, f, 1), P(1, e, f, 1), P(1, e, f, 2), P(-1, e, f, 2), norm([0, e, f]), col, g);
+            for (const h of u) { const n = norm([e, f, h]); tri(o, P(e, f, h, 0), P(e, f, h, 1), P(e, f, h, 2), n, n, n, col, g); }
+          }
+        }
+      } else if (q.t === 'cyl') {
+        const h = s[1], b = Math.min(.035, h * .4, q.r1 * .3), c = q.r2 > .1 ? b : 0;
+        lathe(o, [[0, -h], [q.r1 - b, -h], [q.r1, b - h], [q.r2, h - c], [q.r2 - c, h], [0, h]], 32, col, g);
+      } else if (q.t === 'ball') {
+        const pr = Array.from({length: 13}, (_, i) => [Math.sin(i * Math.PI / 12), -Math.cos(i * Math.PI / 12)]); lathe(o, pr, 24, col, g, true);
+        for (let i = 0; i < o.length; i += 10) { const n = norm([o[i + 3] / s[0], o[i + 4] / s[1], o[i + 5] / s[2]]); for (let j = 0; j < 3; j++) { o[i + j] *= s[j]; o[i + 3 + j] = n[j]; } }
+      } else {
+        const [a, b, c] = s, l = Math.hypot(a, 2 * b);
+        for (const k of [-1, 1]) { const n = [0, 0, k]; tri(o, [-a, -b, k * c], [a, -b, k * c], [0, b, k * c], n, n, n, col, g); quad(o, [k * a, -b, -c], [k * a, -b, c], [0, b, c], [0, b, -c], [k * 2 * b / l, a / l, 0], col, g); }
+        quad(o, [-a, -b, -c], [a, -b, -c], [a, -b, c], [-a, -b, c], [0, -1, 0], col, g);
+      }
+      const m = q.m;
+      for (let i = 0; i < o.length; i += 10) for (const [k, t] of [[i, 1], [i + 3, 0]]) {
+        const [x, y, z] = [o[k], o[k + 1], o[k + 2]];
+        o[k] = m[0] * x + m[1] * y + m[2] * z + t * q.p[0]; o[k + 1] = m[3] * x + m[4] * y + m[5] * z + t * q.p[1]; o[k + 2] = m[6] * x + m[7] * y + m[8] * z + t * q.p[2];
+      }
+      for (const v of o) out.push(v);
+    }
+    return out;
+  }
+  function screwMesh(c) {
+    const o = [], lit = rgb(SCREW[c].hex), dark = rgb(LOOK.rim).map((v, i) => v / lit[i]), slot = c === 4 && LOOK.light ? rgb(SCREW[c].hex).map(v => 1 / v) : dark, w = [1, 1, 1];
+    lathe(o, [[.03, -.19], [.055, -.16], [.055, 0]], 8, [.55, .5, .48], 0);
+    lathe(o, [[0, 0], [.185, 0], [.185, .02], [.165, .025]], 20, dark, 0);
+    lathe(o, [[.165, .02], [.165, .075], [.14, .1], [0, .104]], 20, w, 0);
+    for (const p of SCREW[c].cut) { const m = [0, 1].map(k => p.reduce((a, v) => a + v[k], 0) / p.length), at = v => [v[0] * .145, .107, -v[1] * .145], n = [0, 1, 0]; p.forEach((v, i) => tri(o, at(m), at(v), at(p[(i + 1) % p.length]), n, n, n, slot, 0)); }
+    return o;
+  }
+
+  if (!gl) return {cam, ok: false};
+  let prog, dprog, screwBuf, stand, quokka, parts = [], depthTex, depthFb; const SH = 1024;
+  function build(vs, fs) {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;\n' + s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+    ['a', 'n', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p);
+    const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); }
+    return {p, u};
+  }
+  function buffer(data) {
+    const vao = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    [[3, 0], [3, 12], [4, 24]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, o); });
+    return {vao, b, n: data.length / 10};
+  }
+  function init() {
+    prog = build(`in vec3 a,n;in vec4 c;uniform mat4 P,V,O,S;uniform vec3 T,L;out vec3 N,Q,G;out vec4 col;
+      void main(){vec4 w=O*vec4(a,1.);N=mat3(O)*n;vec3 m=normalize(N);G=(S*vec4(w.xyz+m*.03,1.)).xyz*.5+.5;vec4 v=V*w;Q=v.xyz;col=vec4(c.rgb*T,c.a);gl_Position=P*v;}`,
+      `in vec3 N,Q,G;in vec4 col;uniform highp sampler2DShadow D;uniform mat4 V;uniform vec3 L;uniform float hi;uniform vec3 A,B,Z;out vec4 o;
+      void main(){vec3 n=normalize(N);float d=max(dot(n,L),0.),s=0.;for(int i=0;i<4;i++)s+=texture(D,vec3(G.xy+(vec2(i%2,i/2)-.5)*.0018,G.z-.002));s*=.25;
+      vec3 e=normalize(-Q),h=normalize(mat3(V)*L+e);float g=pow(max(dot(mat3(V)*n,h),0.),40.)*s*.22;
+      vec3 amb=mix(A,B,n.y*.5+.5);
+      vec3 k=col.rgb*(amb+Z*d*s)+g;k=mix(k,col.rgb*1.02,col.a*.85);k=mix(k,vec3(1.,.93,.8),hi);o=vec4(k,1.);}`);
+    dprog = build('in vec3 a;uniform mat4 S,O;void main(){gl_Position=S*O*vec4(a,1.);}', 'out vec4 o;void main(){o=vec4(1.);}');
+    screwBuf = SCREW.map((_, c) => buffer(screwMesh(c)));
+    const f = '#9a6844', d = '#7d4f38', b = '#c5976c', k = '#25140d';
+    quokka = buffer(mesh([E(0, .42, 0, .4, .44, .36, f), E(0, .38, .16, .28, .32, .24, b), E(0, .95, .08, .36, .33, .33, f), E(0, .86, .34, .19, .15, .16, b), E(0, .93, .48, .075, .05, .05, k),
+      E(-.25, 1.24, .02, .11, .16, .07, d), E(.25, 1.24, .02, .11, .16, .07, d), E(-.25, 1.23, .06, .06, .1, .05, '#c47f6c'), E(.25, 1.23, .06, .06, .1, .05, '#c47f6c'),
+      E(-.17, 1.02, .35, .055, .065, .04, k), E(.17, 1.02, .35, .055, .065, .04, k), E(-.155, 1.045, .385, .018, .02, .012, '#ffe2bf', {glow: 1}), E(.185, 1.045, .385, .018, .02, .012, '#ffe2bf', {glow: 1}), E(0, .795, .465, .09, .022, .03, k),
+      E(-.2, .07, .3, .12, .08, .22, d), E(.2, .07, .3, .12, .08, .22, d), E(-.2, .52, .3, .07, .07, .13, d), E(.2, .52, .3, .07, .07, .13, d), E(.2, .1, -.42, .08, .07, .35, d)]));
+    depthTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, depthTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SH, SH);
+    for (const [a, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['COMPARE_MODE', 'COMPARE_REF_TO_TEXTURE'], ['COMPARE_FUNC', 'LEQUAL']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + a], gl[v]);
+    depthFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, depthFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depthTex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  init();
+  function load(m) {
+    M = m; parts.concat(stand || []).forEach(b => { gl.deleteBuffer(b.b); gl.deleteVertexArray(b.vao); });
+    parts = m.parts.map(p => buffer(mesh(p.solids))); stand = buffer(mesh([C(0, -.2, 0, m.R + .1, .2, '#7a4a36'), C(0, -.34, 0, m.R - .15, .14, '#4a2a24')])); fit();
+  }
+  function fit() {
+    W = cv.clientWidth || 1; H = cv.clientHeight || 1; const r = Math.min(2.5, devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+    const h = H - zone[0] - zone[1]; cx = W / 2; cy = zone[0] + h / 2;
+    F = Math.min(W / (1.84 * M.R), h / (M.H * .93 + 2 * M.R * .42 + .25)) * D * cam.zoom;
+  }
+  // World to camera, then camera to screen
+  const eye = p => { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), a = Math.cos(cam.pitch), b = Math.sin(cam.pitch), y = p[1] - M.H * .46, x = c * p[0] + s * p[2], z = c * p[2] - s * p[0]; return [x, a * y - b * z, b * y + a * z - D]; };
+  const project = p => { const e = eye(p); return [cx + cam.px - F * e[0] / e[2], cy + cam.py + F * e[1] / e[2]]; };
+  let tint = SCREW.map(s => rgb(s.hex));
+  function recolour() { tint = SCREW.map(s => rgb(s.hex)); screwBuf.forEach(b => { gl.deleteBuffer(b.b); gl.deleteVertexArray(b.vao); }); screwBuf = SCREW.map((_, c) => buffer(screwMesh(c))); if (M.parts) load(M); }
+  const camAt = () => { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), a = Math.cos(cam.pitch), b = Math.sin(cam.pitch); return [-s * a * D, M.H * .46 + b * D, c * a * D]; };
+  const place = (p, n, spin, k = 1) => { const [u] = side(n), v = cross(u, n), c = Math.cos(spin) * k, s = Math.sin(spin) * k, U = u.map((e, i) => c * e + s * v[i]), V = v.map((e, i) => c * e - s * u[i]); return new Float32Array([...U, 0, ...n.map(e => e * k), 0, ...V, 0, ...p, 1]); };
+  const ID = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const moved = (mid, d, a, k) => { const c = Math.cos(a) * k, s = Math.sin(a) * k, [x, y, z] = mid; return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, k, 0, x + d[0] - c * x + s * y, y + d[1] - s * x - c * y, z + d[2] - k * z, 1]); };
+  // items: [what, index or colour, matrix, highlight]
+  function draw(items) {
+    if (gl.isContextLost()) return;
+    fit();
+    const list = [[stand, ID], ...items.map(([k, i, m, hi]) => [k === 'part' ? parts[i] : k === 'screw' ? screwBuf[i] : quokka, m || ID, k === 'screw' ? tint[i] : null, hi])];
+    const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), l = norm([-.55, 1, .75]), L = norm([c * l[0] - s * l[2], l[1], s * l[0] + c * l[2]]), u = norm(cross([0, 1, 0], L)), v = cross(L, u), R = Math.hypot(M.R + .2, M.H / 2 + .3), h = M.H / 2, dot = a => a[1] * h;
+    const S = new Float32Array([u[0] / R, v[0] / R, -L[0] / 9, 0, u[1] / R, v[1] / R, -L[1] / 9, 0, u[2] / R, v[2] / R, -L[2] / 9, 0, -dot(u) / R, -dot(v) / R, dot(L) / 9, 1]);
+    const pass = (g, main) => { for (const [b, m, t, hi] of list) { gl.uniformMatrix4fv(g.u.O, false, m); if (main) { gl.uniform3fv(g.u.T, t || [1, 1, 1]); gl.uniform1f(g.u.hi, hi || 0); } gl.bindVertexArray(b.vao); gl.drawArrays(gl.TRIANGLES, 0, b.n); } };
+    gl.enable(gl.DEPTH_TEST); gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, depthFb); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(dprog.p); gl.uniformMatrix4fv(dprog.u.S, false, S); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 3); pass(dprog); gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const a = Math.cos(cam.pitch), b = Math.sin(cam.pitch), t = M.H * .46, V = new Float32Array([c, b * s, -a * s, 0, 0, a, b, 0, s, -b * c, a * c, 0, 0, -a * t, -b * t - D, 1]);
+    const n = 4, f = 30, P = new Float32Array([2 * F / W, 0, 0, 0, 0, 2 * F / H, 0, 0, 1 - 2 * (cx + cam.px) / W, 2 * (cy + cam.py) / H - 1, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]);
+    gl.useProgram(prog.p); gl.uniformMatrix4fv(prog.u.P, false, P); gl.uniformMatrix4fv(prog.u.V, false, V); gl.uniformMatrix4fv(prog.u.S, false, S); gl.uniform3fv(prog.u.L, L); gl.uniform3fv(prog.u.A, LOOK.amb.slice(0, 3)); gl.uniform3fv(prog.u.B, LOOK.amb.slice(3)); gl.uniform3fv(prog.u.Z, LOOK.sun); gl.bindTexture(gl.TEXTURE_2D, depthTex); pass(prog, true);
+  }
+  const seen = (w, solids) => Models.seen(w, norm(camAt().map((v, i) => v - w.p[i])), solids);
+  // First piece under a point on the screen
+  function partAt(x, y, on) {
+    const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), a = Math.cos(cam.pitch), b = Math.sin(cam.pitch), e = [(x - cx - cam.px) / F, -(y - cy - cam.py) / F, -1], y1 = a * e[1] + b * e[2], z1 = a * e[2] - b * e[1], d = norm([c * e[0] - s * z1, y1, s * e[0] + c * z1]), o = camAt();
+    for (let h = D - 6; h < D + 6; h += .02) for (const i of on) if (M.parts[i].solids.some(q => Models.inside(q, o[0] + d[0] * h, o[1] + d[1] * h, o[2] + d[2] * h))) return i;
+    return -1;
+  }
+  cv.addEventListener('webglcontextlost', e => e.preventDefault());
+  cv.addEventListener('webglcontextrestored', () => { stand = null; parts = []; init(); load(M); View.onback?.(); });
+  return {ok: true, cam, cv, load, recolour, draw, project, place, moved, seen, partAt, camAt, zone: (a, b) => zone = [a, b], get scale() { return F / D; }};
+})();
+
+/* ---------- The game ---------- */
+const $ = id => document.getElementById(id), KEY = 'quokka-toolbox-v1', HELP = {hole: 'an extra hole', hammer: 'a hammer', clear: 'a jar to clear the holes', key: 'a key'};
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms));
+let G = {lv: 1, max: 1, stock: {hole: 2, hammer: 2, clear: 2, key: 2}, from: null, st: null, hist: [], ended: false}, L, M, S, V, sound = false, look = 'bedtime', away = null, tut = null, armed = false, mark = -1;
+let lifts = [], falls = [], hop = 0, spinV = 0, dirty = true, running = false;
+
+// While the menu or the tutorial is on, the real game waits in away.
+const GEN = 2, pack = () => ({v: 1, gen: GEN, ...(away ? away.g : G), st: away ? away.s : S, sound, look});
+function save() { try { localStorage.setItem(KEY, JSON.stringify(pack())); } catch {} }
+const solidsLeft = () => M.parts.flatMap((p, i) => S.need[i] ? p.solids : []);
+
+function stage(yaw = .6) { Object.assign(View.cam, {yaw, pitch: .4, zoom: 1, px: 0, py: 0}); mark = -1; goal = null; spinV = 0; View.load(M); sync(); arm(false); }
+function open(n, st) {
+  L = Rules.level(n); M = Rules.model(n); G.lv = n;
+  if (!(st && st.out.length === L.screws.length && st.need.length === L.need.length)) { G.stock = st && G.from ? {...G.from} : G.stock; st = null; }
+  S = st || Rules.start(L); if (!st) { G.hist = []; G.from = {...G.stock}; G.ended = false; }
+  stage(); save();
+}
+/* Menu screen and tutorial */
+const LESSON = (() => { // where each screw sits: piece, colour, and rough direction to pick the right spot
+  const P = Models.get(0).parts, at = (part, c, x, y) => { const s = P[part].sites.slice().sort((a, b) => Math.hypot(a.p[0] - x, a.p[1] - y) - Math.hypot(b.p[0] - x, b.p[1] - y))[0]; return {...s, c}; };
+  const screws = [at(5, 1, 0, .5), at(0, 0, -.4, .4), at(2, 0, -1.4, .4), at(4, 0, -1.4, 1.4), at(3, 2, 1.4, .4), at(4, 1, 1.4, 1.4), at(1, 2, -1.2, .4), at(1, 1, 1.2, .4), at(0, 2, 1.2, .4)];
+  const need = P.map(() => 0); screws.forEach(s => need[s.part]++);
+  return {n: 0, name: 'Toolbox', screws, need, queue: [0, 1, 2]};
+})();
+const STEPS = [
+  {say: 'Drag anywhere to turn the toolbox around. Pinch to zoom in.', turn: 1},
+  {say: 'The red toolbox at the top is open. Tap the circled red screw to send it there.', tap: 2},
+  {say: 'No green toolbox is open yet, so a green screw waits in a spare hole. Tap the circled one.', tap: 4},
+  {say: 'Some screws hide under other pieces. Take out this yellow screw and the plate comes off.', tap: 0},
+  {say: 'There was a red one underneath. Tap it.', tap: 1},
+  {say: 'Three of a colour fill a toolbox, and the next one comes in. Tap the last red.', tap: 3},
+  {say: 'Green arrived and picked up the screw from your spare hole.', ok: 1},
+  {say: 'In the real levels, “Next” shows the colours still to come, so you can plan ahead.', ok: 1},
+  {say: 'If the spare holes fill up and nothing matches, you’re stuck. You can always undo.', ok: 1},
+  {say: 'You can also use a helper from the bottom row, or open a locked toolbox with a key.', ok: 1},
+  {say: 'Now finish it off. Take out the last four screws and see who’s inside.', free: 1}];
+function aside() { if (!away) away = {g: {...G}, s: S}; era++; closeCard(); toast(''); L = LESSON; M = Models.get(0); S = Rules.start(L); G.hist = []; G.ended = false; }
+function goHome() {
+  aside(); tut = null; $('coach').hidden = true; $('app').className = 'home'; $('home').hidden = false;
+  $('playLv').textContent = 'Level ' + away.g.lv; stage(.5); save();
+}
+function leaveHome() { $('app').className = ''; $('home').hidden = true; }
+function play() { leaveHome(); tut = null; $('coach').hidden = true; if (away) { const a = away; away = null; Object.assign(G, a.g); open(G.lv, a.s); } }
+function learn() { aside(); leaveHome(); $('app').className = 'lesson'; tut = {step: 0, yaw: 0}; stage(.35); coach(); }
+function coach() {
+  const s = STEPS[tut.step]; $('coach').hidden = !s; if (!s) return;
+  $('coachP').textContent = s.say; $('coachB').hidden = !s.ok; mark = s.tap ?? -1;
+  if (mark >= 0) { const n = L.screws[mark].n; goal = Math.atan2(-n[0], n[2]) + (n[0] > .5 ? .45 : -.4); }
+  layout();
+}
+function advance() { tut.step++; coach(); }
+let goal = null;
+/* Moves */
+function keep() { G.hist.push({s: Rules.copy(S), stock: {...G.stock}}); if (G.hist.length > 90) G.hist.shift(); }
+function act(ev) { // ev has been applied to S already
+  const now = performance.now();
+  for (const e of ev) if (e.screw !== undefined) lifts.push({i: e.screw, t: now});
+  M.parts.forEach((p, i) => { if (!S.need[i] && !gone.has(i)) { gone.add(i); falls.push({i, t: now + (calm.matches ? 0 : 230)}); setTimeout(() => blip(150, .09), 260); } });
+  Q.push(...ev); labels(); save(); wake(); pump();
+}
+let gone = new Set();
+function tapScrew(i) {
+  if (tut && !STEPS[tut.step]?.free && STEPS[tut.step]?.tap !== i) return toast(STEPS[tut.step]?.tap === undefined ? 'You can tap screws in a moment' : 'Tap the circled screw first');
+  const old = {s: Rules.copy(S), stock: {...G.stock}}, r = Rules.tap(L, S, i);
+  if (r === 'blocked') { lifts.push({i, t: performance.now(), no: 1}); toast('Something is in front of that screw'); return wake(); }
+  if (r === 'full') { lifts.push({i, t: performance.now(), no: 1}); toast('No toolbox or spare hole for that one'); return wake(); }
+  G.hist.push(old); if (G.hist.length > 90) G.hist.shift(); mark = -1; toast(''); blip(330, .05); act(r);
+  if (tut && STEPS[tut.step]?.tap === i) advance();
+}
+function undo() {
+  if (tut) return;
+  const h = G.hist.pop(); if (!h) return;
+  S = h.s; G.stock = h.stock; closeCard(); arm(false); sync(); save();
+}
+function help(kind, run) {
+  if (tut) return toast('Helpers work once you start level 1');
+  if (!G.stock[kind]) return toast(`No ${kind === 'key' ? 'keys' : 'more of those'} left. Finish a new level to earn a helper.`);
+  keep(); const r = run();
+  if (!Array.isArray(r)) { G.hist.pop(); return toast({none: kind === 'clear' ? 'The spare holes are already empty' : 'There are no more toolboxes to come'}[r] || ''); }
+  G.stock[kind]--; act(r); return true;
+}
+function arm(v) { armed = v; $('hammer').setAttribute('aria-pressed', v); toast(v ? 'Touch a piece to take it off, screws and all' : ''); }
+
+/* The top of the screen catches up with S one event at a time */
+let Q = [], pumping = false, era = 0, flights = [];
+function sync() { // jump straight to the current state
+  era++; Q = []; pumping = false; flights = []; document.querySelectorAll('.fly').forEach(e => e.remove());
+  V = Rules.copy(S); lifts = []; falls = []; gone = new Set(M.parts.flatMap((_, i) => S.need[i] ? [] : [i])); hop = 0; hud(); labels(); layout(); wake(); if (G.ended || !Rules.left(S)) pump();
+}
+const spot = id => { const r = $(id)?.getBoundingClientRect(), a = $('app').getBoundingClientRect(); return r ? [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top] : [a.width / 2, 60]; };
+function fly(c, a, b, ms) {
+  const e = document.createElement('div'); e.className = 'fly'; e.innerHTML = pin(c); $('app').append(e);
+  const at = ([x, y], k) => `translate(${x}px,${y}px) scale(${k})`, up = Math.min(a[1], b[1]) - 14;
+  e.style.transform = at(b, .85);
+  if (!calm.matches) e.animate([{transform: at(a, 1)}, {transform: at([(a[0] + b[0]) / 2, (a[1] + up) / 2], 1.25)}, {transform: at(b, .85)}], {duration: ms, easing: 'ease-in-out'});
+  return sleep(calm.matches ? 60 : ms).then(() => e.remove());
+}
+async function pump() {
+  if (pumping) return; pumping = true; const my = era;
+  const land = f => flights.push(f), all = async () => { await Promise.all(flights); flights = []; };
+  while (Q.length) {
+    const e = Q.shift(), quick = Q.length > 6 ? .55 : 1;
+    if (e.k === 'done') { await all(); if (my !== era) return; blip(520, .12); $('slot' + e.b)?.classList.add('away'); await sleep(200 * quick); }
+    else if (e.k === 'new') { await all(); if (my !== era) return; V.boxes[e.b] = e.c === undefined ? Rules.EMPTY : [e.c, 0]; if (e.c !== undefined) V.qi++; hud(); const n = $('slot' + e.b); if (n) { n.classList.add('away'); n.offsetWidth; n.classList.remove('away'); } await sleep(150 * quick); }
+    else {
+      let from;
+      if (e.screw !== undefined) { if (!calm.matches) await sleep(150 * quick); if (my !== era) return; const w = L.screws[e.screw]; from = View.project(w.p.map((v, i) => v + w.n[i] * .5)); lifts = lifts.filter(l => l.i !== e.screw || l.no); hidden.add(e.screw); wake(); }
+      else { await all(); if (my !== era) return; if (e.spare !== undefined) { from = spot('sp' + e.spare); V.spare[e.spare] = -1; } else { from = spot('jar'); V.jar.splice(V.jar.indexOf(e.c), 1); } hud(); }
+      const to = e.k === 'in' ? spot(`h${e.b}-${e.n}`) : e.k === 'spare' ? spot('sp' + e.j) : spot('jar');
+      land(fly(e.c, from, to, 300 * quick).then(() => { if (my !== era) return; if (e.k === 'in') { if (Array.isArray(V.boxes[e.b])) V.boxes[e.b][1]++; } else if (e.k === 'spare') V.spare[e.j] = e.c; else V.jar.push(e.c); hud(); blip(260, .04); }));
+      await sleep(40);
+    }
+    if (my !== era) return;
+  }
+  await all(); if (my !== era) return; pumping = false; if (Q.length) return pump();
+  V = Rules.copy(S); hud();
+  if (!Rules.left(S)) finish(); else if (Rules.stuck(L, S)) { await sleep(350); if (my === era && !Q.length && $('veil').hidden) card('stuck'); }
+}
+const hidden = {add(i) { drawn.add(i); }}; let drawn = new Set();
+
+async function finish() {
+  const my = era; await sleep(calm.matches ? 50 : 650); if (my !== era) return;
+  hop = performance.now(); wake(); blip(392, .2); setTimeout(() => blip(523, .3), 160);
+  if (tut) { $('coach').hidden = true; $('wonT').textContent = 'You’ve got it'; $('wonP').textContent = 'The real levels have a lot more screws, so guard your spare holes.'; $('nextLv').textContent = 'Play level ' + away.g.lv; await sleep(calm.matches ? 100 : 1300); if (my === era) card('won'); return; }
+  if (away) return;
+  $('wonT').textContent = 'All apart'; $('nextLv').textContent = 'Next level';
+  let gain = '';
+  if (!G.ended) { G.ended = true; if (G.lv >= G.max) { const k = ['hole', 'key', 'clear', 'hammer'][(G.lv - 1) % 4]; G.stock[k]++; G.max = G.lv + 1; gain = ` You earned ${HELP[k]}.`; } G.hist = []; save(); labels(); }
+  $('wonP').textContent = `The ${M.name.toLowerCase()} is in pieces, and somebody was home.${gain}`;
+  await sleep(calm.matches ? 100 : 1300); if (my === era) card('won');
+}
+
+/* Drawing the top bar */
+function hud() {
+  $('boxes').innerHTML = V.boxes.map((b, i) => {
+    if (b === Rules.EMPTY) return `<div class="slot"><svg viewBox="0 0 80 88" aria-label="No more toolboxes here"><rect x="4" y="20" width="72" height="64" rx="12" fill="none" stroke="var(--dash)" stroke-width="2.500" stroke-dasharray="6 6"/></svg></div>`;
+    if (b === Rules.LOCKED) return `<button class="slot" id="slot${i}" data-lock="${i}" aria-label="Locked toolbox. Open it with a key, ${G.stock.key} left"><svg viewBox="0 0 80 88"><rect x="3" y="20" width="74" height="65" rx="12" fill="var(--off)"/><rect x="3" y="20" width="74" height="65" rx="12" fill="none" stroke="var(--ring)" stroke-width="3"/><path d="M31 46v-6a9 9 0 0 1 18 0v6" fill="none" stroke="var(--deep)" stroke-width="5"/><rect x="26" y="45" width="28" height="21" rx="5" fill="var(--deep)"/><circle cx="40" cy="55" r="3.500" fill="var(--off)"/><text x="40" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${G.stock.key} key${G.stock.key === 1 ? '' : 's'}</text></svg></button>`;
+    const c = SCREW[b[0]].hex;
+    return `<div class="slot" id="slot${i}"><svg viewBox="0 0 80 88" role="img" aria-label="${SCREW[b[0]].name} toolbox, ${b[1]} of 3"><path d="M24 21V11q0-5 5-5h22q5 0 5 5v10" fill="none" stroke="${c}" stroke-width="6"/><rect x="3" y="20" width="74" height="65" rx="12" fill="${c}"/><rect x="3" y="62" width="74" height="23" rx="12" fill="#1c0a0c" opacity=".22"/><rect x="9" y="26" width="62" height="53" rx="8" fill="var(--box)"/>${[[40, 39], [25, 63], [55, 63]].map(([x, y], n) => `<g id="h${i}-${n}">${n < b[1] ? head(b[0], x, y, 11.5) : `<circle cx="${x}" cy="${y}" r="11" fill="var(--hole)"/><g opacity=".32">${head(b[0], x, y, 8)}</g>`}</g>`).join('')}</svg></div>`;
+  }).join('');
+  $('spare').innerHTML = V.spare.map((c, i) => `<svg id="sp${i}" viewBox="-13 -13 26 26" role="img" aria-label="${c < 0 ? 'Empty spare hole' : SCREW[c].name + ' screw'}"><circle r="12.500" fill="var(--ring)"/><circle r="10.500" fill="var(--hole)"/>${c < 0 ? '' : head(c, 0, 0, 11)}</svg>`).join('');
+  $('spare').className = V.spare.filter(c => c < 0).length < 2 ? 'warn' : '';
+  const nx = L.queue.slice(V.qi, V.qi + 3); $('next').innerHTML = nx.length ? `Next<div class="pips">${nx.map(c => pin(c)).join('')}</div>` : '';
+  $('jar').innerHTML = V.jar.length ? `Jar: ${V.jar.length}<div class="pips">${V.jar.slice(0, 3).map(c => pin(c)).join('')}</div>` : '';
+}
+function labels() {
+  const n = Rules.left(S); $('lv').textContent = tut ? 'Joy’s Tutorial' : 'Level ' + G.lv; $('left').textContent = `${M.name}, ${n} screw${n === 1 ? '' : 's'} left`;
+  for (const k of ['hole', 'hammer', 'clear']) $('n' + k).textContent = G.stock[k];
+  $('undo').disabled = !!tut || !G.hist.length; $('hole').disabled = !G.stock.hole || S.spare.length > 7; $('hammer').disabled = !G.stock.hammer; $('clear').disabled = !G.stock.clear;
+}
+function layout() { const a = $('app').clientHeight; if (tut) View.zone($('top').offsetHeight + 4, $('coach').hidden ? 110 : a - $('coach').offsetTop + 8); else if (!$('home').hidden) View.zone($('home').firstElementChild.getBoundingClientRect().bottom - $('app').getBoundingClientRect().top + 8, $('homeB').offsetHeight + 44); else View.zone($('top').offsetHeight + 4, a - document.querySelector('footer').offsetTop + 8); dirty = true; wake(); }
+
+/* Drawing the model */
+let lastT = 0;
+function wake() { dirty = true; if (!running) { running = true; requestAnimationFrame(frame); } }
+function frame(t) {
+  let busy = false; const items = [], up = {}, atHome = !$('home').hidden;
+  if (atHome && !held.size && !calm.matches && $('veil').hidden) { View.cam.yaw += Math.min(50, t - (lastT || t)) * .00022; busy = true; } lastT = t;
+  if (goal !== null && !held.size) { const c = View.cam, full = 2 * Math.PI; let d = (goal - c.yaw) % full; if (d > Math.PI) d -= full; if (d < -Math.PI) d += full; if (Math.abs(d) < .01) goal = null; else { c.yaw += calm.matches ? d : d * .12; busy = true; } c.pitch += (.4 - c.pitch) * .1; }
+  if (tut && mark >= 0 && !calm.matches) busy = true;
+  if (Math.abs(spinV) > .0004 && !held.size) { View.cam.yaw += spinV; spinV *= .93; busy = true; } else if (!held.size) spinV = 0;
+  lifts = lifts.filter(l => !l.no || t - l.t < 320);
+  for (const l of lifts) { const k = Math.max(0, t - l.t); if (l.no) { up[l.i] = [Math.sin(k / 320 * Math.PI) * .07, Math.sin(k / 25) * .25, 0]; busy = true; } else { const e = Math.min(1, k / 170); up[l.i] = [e * .5, e * 7, 1]; if (e < 1 || pumping) busy = true; } }
+  const shown = new Set();
+  L.screws.forEach((w, i) => {
+    const u = up[i]; if (S.out[i] && !(u && u[2] && !drawn.has(i))) return;
+    if (!S.out[i]) drawn.delete(i);
+    items.push(['screw', w.c, View.place(u ? w.p.map((v, j) => v + w.n[j] * u[0]) : w.p, w.n, (i * 1.7 % 3) + (u ? u[1] : 0)), i === mark ? tut ? .12 : .45 : 0]);
+  });
+  M.parts.forEach((p, i) => { if (!gone.has(i)) { items.push(['part', i]); shown.add(i); } });
+  falls = falls.filter(f => t - f.t < 620 && !calm.matches);
+  for (const f of falls) {
+    busy = true; const k = Math.max(0, (t - f.t) / 620), m = M.parts[f.i].mid, n = M.parts[f.i].sites[0].n, d = Math.hypot(m[0], m[2]) || 1, o = [n[0] + m[0] / d * .6, n[2] + m[2] / d * .6], e = k * (2 - k);
+    items.push(['part', f.i, View.moved(m, [o[0] * e * 1.7, .5 * k + n[1] * e - 4.2 * k * k, o[1] * e * 1.7], (o[0] > 0 ? -1 : 1) * k * 1.2, 1 - k * k * .85)]);
+  }
+  if (hop && t - hop < 1400) { // turn the stand so the quokka faces us, above the card
+    const c = View.cam, e = calm.matches ? 1 : .09, full = 2 * Math.PI; busy = true;
+    c.yaw += (Math.round(c.yaw / full) * full - .2 - c.yaw) * e; c.pitch += (.26 - c.pitch) * e; c.zoom += (1.7 - c.zoom) * e; c.px += -c.px * e;
+    c.py += (cv.clientHeight * .33 - View.project([M.qx || 0, .65, 0])[1]) * e;
+  }
+  const q = M.quokka || 1, done = shown.size === 0;
+  if (M.quokka || hop) {
+    let y = 0, k = q; if (hop) { const a = t - hop; if (!M.quokka) k = q * Math.min(1, a / 260); if (a < 1500 && !calm.matches) { y = Math.abs(Math.sin(a / 250 * Math.PI)) * .45 * (1 - a / 1500); busy = true; } }
+    const at = [M.qx || 0, (done ? 0 : M.qy || 0) + y, 0];
+    if (k > .01) items.push(['quokka', 0, new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, ...at, 1])]);
+  }
+  dirty = false; View.draw(items);
+  const w = tut && mark >= 0 && $('veil').hidden && L.screws[mark]; $('ring').hidden = !w;
+  if (w) { const [x, y] = View.project(w.p.map((v, j) => v + w.n[j] * .08)); $('ring').style.transform = `translate(${x}px,${y}px) scale(${calm.matches ? 1 : 1 + .12 * Math.sin(t / 220)})`; }
+  if (busy || dirty) requestAnimationFrame(frame); else { running = false; lastT = 0; }
+}
+
+/* Touch */
+const held = new Map(); let moved = 0, pinch = 0, mid = null;
+const cv = $('cv'), clampCam = () => { const c = View.cam; c.pitch = Math.max(-.12, Math.min(1.35, c.pitch)); c.zoom = Math.max(.8, Math.min(2.8, c.zoom)); const r = Math.max(0, c.zoom - 1); c.px = Math.max(-190 * r, Math.min(190 * r, c.px)); c.py = Math.max(-190 * r, Math.min(190 * r, c.py)); };
+const here = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => { e.preventDefault(); audio(); try { cv.setPointerCapture(e.pointerId); } catch {} if (!held.size) moved = 0; held.set(e.pointerId, here(e)); spinV = 0; if (held.size > 1) moved = 99; pinch = 0; });
+cv.addEventListener('pointermove', e => {
+  const a = held.get(e.pointerId); if (!a) return; const b = here(e), dx = b[0] - a[0], dy = b[1] - a[1], c = View.cam;
+  if (held.size === 1) { if ((moved += Math.hypot(dx, dy)) > 9) { c.yaw += dx * .0095; c.pitch += dy * .008; spinV = dx * .0095 * .6; } held.set(e.pointerId, b); }
+  else { held.set(e.pointerId, b); const [p, q] = [...held.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]), m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (pinch) { c.zoom *= d / pinch; c.px += m[0] - mid[0]; c.py += m[1] - mid[1]; } pinch = d; mid = m; }
+  clampCam(); goal = null; wake(); if (tut && STEPS[tut.step]?.turn && (tut.yaw += Math.abs(dx)) > 90) { advance(); }
+});
+const lift = e => { const a = held.get(e.pointerId); held.delete(e.pointerId); pinch = 0; if (a && !held.size && moved <= 9 && e.type === 'pointerup') touch(...here(e)); wake(); };
+cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+cv.addEventListener('wheel', e => { e.preventDefault(); View.cam.zoom *= Math.exp(-e.deltaY * .002); clampCam(); wake(); }, {passive: false});
+// The screw nearest the finger that can really be seen
+function screwAt(x, y) {
+  const reach = Math.max(24, View.scale * .2), solids = solidsLeft();
+  const near = L.screws.map((w, i) => { if (S.out[i]) return null; const p = View.project(w.p.map((v, j) => v + w.n[j] * .08)); return {i, d: Math.hypot(p[0] - x, p[1] - y)}; }).filter(o => o && o.d < reach).sort((a, b) => a.d - b.d);
+  return near.find(o => View.seen(L.screws[o.i], solids))?.i ?? -1;
+}
+function touch(x, y) {
+  if (!Rules.left(S) || !$('home').hidden) return;
+  if (armed) { const p = View.partAt(x, y, M.parts.map((_, i) => i).filter(i => S.need[i])); if (p < 0) return arm(false); help('hammer', () => Rules.smash(L, S, p)); return arm(false); }
+  const i = screwAt(x, y); if (i >= 0) tapScrew(i);
+}
+cv.addEventListener('keydown', e => {
+  if (tut && STEPS[tut.step]?.turn && e.key.startsWith('Arrow')) advance();
+  const c = View.cam, d = {ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1]}[e.key];
+  if (d) { c.yaw += d[0]; c.pitch += d[1]; clampCam(); }
+  else if (!tut && (e.key === 'n' || e.key === 'N')) { const f = L.screws.map((_, i) => i).filter(i => Rules.free(L, S, i)); if (!f.length) return; mark = f.find(i => i > mark) ?? f[0]; const n = L.screws[mark].n; c.yaw = Math.hypot(n[0], n[2]) > .2 ? -Math.atan2(n[0], n[2]) + .3 : c.yaw; toast(`${SCREW[L.screws[mark].c].name} screw`); }
+  else if (e.key === 'Enter' && mark >= 0) tapScrew(mark); else return;
+  e.preventDefault(); wake();
+});
+
+/* Sound. "ambient" asks the iPhone to mix with an audiobook instead of pausing it. With sound off, no audio is opened at all. */
+let ac;
+function audio() { if (!sound) return; try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {} try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch {} }
+function blip(f, len) { if (!sound || !ac || ac.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len + .08); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .1); }
+
+/* Messages, cards and buttons */
+let toastT; function toast(m, ms = 2200) { clearTimeout(toastT); $('toast').textContent = m; $('toast').hidden = !m; if (m && !armed) toastT = setTimeout(() => $('toast').hidden = true, ms); }
+function card(id) { for (const c of ['won', 'stuck', 'menu', 'settings']) $(c).hidden = c !== id; $('veil').hidden = false; $('veil').className = id === 'won' ? 'light' : ''; toast(''); $(id).querySelector('.go').focus({preventScroll: true}); }
+function closeCard() { $('veil').hidden = true; }
+let pickLv = 1; const showPick = () => { $('lvPick').textContent = pickLv; $('lvDown').disabled = pickLv <= 1; $('lvUp').disabled = pickLv >= G.max; $('close').textContent = pickLv === G.lv ? 'Back to the game' : 'Play level ' + pickLv; };
+const again = () => { if (tut) return learn(); G.stock = {...G.from}; closeCard(); open(G.lv); };
+$('menuBtn').onclick = () => { if (tut) return goHome(); pickLv = G.lv; showPick(); card('menu'); };
+/* Settings */
+let back = null;
+function dress(k) {
+  if (!SCHEMES[k]) k = 'bedtime'; look = k; LOOK = SCHEMES[k]; SCREW.forEach((s, i) => Object.assign(s, LOOK.screws[i]));
+  const d = document.documentElement; for (const [n, v] of Object.entries(LOOK.css)) d.style.setProperty('--' + n, v); d.style.colorScheme = LOOK.light ? 'light' : 'dark';
+  document.querySelector('meta[name=theme-color]').content = LOOK.css.s1; View.recolour(); if (V) { hud(); wake(); }
+}
+$('looks').insertAdjacentHTML('beforeend', Object.entries(SCHEMES).map(([k, s]) => `<label class="pick" style="background:${s.css.s2};color:${s.css.ink}"><input type="radio" name="look" id="look-${k}" value="${k}"><b>${s.label}</b><span>${s.screws.map((_, i) => pin(i, s)).join('')}</span></label>`).join(''));
+$('looks').onchange = e => { dress(e.target.value); save(); };
+const settings = from => { back = from; $('look-' + look).checked = true; $('snd').checked = sound; card('settings'); };
+$('setDone').onclick = () => back === 'menu' ? card('menu') : (closeCard(), wake());
+$('toSet').onclick = () => settings(null); $('mSet').onclick = () => settings('menu'); $('mHome').onclick = $('wonHome').onclick = goHome;
+$('play').onclick = () => { audio(); play(); }; $('toTut').onclick = () => { audio(); learn(); }; $('coachB').onclick = advance;
+$('lvDown').onclick = () => { pickLv = Math.max(1, pickLv - 1); showPick(); }; $('lvUp').onclick = () => { pickLv = Math.min(G.max, pickLv + 1); showPick(); };
+$('close').onclick = () => { closeCard(); if (pickLv !== G.lv) open(pickLv); else if (!Rules.left(S)) card('won'); };
+$('fresh').onclick = () => G.ended ? (closeCard(), open(G.lv)) : again(); $('sAgain').onclick = again; $('sUndo').onclick = undo; $('undo').onclick = undo; $('sLook').onclick = closeCard;
+$('nextLv').onclick = () => { closeCard(); if (away) play(); else open(G.lv + 1); };
+$('hole').onclick = () => help('hole', () => { S.spare.push(-1); V.spare.push(-1); hud(); return []; });
+$('clear').onclick = () => help('clear', () => Rules.sweep(L, S));
+$('hammer').onclick = () => arm(!armed);
+$('boxes').onclick = e => { const b = e.target.closest('[data-lock]'); if (b) help('key', () => Rules.unlock(L, S, +b.dataset.lock)); };
+$('snd').onchange = e => { sound = e.target.checked; audio(); if (sound) setTimeout(() => blip(392, .1), 150); save(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) { if (!$('settings').hidden) $('setDone').click(); else if (!$('menu').hidden) closeCard(); } });
+new ResizeObserver(() => L && layout()).observe($('app'));
+View.onback = wake;
+
+const good = s => s && s.v === 1 && s.lv >= 1 && s.stock && (!s.st || Array.isArray(s.st.out));
+function boot(hot) {
+  let s = hot; if (!good(s)) try { s = JSON.parse(localStorage.getItem(KEY)); } catch { s = null; }
+  if (!View.ok) { toast('This browser can\'t draw 3D, so the game can\'t start here.'); return; }
+  let st = null;
+  if (good(s)) {
+    const {v, gen, st: was, sound: q, look: k, screen, ...g} = s; Object.assign(G, g); sound = !!q; look = k || look;
+    if (gen === GEN) st = was; else { G.stock = {...(G.from || G.stock)}; G.hist = []; G.ended = false; } // the levels were rebuilt, so the one in progress starts over
+  }
+  dress(look); S = st; away = {g: {...G}, s: st}; if (good(hot) && hot.screen === 'game') play(); else goHome();
+}
+window.claude?.hot?.snapshot?.(() => ({...pack(), screen: away ? 'home' : 'game'}));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+</script>
+<div id="off" role="status" style="position:fixed;z-index:99;left:50%;top:62px;transform:translateX(-50%);width:max-content;max-width:88vw;padding:9px 16px;border-radius:14px;background:#321917f2;color:#f0d3b0;text-align:center;pointer-events:none" hidden></div>
+<script>
+(() => {
+  const o = document.getElementById('off'), say = (t, ms) => { o.textContent = t; o.hidden = false; if (ms) setTimeout(() => { o.hidden = true; }, ms); };
+  if (!('serviceWorker' in navigator)) return say('This browser can\u2019t save the game for offline play. Try Safari or Chrome.', 9000);
+  const app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!navigator.serviceWorker.controller) say('Saving the game for offline play\u2026');
+  navigator.serviceWorker.register('sw.js?own').then(() => navigator.serviceWorker.ready).then(() => say(app ? 'Ready to play offline' : 'Saved. Add this page to your Home Screen, then open it from there once.', app ? 3000 : 9000)).catch(() => say(navigator.onLine ? 'Couldn\u2019t save for offline play. Reload to try again.' : 'Playing offline', 5000));
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+</script>
+</body>
+</html>

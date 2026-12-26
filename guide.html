@@ -38,7 +38,7 @@ li{counter-increment:s}li h3::before{content:counter(s) ". "}
 svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sw{width:50px;height:30px;border-radius:15px;background:#34a853;position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff}
 .home{height:100%;background:linear-gradient(#5b2b3a,#a4553f);display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:54px 26px;align-content:start;text-align:center;font-size:13px;color:#fff}.home i{display:block;aspect-ratio:1;border-radius:16px;background:#ffffff2e}.home img{width:100%;border-radius:16px;display:block}
-details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:750;padding:11px 0}
+.ico{width:96px;border-radius:22px;display:block;margin-bottom:12px}details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:750;padding:11px 0}
 @media(min-width:760px){header{grid-template-columns:1fr auto}header img{width:260px}h1{font-size:52px}}
 </style>
 </head>
@@ -48,7 +48,7 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 <h1>Take Mending Monsters on the plane</h1>
 <p>Do this before you fly, while you still have internet. It takes a few minutes, and then the game works with no signal at all.</p>
 <a class="btn" href="./">Click here to open the game</a>
-<nav aria-label="On this page"><a href="#iphone">iPhone</a><a href="#check">Check it works</a><a href="#play">How to play</a><a href="#help">If something goes wrong</a></nav>
+<nav aria-label="On this page"><a href="#iphone">iPhone</a><a href="#check">Check it works</a><a href="#play">How to play</a><a href="#more">More games</a><a href="#help">If something goes wrong</a></nav>
 </div>
 <img src="icon-512.png" alt="The game’s icon: a smiling treasure chest with teeth, in front of a swirling portal">
 </header>
@@ -87,13 +87,22 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 </ol>
 </section>
 
-<section id="help" class="alt">
+<section id="more" class="alt">
+<h2>Two more games to take with you</h2>
+<p>Each one goes on your phone separately. Open it, wait for <strong>Saved</strong>, then repeat the same steps you used for Mending Monsters, including opening it from the Home Screen while you’re still online.</p>
+<ol class="play">
+<li><img class="ico" src="guide/quokka-nine-180.png" alt=""><h3>Quokka Nine</h3><p>Drag blocks onto the board and fill rows, columns or squares to clear them.</p><a class="btn" href="quokka-nine/">Click here for Quokka Nine</a></li>
+<li><img class="ico" src="guide/quokka-toolbox-180.png" alt=""><h3>Quokka Toolbox</h3><p>Turn little models around and unscrew them, matching each screw to its toolbox.</p><a class="btn" href="quokka-toolbox/">Click here for Quokka Toolbox</a></li>
+</ol>
+</section>
+
+<section id="help">
 <h2>If something goes wrong</h2>
 <details><summary>There’s no “Add to Home Screen”</summary><p>You may be inside a chat app’s own browser. Copy the link and open it in Safari. You can also scroll to the bottom of the Share list, tap Edit Actions and add it.</p></details>
 <details><summary>It won’t open in airplane mode</summary><p>Go back online, open the game from its Home Screen icon and wait for “Ready to play offline”. Then try airplane mode again.</p></details>
 <details><summary>My progress is missing</summary><p>The browser and the Home Screen icon can keep separate games. Play from the icon every time. Clearing your browser’s website data, or deleting the icon, can erase your game.</p></details>
 </section>
-<footer><a class="btn" href="./">Click here to open the game</a></footer>
+<footer class="alt"><a class="btn" href="./">Click here to open the game</a></footer>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
