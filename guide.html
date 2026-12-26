@@ -48,7 +48,7 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 <h1>Take Mending Monsters on the plane</h1>
 <p>Do this before you fly, while you still have internet. It takes a few minutes, and then the game works with no signal at all.</p>
 <a class="btn" href="./">Click here to open the game</a>
-<nav aria-label="On this page"><a href="#iphone">iPhone</a><a href="#android">Android</a><a href="#check">Check it works</a><a href="#play">How to play</a><a href="#help">If something goes wrong</a></nav>
+<nav aria-label="On this page"><a href="#iphone">iPhone</a><a href="#check">Check it works</a><a href="#play">How to play</a><a href="#help">If something goes wrong</a></nav>
 </div>
 <img src="icon-512.png" alt="The game’s icon: a smiling treasure chest with teeth, in front of a swirling portal">
 </header>
@@ -66,18 +66,7 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 </ol>
 </section>
 
-<section id="android" class="alt">
-<h2>Put it on an Android phone</h2>
-<p>The phone menus here are drawings, so yours may look a little different.</p>
-<ol>
-<li><div class="pic"><img style="object-position:top" src="guide/saved.jpg" alt="The game’s first screen with a message at the top that starts with Saved"></div><h3>Open the game in Chrome</h3><p><a href="./">Click here to open it</a>, then wait until the message at the top says <strong>Saved</strong>.</p></li>
-<li><div class="pic"><img src="guide/walk.jpg" alt=""><div class="bar" style="top:46px;bottom:auto"><span>phantompasserby.github.io</span><span class="tap" id="dots"><svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/></svg></span></div></div><h3>Open the menu</h3><p>Tap the <strong>three dots</strong> beside the web address.</p></li>
-<li><div class="pic"><div class="sheet"><b>Menu</b><div class="row dim">Bookmarks</div><div style="height:26px"></div><div class="row tap">Add to Home screen</div><div class="row dim">Settings</div></div></div><h3>Tap Add to Home screen</h3><p>Then tap <strong>Install</strong>, and follow what your phone says.</p></li>
-<li><div class="pic"><div class="home"><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div><div><span class="tap l" style="display:block;border-radius:18px"><img src="icon-180.png" alt="The Monsters icon"></span><span style="display:block;margin-top:8px">Monsters</span></div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div></div></div><h3>Open it from your Home screen while you’re still online</h3><p><strong>Don’t skip this one.</strong> Before you disconnect from the internet, tap the new Monsters icon and wait for the message <strong>Ready to play offline</strong>.</p></li>
-</ol>
-</section>
-
-<section id="check">
+<section id="check" class="alt">
 <h2>Check it works before you fly</h2>
 <p>Do this once you’ve seen <strong>Ready to play offline</strong>.</p>
 <ol>
@@ -86,7 +75,7 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 </ol>
 </section>
 
-<section id="play" class="alt">
+<section id="play">
 <h2>How to play</h2>
 <p>You’re Livvi, head keeper of a dungeon hospital for injured monsters, and Nova the cat goes everywhere with you. Follow the arrow and the hint at the bottom of the screen if you’re not sure what to do next.</p>
 <ol class="play">
@@ -98,13 +87,13 @@ details{background:#4a2020;border-radius:14px;padding:4px 16px;margin-bottom:10p
 </ol>
 </section>
 
-<section id="help">
+<section id="help" class="alt">
 <h2>If something goes wrong</h2>
-<details><summary>There’s no “Add to Home Screen”</summary><p>You may be inside a chat app’s own browser. Copy the link and open it in Safari on an iPhone, or Chrome on Android. On an iPhone you can also scroll to the bottom of the Share list, tap Edit Actions and add it.</p></details>
+<details><summary>There’s no “Add to Home Screen”</summary><p>You may be inside a chat app’s own browser. Copy the link and open it in Safari. You can also scroll to the bottom of the Share list, tap Edit Actions and add it.</p></details>
 <details><summary>It won’t open in airplane mode</summary><p>Go back online, open the game from its Home Screen icon and wait for “Ready to play offline”. Then try airplane mode again.</p></details>
 <details><summary>My progress is missing</summary><p>The browser and the Home Screen icon can keep separate games. Play from the icon every time. Clearing your browser’s website data, or deleting the icon, can erase your game.</p></details>
 </section>
-<footer class="alt"><a class="btn" href="./">Click here to open the game</a></footer>
+<footer><a class="btn" href="./">Click here to open the game</a></footer>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
