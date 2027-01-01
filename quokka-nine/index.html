@@ -107,6 +107,7 @@ footer{position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);
       <div class="row"><span>Every 400 points</span><b>a harder level</b></div>
       <div class="row"><span>Every 300 points</span><b>a free bomb or swap</b></div>
       <label class="row" for="snd">Sound<input type="checkbox" id="snd"></label>
+      <p id="kept" style="margin:10px 0 0;font-size:14px"></p>
       <button class="b go" id="close">Back to the game</button>
       <button class="b" id="fresh">Start a new game</button>
     </section>
@@ -206,12 +207,73 @@ let S, best = 0, played = 0, sound = false, before = null;   // before = the pos
 
 /* ---------- Game ---------- */
 const copy = s => JSON.parse(JSON.stringify(s));
-function fresh() {
-  S = {grid: Array(81).fill(0), rack: [], score: 0, streak: 0, seed: Math.random() * 2 ** 31 | 0, bombs: 1, swaps: 1, gifts: 0, top: best, over: false};
-  S.rack = Rules.deal(S, 3); before = null; reset(); save();
+function fresh(first) {
+  S = {id: Math.random().toString(36).slice(2), grid: Array(81).fill(0), rack: [], score: 0, streak: 0, seed: Math.random() * 2 ** 31 | 0, bombs: 1, swaps: 1, gifts: 0, top: best, over: false};
+  S.rack = Rules.deal(S, 3); before = null; reset(); if (!first) save();
 }
-const pack = () => ({v: 2, S, best, played, sound, before});
-function save() { try { localStorage.setItem(KEY, JSON.stringify(pack())); } catch {} }
+const pack = () => ({v: 3, stamp, S, best, played, sound, before});
+// Three places, because on iPhone a page shown inside another site loses its own storage when the app closes:
+// this browser (quick), a second copy in its database, and the player's private record in their Claude account.
+let stamp = 0, moved = false, waiting = false, shelf = null, mine = null, mineReady = false, sending = false, unsent = false, sendTimer;
+const ME = Math.random().toString(36).slice(2);
+function save() {
+  stamp = Date.now(); moved = true;
+  const s = JSON.stringify(pack());
+  try { localStorage.setItem(KEY, s); } catch {}
+  shelve(s);
+  unsent = true; clearTimeout(sendTimer); sendTimer = setTimeout(send, S.over ? 0 : 1200);
+}
+function shelve(s) { try { shelf?.transaction('saves', 'readwrite').objectStore('saves').put(s, KEY); } catch {} }
+async function send() {
+  if (!mine || !mineReady || sending || !unsent) return;
+  sending = true; unsent = false; let ok = true;
+  try { await mine.set({by: ME, save: JSON.stringify(pack()), best}); } catch { ok = false; unsent = true; }
+  sending = false; where(ok ? 'account' : 'failed');
+  if (unsent) { clearTimeout(sendTimer); sendTimer = setTimeout(send, ok ? 0 : 15000); }
+}
+// Take in another copy. The higher best always wins; its game is used only if it is newer and nothing has been played yet.
+function merge(s) {
+  if (!good(s)) return;
+  const top = Math.max(best, s.best | 0);
+  if (!moved && (s.stamp || 0) > stamp) load(s);
+  best = Math.max(best, top);
+  for (const g of [S, before]) if (g) g.top = Math.max(g.top, s.S.id === S.id ? s.S.top : s.best | 0);
+  hud();
+}
+const PLACES = {phone: 'Your best score is saved on this phone.', account: 'Your best score is saved to your Claude account.', failed: 'Your best score couldn\u2019t be saved to your Claude account just now. The game will keep trying.', none: 'You\u2019re not signed in to Claude here, so your best score may be lost when you close the game.'};
+function where(k) { $('kept').textContent = PLACES[k]; }
+function openShelf() {
+  return new Promise(done => {
+    const t = setTimeout(done, 2500), end = () => { clearTimeout(t); done(); };
+    try {
+      const q = indexedDB.open('quokka-nine', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('saves');
+      q.onerror = end;
+      q.onsuccess = () => {
+        const d = q.result, g = d.transaction('saves').objectStore('saves').get(KEY);
+        g.onerror = end;
+        g.onsuccess = () => { try { merge(JSON.parse(g.result || 'null')); } catch {} shelf = d; if (moved || best) shelve(JSON.stringify(pack())); end(); };
+      };
+    } catch { end(); }
+  });
+}
+async function openAccount() {
+  if (!window.claude?.use) return where('phone');
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const id = db && user && await user.id();
+    if (!id) return where('none');
+    mine = db.doc('data/users/' + id + '/save');
+    await new Promise(done => mine.onSnapshot(snap => {
+      const d = snap.exists ? snap.data() : null;
+      if (d && d.by !== ME) { try { merge(JSON.parse(d.save)); } catch {} }
+      if (snap.metadata.fromCache) return;
+      if (!mineReady) { mineReady = true; where('account'); if (moved || stamp || best) { unsent = true; send(); } }
+      done();
+    }, () => { mine = null; where('failed'); done(); }));
+  } catch { where('none'); }
+}
+addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(sendTimer); send(); } });
 const stuck = () => S.rack.every(p => !p || !Rules.anyFit(S.grid, p.s));
 
 function place(k, x, y) {
@@ -262,7 +324,7 @@ function blast(x, y) {
   S.bombs--; boom(); toast(); after();
 }
 function swap() {
-  if (!S.swaps || S.over) return;
+  if (waiting || !S.swaps || S.over) return;
   before = copy(S); arm(false);
   const idx = S.rack.map((p, i) => p ? i : -1).filter(i => i >= 0), set = Rules.deal(S, idx.length);
   idx.forEach((i, k) => S.rack[i] = set[k]);
@@ -453,7 +515,7 @@ function hold(e) {
   d.at = nearest(d); wake();
 }
 cv.addEventListener('pointerdown', e => {
-  if (S.over || (drag && !drag.home && !drag.keys) || !e.isPrimary) return;
+  if (waiting || S.over || (drag && !drag.home && !drag.keys) || !e.isPrimary) return;
   e.preventDefault(); audio();
   const [x, y] = spot(e);
   if (armed) { aim = cellAt(x, y); if (aim) cv.setPointerCapture(e.pointerId); else { arm(false); toast(); } wake(); if (aim) return; }
@@ -480,7 +542,7 @@ function drop() {
   if (d.at) { drag = null; place(d.k, ...d.at); } else { d.home = performance.now(); wake(); }
 }
 cv.addEventListener('keydown', e => {
-  if (S.over) return;
+  if (waiting || S.over) return;
   const mv = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
   if ('123'.includes(e.key) && S.rack[e.key - 1]) { const k = e.key - 1, p = S.rack[k], q = SHAPES[p.s]; drag = {k, p, keys: true, t: 0, cx: (9 - q.W) >> 1, cy: (9 - q.H) >> 1}; }
   else if (drag?.keys && mv) { drag.cx += mv[0]; drag.cy += mv[1]; }
@@ -522,11 +584,22 @@ const sizes = new ResizeObserver(layout); sizes.observe($('app'));
 
 /* ---------- Start, picking up a saved game ---------- */
 const good = s => s?.S && s.S.grid?.length === 81 && s.S.rack?.length === 3 && s.S.rack.every(p => !p || SHAPES[p.s]);
+function load(s) {
+  ({S, best, played, sound, before} = s); stamp = s.stamp || 0;
+  if (!(s.v >= 2)) sound = false;
+  reset(); if (S.over) showOver(); else if (stuck()) after();
+}
 function boot(hot) {
   let s = hot; if (!good(s)) try { s = JSON.parse(localStorage.getItem(KEY)); } catch { s = null; }
-  if (good(s)) { ({S, best, played, sound, before} = s); if (!(s.v >= 2)) sound = false; reset(); if (S.over) showOver(); else if (stuck()) after(); }
-  else fresh();
+  const found = good(s);
+  if (found) load(s); else fresh(true);
+  moved = false;
+  // With nothing kept here, give the other copies a moment to answer before play starts
+  const go = () => { if (waiting) { waiting = false; if ($('toast').textContent === LOOK) toast(); } };
+  if (!found) { waiting = true; toast(LOOK); setTimeout(go, 6000); }
+  Promise.all([openShelf(), openAccount()]).then(go);
 }
+const LOOK = 'Looking for your saved game\u2026';
 window.claude?.hot?.snapshot?.(pack);
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
 }

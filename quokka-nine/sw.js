@@ -1,5 +1,5 @@
 // Keeps the whole game on the device. Change the version in build.py whenever the game changes.
-const NAME = 'quokka-nine-', VERSION = NAME + '1', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const NAME = 'quokka-nine-', VERSION = NAME + '2', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 // The game registers this file as sw.js?own. Without that, an old copy of Mending Monsters' offline
 // helper answered this address with the wrong game, so load the page again once this one is in charge.
 const wrong = !self.location.search;

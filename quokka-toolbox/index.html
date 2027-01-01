@@ -147,6 +147,7 @@ fieldset{border:0;margin:0 0 6px;padding:0;display:grid;gap:8px}legend{padding:0
       <h2 id="setT">Settings</h2>
       <fieldset id="looks"><legend>Colours</legend></fieldset>
       <label class="row" for="snd">Sound<input type="checkbox" id="snd"></label>
+      <p id="kept" style="margin:8px 0 0;font-size:14px"></p>
       <button class="b go" id="setDone">Done</button>
     </section>
   </div>
@@ -652,8 +653,72 @@ let G = {lv: 1, max: 1, stock: {hole: 2, hammer: 2, clear: 2, key: 2}, from: nul
 let lifts = [], falls = [], hop = 0, spinV = 0, dirty = true, running = false;
 
 // While the menu or the tutorial is on, the real game waits in away.
-const GEN = 2, pack = () => ({v: 1, gen: GEN, ...(away ? away.g : G), st: away ? away.s : S, sound, look});
-function save() { try { localStorage.setItem(KEY, JSON.stringify(pack())); } catch {} }
+const GEN = 2, pack = () => ({v: 1, stamp, gen: GEN, ...(away ? away.g : G), st: away ? away.s : S, sound, look});
+// Saved in three places, because on iPhone a page shown inside another site loses its own storage when the app closes:
+// this browser (quick), a second copy in its database, and the player's private record in their Claude account.
+let stamp = 0, touched = false, found = false, waiting = false, starting = false, shelf = null, mine = null, mineReady = false, sending = false, unsent = false, sendTimer;
+const ME = Math.random().toString(36).slice(2);
+function save() {
+  if (starting) return;
+  if (!away) { stamp = Date.now(); touched = true; } // only real play counts as newer, not the menu or the tutorial
+  const s = JSON.stringify(pack());
+  try { localStorage.setItem(KEY, s); } catch {}
+  shelve(s); unsent = true; clearTimeout(sendTimer); sendTimer = setTimeout(send, 1200);
+}
+function shelve(s) { try { shelf?.transaction('saves', 'readwrite').objectStore('saves').put(s, KEY); } catch {} }
+async function send() {
+  if (!mine || !mineReady || sending || !unsent) return;
+  sending = true; unsent = false; let ok = true;
+  const s = pack(); s.hist = (s.hist || []).slice(-20); // the record has a size limit
+  try { await mine.set({by: ME, save: JSON.stringify(s)}); } catch { ok = false; unsent = true; }
+  sending = false; where(ok ? 'account' : 'failed');
+  if (unsent) { clearTimeout(sendTimer); sendTimer = setTimeout(send, ok ? 0 : 15000); }
+}
+// Take in another copy. A newer one is used whole if nothing has been played yet; levels reached are never lost.
+function merge(s) {
+  if (!good(s)) return;
+  const top = Math.max(s.max || 1, (away ? away.g : G).max), lost = !found;
+  if (!touched && !tut && (lost || (s.stamp || 0) > stamp)) start(s);
+  else if (lost) for (const g of away ? [away.g] : [G]) for (const k in g.stock) g.stock[k] = Math.max(g.stock[k], s.stock[k] || 0);
+  found = true; G.max = top; if (away) away.g.max = top;
+  if (!away) labels();
+}
+const PLACES = {phone: 'Your progress is saved on this phone.', account: 'Your progress is saved to your Claude account.', failed: 'Your progress couldn’t be saved to your Claude account just now. The game will keep trying.', none: 'You’re not signed in to Claude here, so your progress may be lost when you close the game.'};
+function where(k) { $('kept').textContent = PLACES[k]; }
+function openShelf() {
+  return new Promise(done => {
+    const t = setTimeout(done, 2500), end = () => { clearTimeout(t); done(); };
+    try {
+      const q = indexedDB.open('quokka-toolbox', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('saves');
+      q.onerror = end;
+      q.onsuccess = () => {
+        const d = q.result, g = d.transaction('saves').objectStore('saves').get(KEY);
+        g.onerror = end;
+        g.onsuccess = () => { try { merge(JSON.parse(g.result || 'null')); } catch {} shelf = d; if (found || touched) shelve(JSON.stringify(pack())); end(); };
+      };
+    } catch { end(); }
+  });
+}
+async function openAccount() {
+  if (!window.claude?.use) return where('phone');
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const id = db && user && await user.id();
+    if (!id) return where('none');
+    mine = db.doc('data/users/' + id + '/save');
+    await new Promise(done => mine.onSnapshot(snap => {
+      const d = snap.exists ? snap.data() : null;
+      if (d && d.by !== ME) { try { merge(JSON.parse(d.save)); } catch {} }
+      if (snap.metadata.fromCache) return;
+      if (!mineReady) { mineReady = true; where('account'); if (found || touched) { unsent = true; send(); } }
+      done();
+    }, () => { mine = null; where('failed'); done(); }));
+  } catch { where('none'); }
+}
+addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(sendTimer); send(); } });
+// With nothing kept in this browser, the menu waits a moment for the other copies
+function hold(on) { waiting = on; $('play').disabled = $('toTut').disabled = on; if (away) $('playLv').textContent = on ? 'Finding your saved game…' : 'Level ' + away.g.lv; }
 const solidsLeft = () => M.parts.flatMap((p, i) => S.need[i] ? p.solids : []);
 
 function stage(yaw = .6) { Object.assign(View.cam, {yaw, pitch: .4, zoom: 1, px: 0, py: 0}); mark = -1; goal = null; spinV = 0; View.load(M); sync(); arm(false); }
@@ -914,12 +979,17 @@ const good = s => s && s.v === 1 && s.lv >= 1 && s.stock && (!s.st || Array.isAr
 function boot(hot) {
   let s = hot; if (!good(s)) try { s = JSON.parse(localStorage.getItem(KEY)); } catch { s = null; }
   if (!View.ok) { toast('This browser can\'t draw 3D, so the game can\'t start here.'); return; }
+  found = good(s); start(found ? s : null, good(hot) && hot.screen === 'game'); touched = false;
+  if (!found) { hold(true); setTimeout(() => waiting && hold(false), 6000); }
+  Promise.all([openShelf(), openAccount()]).then(() => waiting && hold(false));
+}
+function start(s, playing) {
   let st = null;
-  if (good(s)) {
-    const {v, gen, st: was, sound: q, look: k, screen, ...g} = s; Object.assign(G, g); sound = !!q; look = k || look;
+  if (s) {
+    const {v, gen, st: was, sound: q, look: k, screen, stamp: t, ...g} = s; Object.assign(G, g); stamp = t || 0; sound = !!q; look = k || look;
     if (gen === GEN) st = was; else { G.stock = {...(G.from || G.stock)}; G.hist = []; G.ended = false; } // the levels were rebuilt, so the one in progress starts over
   }
-  dress(look); S = st; away = {g: {...G}, s: st}; if (good(hot) && hot.screen === 'game') play(); else goHome();
+  starting = true; dress(look); S = st; away = {g: {...G}, s: st}; if (playing) play(); else goHome(); starting = false;
 }
 window.claude?.hot?.snapshot?.(() => ({...pack(), screen: away ? 'home' : 'game'}));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);

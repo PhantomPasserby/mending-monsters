@@ -1,0 +1,1 @@
+{"name": "Mending Monsters 2", "short_name": "Monsters 2", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#160a0a", "theme_color": "#160a0a", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
